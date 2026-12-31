@@ -85,6 +85,21 @@ main>div{min-height:calc(100vh - 58px)}
 .emb{display:block;flex:none;width:100%;height:152px;border:0;border-radius:12px;background:#0c0b12;margin:4px 0}.emb-album{height:352px;max-width:560px}#fprev:empty{display:none}#fprev{margin-bottom:14px}
 .title .op{font-size:15px;color:#cfc9e2}
 #gens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#gens button{background:#1c1928;color:var(--ink)}#gens button[aria-pressed=true]{background:var(--ink);color:#0c0b12}
+/* vitrina: portadas en 3D que se pasan con el dedo, el mouse, las flechas o el vinilo */
+#bandas,#ficha{overflow-x:clip}#bandas>.band{padding-top:44px}.fil{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:flex-start}#modo{display:flex;gap:4px;padding:4px;border-radius:99px;background:#04101a;border:1px solid #2c5a70;margin-left:auto}
+#modo button{background:transparent;color:var(--ink);box-shadow:none;border-color:transparent;padding:6px 16px}#modo button[aria-pressed=true]{background:var(--gloss),#9be8ff;color:#06202c}
+.vit{--s:280px;position:relative;width:100vw;margin:18px 0 0 calc(50% - 50vw);padding-bottom:10px;--a:#62b6ff}
+.vit::before{content:"";position:absolute;inset:-40px 0 0;background:radial-gradient(ellipse 45% 60% at 50% 42%,var(--a),transparent 70%);opacity:.24;pointer-events:none}
+.flow{position:relative;height:calc(var(--s)*1.5);perspective:1000px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;outline-offset:-6px}.flow.mueve{cursor:grabbing}
+.flow a{position:absolute;left:50%;top:calc(var(--s)*.1);width:var(--s);height:var(--s);margin-left:calc(var(--s)/-2);text-decoration:none;color:#fff;will-change:transform;-webkit-user-drag:none}
+.tapa{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:6px;background:linear-gradient(145deg,color-mix(in srgb,var(--a) 75%,#fff),color-mix(in srgb,var(--a) 28%,#050a12) 60%,#050a12) #050a12;box-shadow:0 18px 40px -8px #000c}
+.tapa img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0;pointer-events:none}.tapa .disc{position:absolute;width:74%;right:-22%;top:13%}.tapa b{position:absolute;left:8%;right:26%;bottom:8%;font:400 calc(var(--s)*.105)/1.05 "Dela Gothic One",Rubik,sans-serif;text-shadow:0 2px 8px #000}
+.tapa::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,#fff5,#fff0 38%);box-shadow:inset 0 0 0 1px #fff3}
+.refl{display:block;height:36%;margin-top:3px;overflow:hidden;-webkit-mask:linear-gradient(#0007,transparent);mask:linear-gradient(#0007,transparent)}.refl .tapa{height:var(--s);transform:scaleY(-1);box-shadow:none}
+.cap{position:relative;text-align:center;padding:0 20px;min-height:132px}.cap h3{font-size:clamp(26px,3.4vw,40px);color:var(--a);margin:0 0 4px}.cap p{margin:0 auto;max-width:none}.cap .g{font-weight:600}.cap .btn{margin-top:14px}
+.vctl{position:relative;display:flex;justify-content:center;align-items:center;gap:22px;margin-top:20px}.vctl button{width:48px;height:48px;padding:0;font-size:26px;line-height:1}.vctl button:disabled{opacity:.35}
+.plato{width:112px;height:112px;border-radius:50%;cursor:grab;touch-action:none;padding:6px;background:var(--gloss),#0d2c40;border:1px solid #4d8aa6}.plato .disc{display:block;width:100%;--c:var(--a);pointer-events:none}
+.vctl[hidden]{display:none}#vita .cap{min-height:88px}.det{max-width:640px;margin:26px auto 0}.det:empty{display:none}.det .emb-album{max-width:none}.tapa small{display:block;font:500 calc(var(--s)*.058)/1.4 Rubik,sans-serif;margin-top:4px}#discog .hd{margin-top:44px}#fbox2{padding-top:0}
 .gen{margin-top:40px}.gen>h3{display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.8vw,30px);color:var(--a);margin-bottom:18px}.gen>h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--a),transparent)}
 .facts2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:20px 0 0;padding:18px;border-radius:18px;background:var(--card);box-shadow:var(--up);font-size:15px}.facts2 dt{color:var(--a);font-weight:500}.facts2 dd{margin:0;overflow-wrap:anywhere}
 .quote{padding:18px 22px;border-left:4px solid var(--a);border-radius:0 18px 18px 0;background:var(--card);font-size:18px}.pts{color:var(--a);letter-spacing:3px}#floyd,#pfw{--a:#ff6b7f}#bandas{--a:#62b6ff}#inicio .band{--a:#ffb454}
@@ -152,8 +167,12 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
 
 </div>
 <div id="bandas" hidden><section class="band"><div class="in"><h2>Otras bandas</h2><p class="lead">Mi enciclopedia personal, ordenada por género.</p>
-<div class="bar"><label>Buscar en todo<input id="q" type="search"></label><button data-a="new" data-k="bandas">Agregar banda</button><button data-a="new" data-k="coleccion">Agregar álbum</button><button data-a="new" data-k="musica">Agregar canción</button></div><div id="gens" role="group" aria-label="Géneros"></div><div id="blist"></div><div id="found"></div></div></section></div>
-<div id="ficha" hidden><section class="band"><div class="in" id="fbox"></div></section></div>
+<div class="bar"><label>Buscar en todo<input id="q" type="search"></label><button data-a="new" data-k="bandas">Agregar banda</button><button data-a="new" data-k="coleccion">Agregar álbum</button><button data-a="new" data-k="musica">Agregar canción</button></div><div class="fil"><div id="gens" role="group" aria-label="Géneros"></div><div id="modo" role="group" aria-label="Forma de ver"><button data-m="v">Vitrina</button><button data-m="l">Lista</button></div></div>
+<div id="vit" class="vit" hidden><div class="flow" id="flow" tabindex="0" role="group" aria-label="Vitrina de bandas. Usa las flechas para pasar y Enter para entrar."></div>
+<div class="cap" id="cap" aria-live="polite"></div><div class="vctl"><button class="ghost ant" id="ant" aria-label="Anterior">‹</button><div class="plato" id="plato" aria-hidden="true"><span class="disc"></span></div><button class="ghost sig" id="sig" aria-label="Siguiente">›</button></div></div>
+<div id="blist"></div><div id="found"></div></div></section></div>
+<div id="ficha" hidden><section class="band"><div class="in"><div id="fbox"></div><div id="discog" hidden><div class="hd" id="dhd"></div><div class="vit" id="vita" hidden><div class="flow" tabindex="0" role="group" aria-label="Vitrina de álbumes. Usa las flechas para pasar."></div>
+<div class="cap" aria-live="polite"></div><div class="vctl"><button class="ghost ant" aria-label="Anterior">‹</button><div class="plato" aria-hidden="true"><span class="disc"></span></div><button class="ghost sig" aria-label="Siguiente">›</button></div></div><div class="det" id="det"></div></div><div id="fbox2"></div></div></section></div>
 </main>
 <dialog id="dlg" aria-labelledby="ft"><form id="form"><h3 id="ft"></h3><div id="ff"></div><div id="fprev"></div><p id="fm" role="alert"></p><div class="row"><button id="ok">Guardar</button><button type="button" class="ghost" id="no">Cancelar</button></div></form></dialog>
 <datalist id="names"></datalist><datalist id="genres"></datalist><div id="say" role="status"></div>
@@ -416,7 +435,7 @@ const FO=['foto','Foto propia (opcional)','file'],PTS=['puntaje','Mi puntaje',['
 const GEN=['Rock progresivo','Rock psicodélico','Rock clásico','Hard rock','Metal','Punk','New wave','Grunge','Rock alternativo','Rock en español','Blues','Jazz','Soul y funk','Reggae','Folk','Pop','Electrónica','Clásica'];
 /* cada campo: [clave, etiqueta, tipo, obligatorio, idea para escribir] */
 const K={
-bandas:{one:'banda',who:'nombre',f:[['nombre','Banda o artista','text',1],['genero','Género principal','genre',1],['pais','País o ciudad','text'],['anios','Años activos','text',0,'1968 a 1980'],['integrantes','Integrantes','text'],['resumen','Su historia','area',0,'Cómo empezó, qué la hizo distinta y en qué terminó. Dos o tres párrafos bastan.'],['opinion','Lo que pienso de ella','area',0,'Qué te hace sentir, qué te gusta y qué no.'],['descubri','Cómo la descubrí','area',0,'Dónde estabas, quién te la mostró, qué sonaba.'],['empezar','Por dónde empezar a escucharla','area',0,'El disco o las tres canciones que le pondrías a un amigo.'],['enlace','Fuente o sitio oficial (https://…)','url'],FO]},
+bandas:{one:'banda',who:'nombre',f:[['nombre','Banda o artista','text',1],['genero','Género principal','genre',1],['pais','País o ciudad','text'],['anios','Años activos','text',0,'1968 a 1980'],['integrantes','Integrantes','text'],['resumen','Su historia','area',0,'Cómo empezó, qué la hizo distinta y en qué terminó. Dos o tres párrafos bastan.'],['opinion','Lo que pienso de ella','area',0,'Qué te hace sentir, qué te gusta y qué no.'],['descubri','Cómo la descubrí','area',0,'Dónde estabas, quién te la mostró, qué sonaba.'],['empezar','Por dónde empezar a escucharla','area',0,'El disco o las tres canciones que le pondrías a un amigo.'],['enlace','Fuente o sitio oficial (https://…)','url'],FO,['credito','Crédito de la foto: autor y licencia','text',0,'Nombre del autor, CC BY-SA 4.0']]},
 coleccion:{one:'álbum',h:'Álbumes',who:'artista',none:'Sin álbumes todavía.',f:[['titulo','Álbum','text',1],['artista','Banda','band',1],['anio','Año','number'],PTS,['historia','Mi opinión del álbum','area',0,'Cómo suena de principio a fin y por qué vale la pena, o por qué no.'],['destacadas','Canciones que destaco','text'],URLF,FO],sub:x=>[x.anio],txt:'historia',go:'Escuchar'},
 musica:{one:'canción',h:'Canciones',who:'artista',none:'Sin canciones todavía.',f:[['titulo','Canción','text',1],['artista','Banda','band',1],['album','Álbum','text'],['anio','Año','number'],PTS,['nota','Mi opinión de la canción','area',0,'El momento exacto que te atrapa, la letra, un recuerdo.'],URLF],sub:x=>[x.album,x.anio],txt:'nota',go:'Escuchar'},
 bitacora:{one:'nota',old:1,h:'Notas anteriores',who:'banda',none:'',f:[['titulo','Título','text',1],['banda','Banda','band',1],['fecha','Fecha','date'],['texto','Texto','area',1],['enlace','Fuente (https://…)','url'],FO],sub:x=>[x.fecha&&x.fecha.split('-').reverse().join('/')],txt:'texto',go:'Ver fuente'}};
@@ -450,7 +469,7 @@ const del=(k,id)=>btn('del',k,id,ask===id?'¿Seguro? Eliminar':'Eliminar');
 const route=n=>norm(n)===PF||!norm(n)?'floyd':'banda-'+slug(n);
 const pts=x=>{const n=parseInt(x.puntaje);return n>=1&&n<=5?`<div class="pts" role="img" aria-label="${n} de 5">${'●'.repeat(n)}${'○'.repeat(5-n)}</div>`:''};
 const card=(k,x,withBand)=>{const n=x[K[k].who]||'Pink Floyd';return`<article class="item" style="--a:${tintN(n)}">${img(x,x.titulo)}<h3>${esc(x.titulo)}</h3><div>${[withBand&&`<a href="#${route(n)}">${esc(n)}</a>`,...K[k].sub(x).map(v=>v&&esc(v))].filter(Boolean).join(' · ')}</div>${pts(x)}<p>${esc(x[K[k].txt])}</p>${withBand?'':repro(x.enlace,x.titulo)}${x.destacadas?`<p><b>Destaco:</b> ${esc(x.destacadas)}</p>`:''}<div class="row">${/^https:\/\//.test(x.enlace||'')?`<a href="${esc(x.enlace)}">${K[k].go}</a>`:''}${btn('edit',k,x.id,'Editar')}${del(k,x.id)}</div></article>`};
-const work=n=>LINK.map(k=>{const r=of(k,n);if(!r.length&&(K[k].old||norm(n)===PF))return'';return`<div class="blk"><div class="hd"><h3>${K[k].h}${r.length?` (${r.length})`:''}</h3>${K[k].old?'':`<button data-a="new" data-k="${k}" data-b="${esc(n)}">Agregar ${K[k].one}</button>`}</div><div class="${k==='coleccion'?'time':'list'}">${r.map(x=>card(k,x)).join('')||`<p class="empty">${own?K[k].none:'Todavía no hay nada aquí.'}</p>`}</div></div>`}).join('');
+const work=(n,sin)=>LINK.filter(k=>k!==sin).map(k=>{const r=of(k,n);if(!r.length&&(K[k].old||norm(n)===PF))return'';return`<div class="blk"><div class="hd"><h3>${K[k].h}${r.length?` (${r.length})`:''}</h3>${K[k].old?'':`<button data-a="new" data-k="${k}" data-b="${esc(n)}">Agregar ${K[k].one}</button>`}</div><div class="${k==='coleccion'?'time':'list'}">${r.map(x=>card(k,x)).join('')||`<p class="empty">${own?K[k].none:'Todavía no hay nada aquí.'}</p>`}</div></div>`}).join('');
 const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
 const bandCard=b=>{const n=b.nombre;return`<a class="item band-c" href="#${route(n)}" style="--a:${tintB(b)}">${img(b,n)||'<span class="disc" style="--c:var(--a)"></span>'}<h3>${esc(n)}</h3><div>${[b.pais,b.anios].filter(Boolean).map(esc).join(' · ')}</div><div class="cnt">${plural(of('coleccion',n).length,'álbum','álbumes')}, ${plural(of('musica',n).length,'canción','canciones')}</div></a>`};
 /* cuerpo de la ficha: solo muestra lo que ya escribiste */
@@ -463,6 +482,41 @@ $('intro').firstChild.innerHTML=`<div class="hd"><h2>Cómo empezó todo</h2><but
 /* sin intro escrita, el visitante empieza en el primer disco */
 if(ready&&!hay&&!own&&amb<0&&!$('floyd').hidden)setTimeout(()=>elegir(-1));
 if(amb<0)moodText(-1)};
+/* ---------- VITRINA ----------
+ la misma pieza sirve para las bandas y para los álbumes de cada banda.
+ o: id(x), color(x), href(x), tapa(x), leyenda(x), quieto(x). pos = portada del centro; avanza suave hacia meta */
+let forma='v';try{forma=localStorage.getItem('forma')==='l'?'l':'v'}catch(e){}
+const Vitrina=(raiz,o)=>{const q=c=>raiz.querySelector(c),F=q('.flow'),C=q('.cap'),P=q('.plato'),AN=q('.ant'),SI=q('.sig');let filas=[],pos=0,meta=0,actual='',cuadro=0,lado=0,previa=null;
+const lim=v=>Math.max(0,Math.min(filas.length-1,v));
+const coloca=()=>{[...F.children].forEach((e,i)=>{const d=i-pos,m=Math.abs(d),a=Math.max(-1,Math.min(1,d)),x=(a*.78+(d-a)*.36)*lado;
+e.style.transform=`translate3d(${x}px,0,${-Math.abs(a)*lado*.42}px) rotateY(${-a*58}deg)`;e.style.zIndex=100-Math.round(m*2);e.style.opacity=m>5?Math.max(0,6-m):1;e.style.visibility=m>6?'hidden':''});
+P.firstChild.style.transform=`rotate(${pos*45}deg)`;const n=lim(Math.round(pos)),f=filas[n];if(!f||f===previa)return;previa=f;actual=o.id(f);
+raiz.style.setProperty('--a',o.color(f));put(C,o.leyenda(f));[...F.children].forEach((e,i)=>{e.tabIndex=-1;i===n?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current')});AN.disabled=!n;SI.disabled=n===filas.length-1};
+const para=()=>{const f=filas[lim(Math.round(pos))];if(f)o.quieto?.(f)};
+const rueda=()=>{cuadro=0;const d=meta-pos;pos=Math.abs(d)<.002||matchMedia('(prefers-reduced-motion:reduce)').matches?meta:pos+d*.16;coloca();if(pos!==meta)cuadro=requestAnimationFrame(rueda);else para()};
+const ve=v=>{meta=lim(v);cuadro||=requestAnimationFrame(rueda)};
+new ResizeObserver(()=>{const w=F.clientWidth;if(!w)return;lado=Math.round(Math.max(190,Math.min(o.max||340,w*.52,innerHeight*.38)));raiz.style.setProperty('--s',lado+'px');coloca()}).observe(F);
+let x0=null,p0=0,mv=0,vx=0,xa=0,ang=null;const g=e=>{const r=P.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+F.addEventListener('pointerdown',e=>{if(e.button)return;x0=xa=e.clientX;p0=pos;mv=vx=0;meta=pos});
+F.addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;mv=Math.max(mv,Math.abs(d));if(mv<6)return;if(!F.hasPointerCapture(e.pointerId)){F.setPointerCapture(e.pointerId);F.classList.add('mueve')}vx=vx*.6+(e.clientX-xa)*.4;xa=e.clientX;pos=meta=lim(p0-d/(lado*.55));coloca()});
+const fin=()=>{if(x0===null)return;x0=null;F.classList.remove('mueve');ve(Math.round(pos-(mv<6?0:vx/18)))};F.addEventListener('pointerup',fin);F.addEventListener('pointercancel',fin);
+F.addEventListener('click',e=>{const a=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest('.flow a')).find(Boolean)||e.target.closest('a');if(mv>=6){e.preventDefault();mv=0;return}if(!a)return;const i=[...F.children].indexOf(a);if(i!==Math.round(pos)||!o.href){e.preventDefault();ve(i)}});
+F.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();pos=meta=lim(pos+e.deltaX/220);coloca();clearTimeout(F._t);F._t=setTimeout(()=>ve(Math.round(pos)),140)},{passive:false});
+F.addEventListener('keydown',e=>{const n=Math.round(meta),k={ArrowLeft:n-1,ArrowRight:n+1,Home:0,End:filas.length-1}[e.key];if(k!==undefined){e.preventDefault();ve(k)}else if(e.key==='Enter'&&e.target===F&&filas[n]&&o.href)location.hash=o.href(filas[n])});
+AN.onclick=()=>ve(Math.round(meta)-1);SI.onclick=()=>ve(Math.round(meta)+1);
+P.addEventListener('pointerdown',e=>{ang=g(e);P.setPointerCapture(e.pointerId);meta=pos});P.addEventListener('pointermove',e=>{if(ang===null)return;const b=g(e);let d=b-ang;d=d>180?d-360:d<-180?d+360:d;ang=b;pos=meta=lim(pos+d/45);coloca()});
+const suelta=()=>{if(ang===null)return;ang=null;ve(Math.round(pos))};P.addEventListener('pointerup',suelta);P.addEventListener('pointercancel',suelta);
+/* pinta la lista y se queda en la portada que estabas viendo */
+return l=>{filas=l;previa=null;raiz.hidden=!l.length;if(!l.length)return;q('.vctl').hidden=l.length<2;
+put(F,l.map(f=>`<a${o.href?` href="#${o.href(f)}"`:''} style="--a:${o.color(f)}" aria-label="${esc(o.nombre(f))}" draggable="false">${o.tapa(f)}<span class="refl" aria-hidden="true">${o.tapa(f)}</span></a>`).join(''));
+const i=l.findIndex(f=>o.id(f)===actual),n=i<0?Math.floor((l.length-1)/2):i;if(i<0||Math.round(meta)!==n)pos=meta=n;coloca();if(pos===meta)para()}};
+const funda=(x,n,extra='')=>`<span class="tapa">${img(x,n)||`<span class="disc" style="--c:var(--a)"></span><b>${esc(n)}${extra?`<small>${esc(extra)}</small>`:''}</b>`}</span>`;
+const drawFlow=Vitrina($('vit'),{id:([b])=>b.nombre,nombre:([b])=>b.nombre,color:([b])=>tintB(b),href:([b])=>route(b.nombre),tapa:([b])=>funda(b,b.nombre),
+leyenda:([b,g])=>{const c=of('coleccion',b.nombre).length,t=of('musica',b.nombre).length;return`<h3>${esc(b.nombre)}</h3><p><span class="g">${esc(g)}</span>${[b.pais,b.anios].filter(Boolean).map(x=>' · '+esc(x)).join('')}</p>${c+t?`<p class="cnt">${plural(c,'álbum','álbumes')}, ${plural(t,'canción','canciones')}</p>`:''}<a class="btn" href="#${route(b.nombre)}">Entrar</a>`}});
+/* álbumes: al detenerse en uno, abajo sale su reproductor y tu opinión */
+let esperaD;const drawDiscos=Vitrina($('vita'),{max:300,id:x=>x.id,nombre:x=>x.titulo,color:x=>tint(x.titulo||''),tapa:x=>funda(x,x.titulo,x.anio),leyenda:x=>`<h3>${esc(x.titulo)}</h3><p class="g">${esc(x.anio||'')}</p>`,
+quieto:x=>{clearTimeout(esperaD);const p=()=>put($('det'),card('coleccion',x));$('det').dataset.x===x.id?p():esperaD=setTimeout(()=>{$('det').dataset.x=x.id;p()},250)}});
+$('modo').onclick=e=>{const b=e.target.closest('button');if(!b)return;forma=b.dataset.m;try{localStorage.setItem('forma',forma)}catch(x){}draw()};
 let sig='';
 function draw(){
 const B=bands();drawDisco();drawGente();
@@ -478,14 +532,18 @@ $('last').innerHTML=last.map(([k,x])=>card(k,x,1)).join('')||`<p class="empty">$
 const pf=ficha('Pink Floyd');drawIntro(pf);put($('pfwork'),(pf?`<div class="dosp">${texts({...pf,descubri:''})}<div class="row">${btn('edit','bandas',pf.id,'Editar mi texto','')}</div></div>`:`<div class="row"><button data-a="new" data-k="bandas" data-b="Pink Floyd">Escribir sobre la banda</button></div>`)+work('Pink Floyd'));
 const q=norm($('q').value),fit=b=>norm(K.bandas.f.filter(z=>z[2]!=='file').map(z=>b[z[0]]).join(' ')).includes(q);
 $('gens').innerHTML=GS.length>1?[['','Todos'],...GS.map(([k,g])=>['g'+k,g.n])].map(([k,n])=>`<button data-g="${esc(k)}" aria-pressed="${gen===k}">${esc(n)}</button>`).join(''):'';
-$('blist').innerHTML=GS.filter(([k])=>!gen||gen==='g'+k).map(([k,g])=>[g,g.b.filter(fit).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'))]).filter(x=>x[1].length).map(([g,l])=>`<section class="gen" style="--a:${tintB(l[0])}"><h3>${esc(g.n)}</h3><div class="list">${l.map(bandCard).join('')}</div></section>`).join('')||`<p class="empty">${B.length?'Ninguna banda coincide.':own?'Aquí irá cada banda que escuchas, ordenada por género. Toca “Agregar banda” para empezar.':'Muy pronto, las primeras bandas.'}</p>`;
+const orden=GS.filter(([k])=>!gen||gen==='g'+k).map(([k,g])=>[g,g.b.filter(fit).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'))]).filter(x=>x[1].length),vit=forma==='v'&&orden.length;drawFlow(vit?orden.flatMap(([g,l])=>l.map(b=>[b,g.n])):[]);$('modo').hidden=!B.length;[...$('modo').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===forma));
+$('blist').innerHTML=vit?'':orden.map(([g,l])=>`<section class="gen" style="--a:${tintB(l[0])}"><h3>${esc(g.n)}</h3><div class="list">${l.map(bandCard).join('')}</div></section>`).join('')||`<p class="empty">${B.length?'Ninguna banda coincide.':own?'Aquí irá cada banda que escuchas, ordenada por género. Toca “Agregar banda” para empezar.':'Muy pronto, las primeras bandas.'}</p>`;
 $('genres').innerHTML=[...new Set([...GS.map(x=>x[1].n).filter(n=>n!=='Sin género'),...GEN])].map(n=>`<option value="${esc(n)}">`).join('');
 const f=q?LINK.flatMap(k=>data[k].filter(x=>norm(K[k].f.filter(z=>z[2]!=='file').map(z=>x[z[0]]).join(' ')).includes(q)).map(x=>card(k,x,1))):[];
 $('found').innerHTML=f.length?`<h3>En álbumes y canciones</h3><div class="list">${f.join('')}</div>`:'';
 $('names').innerHTML=['Pink Floyd',...B.map(b=>b.nombre)].map(n=>`<option value="${esc(n)}">`).join('');
 if(openSlug){const b=B.find(b=>slug(b.nombre)===openSlug);
-put($('fbox'),b?`<a class="btn ghost" href="#bandas">Volver a las bandas</a><div class="dos"><div>${img(b,b.nombre)||'<span class="disc" style="--c:var(--a);display:block"></span>'}${table(b)}</div><div><h2>${esc(b.nombre)}</h2>${texts(b)}<div class="row">${b.id?btn('edit','bandas',b.id,'Editar ficha','')+del('bandas',b.id):`<button data-a="new" data-k="bandas" data-b="${esc(b.nombre)}">Crear su ficha</button>`}</div></div></div>${work(b.nombre)}`:`<a class="btn ghost" href="#bandas">Volver a las bandas</a><p class="empty">${ready?'Esa banda ya no está en tu archivo.':'Cargando…'}</p>`);
-$('ficha').style.setProperty('--a',b?tintB(b):HUE[3])}
+put($('fbox'),b?`<a class="btn ghost" href="#bandas">Volver a las bandas</a><div class="dos"><div>${img(b,b.nombre)||'<span class="disc" style="--c:var(--a);display:block"></span>'}${b.foto&&b.credito?`<p class="cre">Foto: ${esc(b.credito)}</p>`:''}${table(b)}</div><div><h2>${esc(b.nombre)}</h2>${texts(b)}<div class="row">${b.id?btn('edit','bandas',b.id,'Editar ficha','')+del('bandas',b.id):`<button data-a="new" data-k="bandas" data-b="${esc(b.nombre)}">Crear su ficha</button>`}</div></div></div>`:`<a class="btn ghost" href="#bandas">Volver a las bandas</a><p class="empty">${ready?'Esa banda ya no está en tu archivo.':'Cargando…'}</p>`);
+const l=b?of('coleccion',b.nombre):[];put($('fbox2'),b?work(b.nombre,'coleccion'):'');$('discog').hidden=!b;
+if(b)put($('dhd'),`<h3>Álbumes${l.length?` (${l.length})`:''}</h3><button data-a="new" data-k="coleccion" data-b="${esc(b.nombre)}">Agregar álbum</button>`);
+if(!l.length){clearTimeout(esperaD);delete $('det').dataset.x;put($('det'),b?`<p class="empty">${own?K.coleccion.none:'Todavía no hay nada aquí.'}</p>`:'')}else if(!l.some(x=>x.id===$('det').dataset.x))put($('det'),'');
+drawDiscos(l);$('ficha').style.setProperty('--a',b?tintB(b):HUE[3])}
 document.querySelectorAll('img[data-f]').forEach(e=>{if(!FOTO[e.dataset.f])ojo.observe(e)});
 /* cada banda es un planeta del lobby */
 const P=[['Pink Floyd','floyd',HUE[0]],...B.slice(0,B.length>6?5:6).map(b=>[b.nombre,route(b.nombre),tintB(b)])];if(!B.length||B.length>6)P.push([B.length?'Ver todas':'Otras bandas','bandas','#62b6ff']);
