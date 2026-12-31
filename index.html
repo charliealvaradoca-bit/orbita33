@@ -115,7 +115,7 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
 </style>
 <div id="inicio">
 <div class="slot"><header id="stage">
-  <canvas id="gl" aria-label="Vinilo en 3D que gira rodeado de planetas"></canvas>
+  <canvas id="gl" aria-label="Vinilo en 3D que gira en el espacio, con un planeta por cada banda"></canvas>
   <div id="flat" class="disc" style="--c:conic-gradient(#ff6b7f,#ffb454,#6fe3a4,#62b6ff,#b99bff,#ff6b7f)"></div>
   <div class="title lob"><h1>Órbita 33</h1><p>La música que me ha acompañado, contada a mi manera.</p><p class="op">Este es un sitio de opinión personal.</p></div>
   <div class="title flo"><h1>Pink Floyd</h1><p>La banda que está en el centro de todo.</p><p id="mood" role="status"></p></div>
@@ -206,7 +206,7 @@ button,.btn{background:var(--gloss),var(--a);box-shadow:inset 0 0 0 1px #ffffff7
 h1{background:linear-gradient(#fff 30%,#a9ecff 62%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px #000b);padding-bottom:.08em}
 .title p{text-shadow:0 1px 8px #000c}.title .op{color:#d5f3ff}
 #tags a{background:linear-gradient(#ffffff70,#ffffff24 47%,#ffffff0a 50%,#ffffff33),#0b2c44b3;box-shadow:inset 0 0 0 1px #ffffff80,0 8px 18px -6px #000;text-shadow:0 1px 3px #000}
-#tags a:hover,#tags a:focus-visible{background:var(--gloss),#8fe9ff;text-shadow:none}
+#tags a{pointer-events:none;opacity:0;transition:opacity .2s}#tags a.on,#tags a:focus-visible{opacity:1}#tags a:focus-visible{background:var(--gloss),#8fe9ff;text-shadow:none}
 .ctl{z-index:4;left:max(5vw,16px);right:max(5vw,16px);bottom:14px;padding:7px 9px;border-radius:99px;background:linear-gradient(#ffffff38,#ffffff0f 48%,#ffffff03 50%,#ffffff1c),#071b2ccc;box-shadow:inset 0 0 0 1px #ffffff47,0 12px 26px -10px #000}
 [data-m=inicio] .ctl{padding:0;box-shadow:none;background:none}
 #years button{box-shadow:none;background:transparent}#years button:hover{background:#ffffff24}
@@ -397,14 +397,14 @@ $('disco').addEventListener('click',e=>{if(e.target.id!=='gya')return;if(borr[am
 addEventListener('beforeunload',e=>{if(Object.keys(borr).length)e.preventDefault()});
 const area=(k,l,h,f=2)=>`<textarea data-o="${k}" id="o-${k.replace('#','t')}" aria-label="${esc(l)}" rows="${f}" maxlength="8000" placeholder="${h}"></textarea>`;
 const tabla2=f=>`<dl class="facts2">${f.filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`,lista=k=>`<ul class="cur">${k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,wiki=w=>`<p style="margin-top:8px;font-size:14px"><a href="https://en.wikipedia.org/wiki/${w}" target="_blank" rel="noopener">Fuente: Wikipedia</a></p>`;
-const pone=(i,box)=>{box.querySelectorAll('[data-o]').forEach(e=>{e.disabled=!opsListo;if(e!==document.activeElement){const v=lee(i,e.dataset.o);if(e.value!==v)e.value=v}});box.querySelectorAll('[data-v]').forEach(e=>{const v=lee(i,e.dataset.v);e.textContent=v;if(e.dataset.v==='texto')$('gen').hidden=!v})};
+const pone=(i,box)=>{box.querySelectorAll('[data-o]').forEach(e=>{e.disabled=!opsListo;if(e!==document.activeElement){const v=lee(i,e.dataset.o);if(e.value!==v)e.value=v}});box.querySelectorAll('[data-v]').forEach(e=>{const v=lee(i,e.dataset.v);e.textContent=v;if(e.dataset.v==='texto')$('gen').hidden=!v});if($('mquita'))$('mquita').hidden=!lee(i,'foto')};
 /* arma la ficha del disco; si ya está armada solo pone al día los textos, para no cortar la música */
 const drawDisco=()=>{const i=amb,on=(esM(i)||typeof i==='number'&&i>=0)&&!$('floyd').hidden,box=$('disco').firstChild;
 if(!on){armado='';clearTimeout(espera);box.replaceChildren();return}
 if(esM(i))return drawMusico(i,box);
 const key=i+'|'+own;if(armado!==key){armado=key;const d=D[i];$('disco').style.setProperty('--a',A[i].w[1]);
 box.innerHTML=`<p class="lead cen">Publicado el ${d[2]} en el Reino Unido. Llegó al número ${d[3]} allá y al ${d[4]} en Estados Unidos.</p>
-<div class="dk"><div><div class="dplay" id="dplay"></div><p style="margin-top:8px"><a href="https://open.spotify.com/album/${SP[i]}" target="_blank" rel="noopener">Abrir en Spotify</a></p></div>
+<div class="dk"><div><div class="dplay" id="dplay"></div><p style="margin-top:8px"><a href="https://open.spotify.com/album/${SP[i]}" target="_blank" rel="noopener">Abrir en Spotify</a></p>${own?`<div class="sube"><label>Cargar portada para la vitrina<input id="mfoto" type="file" accept="image/*"></label><label>Crédito de la imagen<input data-o="credito" id="o-credito" maxlength="200" placeholder="Foto mía, de mi copia del disco"></label><button type="button" class="ghost" id="mquita">Quitar portada</button></div>`:'<p class="cre" data-v="credito"></p>'}</div>
 <div><div id="gen"><h3>Mi opinión del disco</h3>${own?area('texto','Mi opinión del disco','Qué significa para ti, cuándo lo escuchas, qué te mueve.',5):'<p class="quote" data-v="texto" style="white-space:pre-wrap"></p>'}</div>
 ${tabla2([['Productor',FT[i][0]],['Ingeniero',FT[i][1]],['Grabado en',FT[i][2]],['Sello',FT[i][3]],['Portada',FT[i][4]],['Duración',FT[i][5]]])}</div></div>
 <div class="dk sep"><div class="todo"><h3>Canción por canción</h3><ol class="tr${own?'':' lee'}">${TEMAS[i].map((t,n)=>`<li><span>${n+1}</span><b>${esc(t)}</b>${own?area('#'+n,'Mi opinión de '+t,'Mi opinión',1):`<p data-v="#${n}"></p>`}</li>`).join('')}</ol></div></div>
@@ -424,7 +424,8 @@ ${tabla2(m.f)}</div>
 <h3>Datos curiosos</h3>${lista(m.k)}${wiki(m.w)}</div></div>${barra()}`}
 $('hs').textContent=lee(i,'historia')||m.h;pone(i,box)};
 $('disco').addEventListener('change',async e=>{if(e.target.id!=='mfoto'||!e.target.files[0]||!own||!opsListo)return;const i=amb,vieja=lee(i,'foto');aviso('Subiendo la foto…');
-try{const id=await photo(e.target.files[0]);(borr[i]||=copia(op(i))).foto=id;await guarda(i);if(vieja)files.delete(vieja).catch(()=>{});draw();aviso(lee(i,'credito')?'Foto guardada':'Foto guardada. Falta el crédito.')}catch(x){aviso(x?.say||NO)}});
+try{const id=await photo(e.target.files[0]);(borr[i]||=copia(op(i))).foto=id;await guarda(i);if(vieja)files.delete(vieja).catch(()=>{});draw();aviso(!esM(i)?'Portada guardada':lee(i,'credito')?'Foto guardada':'Foto guardada. Falta el crédito.')}catch(x){aviso(x?.say||NO)}});
+$('disco').addEventListener('click',async e=>{if(e.target.id!=='mquita'||!own||!opsListo)return;const i=amb,vieja=lee(i,'foto');if(!vieja)return;(borr[i]||=copia(op(i))).foto='';await guarda(i);if(!borr[i])files.delete(vieja).catch(()=>{});draw();$('mfoto').value='';aviso('Portada quitada')});
 /* vitrinas de Pink Floyd: al detenerse en una portada se abre su detalle abajo */
 /* muestra solo lo elegido */
 const elegir=(i,suave,vit)=>{if(i<0&&ready&&!own&&!ficha('Pink Floyd')?.descubri)i=0;amb=i;if(esM(i))ultM=i;else if(i>=0)ultD=i;mood(i);draw();const el=i==='banda'?$('banda'):i<0?$('intro'):$('disco');
@@ -442,7 +443,7 @@ const GEN=['Rock progresivo','Rock psicodélico','Rock clásico','Hard rock','Me
 /* cada campo: [clave, etiqueta, tipo, obligatorio, idea para escribir] */
 const K={
 bandas:{one:'banda',who:'nombre',f:[['nombre','Banda o artista','text',1],['genero','Género principal','genre',1],['pais','País o ciudad','text'],['anios','Años activos','text',0,'1968 a 1980'],['integrantes','Integrantes','text'],['resumen','Su historia','area',0,'Cómo empezó, qué la hizo distinta y en qué terminó. Dos o tres párrafos bastan.'],['opinion','Lo que pienso de ella','area',0,'Qué te hace sentir, qué te gusta y qué no.'],['descubri','Cómo la descubrí','area',0,'Dónde estabas, quién te la mostró, qué sonaba.'],['empezar','Por dónde empezar a escucharla','area',0,'El disco o las tres canciones que le pondrías a un amigo.'],['enlace','Fuente o sitio oficial (https://…)','url'],FO,['credito','Crédito de la foto: autor y licencia','text',0,'Nombre del autor, CC BY-SA 4.0']]},
-coleccion:{one:'álbum',h:'Álbumes',who:'artista',none:'Sin álbumes todavía.',f:[['titulo','Álbum','text',1],['artista','Banda','band',1],['anio','Año','number'],PTS,['historia','Mi opinión del álbum','area',0,'Cómo suena de principio a fin y por qué vale la pena, o por qué no.'],['destacadas','Canciones que destaco','text'],URLF,FO],sub:x=>[x.anio],txt:'historia',go:'Escuchar'},
+coleccion:{one:'álbum',h:'Álbumes',who:'artista',none:'Sin álbumes todavía.',f:[['titulo','Álbum','text',1],['artista','Banda','band',1],['anio','Año','number'],PTS,['historia','Mi opinión del álbum','area',0,'Cómo suena de principio a fin y por qué vale la pena, o por qué no.'],['destacadas','Canciones que destaco','text'],URLF,['foto','Portada del álbum (opcional)','file']],sub:x=>[x.anio],txt:'historia',go:'Escuchar'},
 musica:{one:'canción',h:'Canciones',who:'artista',none:'Sin canciones todavía.',f:[['titulo','Canción','text',1],['artista','Banda','band',1],['album','Álbum','text'],['anio','Año','number'],PTS,['nota','Mi opinión de la canción','area',0,'El momento exacto que te atrapa, la letra, un recuerdo.'],URLF],sub:x=>[x.album,x.anio],txt:'nota',go:'Escuchar'},
 bitacora:{one:'nota',old:1,h:'Notas anteriores',who:'banda',none:'',f:[['titulo','Título','text',1],['banda','Banda','band',1],['fecha','Fecha','date'],['texto','Texto','area',1],['enlace','Fuente (https://…)','url'],FO],sub:x=>[x.fecha&&x.fecha.split('-').reverse().join('/')],txt:'texto',go:'Ver fuente'}};
 /* la intro se guarda en la ficha de Pink Floyd; no es una colección aparte, por eso no se enumera */
@@ -458,7 +459,9 @@ let own=false,owner=false;
 let gslug='',ask='',gen='',form=null,openSlug='',ready=false,said='';
 const when=x=>(x.fecha?Date.parse(x.fecha+'T12:00'):0)||x.creado||0;
 const isOf=(k,x,n)=>{const a=norm(x[K[k].who]);return a===n||(!a&&n===PF)};
-const of=(k,n)=>data[k].filter(x=>isOf(k,x,norm(n))).sort((a,b)=>k==='coleccion'?(+a.anio||9999)-(+b.anio||9999):when(b)-when(a));
+/* orden alfabético para todo lo que agregas: ignora mayúsculas, tildes y el «The» inicial; los números van primero */
+const sinThe=t=>String(t||'').trim().replace(/^the\s+/i,''),az=(a,b)=>sinThe(a).localeCompare(sinThe(b),'es',{numeric:true,sensitivity:'base'});
+const of=(k,n)=>data[k].filter(x=>isOf(k,x,norm(n))).sort((a,b)=>K[k].old?when(b)-when(a):az(a.titulo,b.titulo));
 /* las bandas del mismo género comparten color */
 const tintB=b=>tint(b.genero||b.nombre),ficha=n=>data.bandas.find(b=>norm(b.nombre)===norm(n)),tintN=n=>norm(n)===PF||!norm(n)?HUE[0]:tintB(ficha(n)||{nombre:n});
 /* todas las bandas: las que tienen ficha y las que solo aparecen en álbumes o canciones */
@@ -526,16 +529,16 @@ leyenda:([g,l])=>`<h3>${esc(g.n)}</h3><p>${plural(l.length,'banda','bandas')}: $
 /* álbumes: al detenerse en uno, abajo sale su reproductor y tu opinión */
 let esperaD;const drawDiscos=Vitrina($('vita'),{max:300,id:x=>x.id,nombre:x=>x.titulo,color:x=>tint(x.titulo||''),tapa:x=>funda(x,x.titulo,x.anio),leyenda:x=>`<h3>${esc(x.titulo)}</h3><p class="g">${esc(x.anio||'')}</p>`,
 quieto:x=>{clearTimeout(esperaD);const p=()=>put($('det'),card('coleccion',x));$('det').dataset.x===x.id?p():esperaD=setTimeout(()=>{$('det').dataset.x=x.id;p()},250)}});
-const pfVe=i=>{if(i===amb||$('floyd').hidden)return;const k=esM(i)?MR[+i[1]]:rutaDe(i);history.replaceState(null,'','#'+k);view='floyd'+i;elegir(i,false,true)};
+const pfVe=i=>{if(i===amb||$('floyd').hidden||esM(i)!==esM(amb)||amb==='banda'||amb<0)return;const k=esM(i)?MR[+i[1]]:rutaDe(i);history.replaceState(null,'','#'+k);view='floyd'+i;elegir(i,false,true)};
 const drawM=Vitrina($('vitM'),{max:300,id:i=>i,nombre:i=>MU[+i[1]].n,color:i=>MU[+i[1]].c,mudo:1,quieto:pfVe,tapa:i=>{const m=MU[+i[1]],f=lee(i,'foto');return funda({foto:f&&(own||lee(i,'credito'))?f:''},m.n)},leyenda:i=>`<h2>${MU[+i[1]].n}</h2><p class="g">${MU[+i[1]].r}</p>`});
-const drawD=Vitrina($('vitD'),{max:320,id:i=>i,nombre:i=>D[i][1],color:i=>A[i].w[1],mudo:1,quieto:pfVe,tapa:i=>funda({},D[i][1],D[i][0],`linear-gradient(145deg,${A[i].w[1]},${A[i].w[0]} 38%,${A[i].o[2]} 72%,#050a12)`),leyenda:i=>`<h2>${esc(D[i][1])}</h2><p class="g">${D[i][0]}</p>`});
+const drawD=Vitrina($('vitD'),{max:320,id:i=>i,nombre:i=>D[i][1],color:i=>A[i].w[1],mudo:1,quieto:pfVe,tapa:i=>funda({foto:lee(i,'foto')},D[i][1],D[i][0],`linear-gradient(145deg,${A[i].w[1]},${A[i].w[0]} 38%,${A[i].o[2]} 72%,#050a12)`),leyenda:i=>`<h2>${esc(D[i][1])}</h2><p class="g">${D[i][0]}</p>`});
 $('modo').onclick=e=>{const b=e.target.closest('button');if(!b)return;forma=b.dataset.m;try{localStorage.setItem('forma',forma)}catch(x){}draw()};
 let sig='';
 function draw(){
 const B=bands();drawDisco();if(!$('floyd').hidden){if(esM(amb))drawM(MU.map((_,n)=>'m'+n));else if(amb>=0)drawD(D.map((_,n)=>n))}
 /* lobby */
 const G=new Map();B.forEach(b=>{const g=(b.genero||'').trim(),k=norm(g);if(!G.has(k))G.set(k,{n:g||'Sin género',b:[]});G.get(k).b.push(b)});
-const GS=[...G].sort(([a,x],[c,y])=>!a?1:!c?-1:x.n.localeCompare(y.n,'es'));const gs=GS.find(([k,g])=>slug(g.n)===gslug);gen=gs?'g'+gs[0]:'';
+const GS=[...G].sort(([a,x],[c,y])=>!a?1:!c?-1:az(x.n,y.n));const gs=GS.find(([k,g])=>slug(g.n)===gslug);gen=gs?'g'+gs[0]:'';
 const V=Object.values(ops).filter(o=>!esM(o.i)),temas=V.reduce((n,o)=>n+Object.values(o.temas||{}).filter(Boolean).length,0);
 const na=data.coleccion.length+V.filter(o=>o.texto).length,nc=data.musica.length+temas,ng=[...G.keys()].filter(Boolean).length;
 $('nums').innerHTML=[[B.length+1,B.length?'bandas':'banda',HUE[0]],[ng,ng===1?'género':'géneros',HUE[1]],[na,na===1?'álbum comentado':'álbumes comentados',HUE[2]],[nc,nc===1?'canción comentada':'canciones comentadas',HUE[3]]].map(([n,t,c])=>`<div style="--a:${c}"><strong>${n}</strong>${t}</div>`).join('');
@@ -545,12 +548,12 @@ $('last').innerHTML=last.map(([k,x])=>card(k,x,1)).join('')||`<p class="empty">$
 const pf=ficha('Pink Floyd');drawIntro(pf);put($('pfwork'),(pf?`<div class="dosp">${texts({...pf,descubri:''})}<div class="row">${btn('edit','bandas',pf.id,'Editar mi texto','')}</div></div>`:`<div class="row"><button data-a="new" data-k="bandas" data-b="Pink Floyd">Escribir sobre la banda</button></div>`)+work('Pink Floyd'));
 const q=norm($('q').value),fit=b=>norm(K.bandas.f.filter(z=>z[2]!=='file').map(z=>b[z[0]]).join(' ')).includes(q);
 $('gens').innerHTML=GS.length>1&&forma==='l'?[['','Todos'],...GS.map(([k,g])=>['g'+k,g.n])].map(([k,n])=>`<button data-g="${esc(k)}" aria-pressed="${gen===k}">${esc(n)}</button>`).join(''):'';
-const orden=GS.filter(([k])=>!gen||gen==='g'+k).map(([k,g])=>[g,g.b.filter(fit).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'))]).filter(x=>x[1].length),vit=forma==='v'&&orden.length,nivG=vit&&!gen&&!q;drawG(nivG?orden:[]);$('nivel').hidden=!vit||nivG;put($('nivel'),gen?`<a class="btn ghost" href="#bandas">‹ Todos los géneros</a><h3>${esc(gs[1].n)}</h3>`:'<h3>Resultados</h3>');$('nivel').style.setProperty('--a',gen?tintB(gs[1].b[0]):'#62b6ff');drawFlow(vit&&!nivG?orden.flatMap(([g,l])=>l.map(b=>[b,g.n])):[]);$('modo').hidden=!B.length;[...$('modo').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===forma));
+const orden=GS.filter(([k])=>!gen||gen==='g'+k).map(([k,g])=>[g,g.b.filter(fit).sort((a,b)=>az(a.nombre,b.nombre))]).filter(x=>x[1].length),vit=forma==='v'&&orden.length,nivG=vit&&!gen&&!q;drawG(nivG?orden:[]);$('nivel').hidden=!vit||nivG;put($('nivel'),gen?`<a class="btn ghost" href="#bandas">‹ Todos los géneros</a><h3>${esc(gs[1].n)}</h3>`:'<h3>Resultados</h3>');$('nivel').style.setProperty('--a',gen?tintB(gs[1].b[0]):'#62b6ff');drawFlow(vit&&!nivG?orden.flatMap(([g,l])=>l.map(b=>[b,g.n])):[]);$('modo').hidden=!B.length;[...$('modo').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===forma));
 $('blist').innerHTML=vit?'':orden.map(([g,l])=>`<section class="gen" style="--a:${tintB(l[0])}"><h3>${esc(g.n)}</h3><div class="list">${l.map(bandCard).join('')}</div></section>`).join('')||`<p class="empty">${B.length?'Ninguna banda coincide.':own?'Aquí irá cada banda que escuchas, ordenada por género. Toca “Agregar banda” para empezar.':'Muy pronto, las primeras bandas.'}</p>`;
 $('genres').innerHTML=[...new Set([...GS.map(x=>x[1].n).filter(n=>n!=='Sin género'),...GEN])].map(n=>`<option value="${esc(n)}">`).join('');
-const f=q?LINK.flatMap(k=>data[k].filter(x=>norm(K[k].f.filter(z=>z[2]!=='file').map(z=>x[z[0]]).join(' ')).includes(q)).map(x=>card(k,x,1))):[];
+const f=q?LINK.flatMap(k=>data[k].filter(x=>norm(K[k].f.filter(z=>z[2]!=='file').map(z=>x[z[0]]).join(' ')).includes(q)).sort((a,b)=>az(a.titulo,b.titulo)).map(x=>card(k,x,1))):[];
 $('found').innerHTML=f.length?`<h3>En álbumes y canciones</h3><div class="list">${f.join('')}</div>`:'';
-$('names').innerHTML=['Pink Floyd',...B.map(b=>b.nombre)].map(n=>`<option value="${esc(n)}">`).join('');
+$('names').innerHTML=['Pink Floyd',...B.map(b=>b.nombre)].sort(az).map(n=>`<option value="${esc(n)}">`).join('');
 if(openSlug){const b=B.find(b=>slug(b.nombre)===openSlug);
 put($('fbox'),b?`<a class="btn ghost" href="#genero-${slug((b.genero||'').trim()||'Sin género')}">‹ ${esc((b.genero||'').trim()||'Sin género')}</a><div class="dos"><div>${img(b,b.nombre)||'<span class="disc" style="--c:var(--a);display:block"></span>'}${b.foto&&b.credito?`<p class="cre">Foto: ${esc(b.credito)}</p>`:''}${table(b)}</div><div><h2>${esc(b.nombre)}</h2>${texts(b)}<div class="row">${b.id?btn('edit','bandas',b.id,'Editar ficha','')+del('bandas',b.id):`<button data-a="new" data-k="bandas" data-b="${esc(b.nombre)}">Crear su ficha</button>`}</div></div></div>`:`<a class="btn ghost" href="#bandas">Volver a las bandas</a><p class="empty">${ready?'Esa banda ya no está en tu archivo.':'Cargando…'}</p>`);
 const l=b?of('coleccion',b.nombre):[];put($('fbox2'),b?work(b.nombre,'coleccion'):'');$('discog').hidden=!b;
@@ -559,7 +562,7 @@ if(!l.length){clearTimeout(esperaD);delete $('det').dataset.x;put($('det'),b?`<p
 drawDiscos(l);$('ficha').style.setProperty('--a',b?tintB(b):HUE[3])}
 document.querySelectorAll('img[data-f]').forEach(e=>{if(!FOTO[e.dataset.f])ojo.observe(e)});
 /* cada banda es un planeta del lobby */
-const P=[['Pink Floyd','floyd',HUE[0]],...B.slice(0,B.length>6?5:6).map(b=>[b.nombre,route(b.nombre),tintB(b)])];if(!B.length||B.length>6)P.push([B.length?'Ver todas':'Otras bandas','bandas','#62b6ff']);
+const P=[['Pink Floyd','floyd',HUE[0]],...B.slice(0,18).sort((a,b)=>az(a.nombre,b.nombre)).map((b,i)=>[b.nombre,route(b.nombre),HUE[(i+1)%HUE.length]])];if(!B.length||B.length>18)P.push([B.length?'Ver todas':'Otras bandas','bandas','#62b6ff']);
 if(JSON.stringify(P)!==sig){sig=JSON.stringify(P);window.planets=P;window.setPlanets?.(P)}}
 const tell=t=>{said=t;$('say').textContent=t;clearTimeout(tell.t);tell.t=setTimeout(()=>$('say').textContent='',5000)};
 /* formulario único para todo */
@@ -686,19 +689,50 @@ const oilM=new T.Mesh(new T.PlaneGeometry(2,2),oil);oilM.frustumCulled=false;oil
 // estrellas
 const st=[];for(let i=0;i<700;i++){const v=new T.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();v.multiplyScalar(40+Math.random()*30);st.push(v.x,v.y,v.z)}
 const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(st,3));const stars=new T.Points(sg,new T.PointsMaterial({color:0xffdbe2,size:.16}));scene.add(stars);
+/* ---------- DETALLES DEL ESPACIO ---------- piezas pequeñas detrás de todo, para no cargar la PC
+ c = centro en pantalla (-1 a 1), z = tamaño en píxeles, g = giro */
+const cosmos=new T.Group();scene.add(cosmos);
+const pieza=(frag,extra={})=>{const m=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,uniforms:{c:{value:new T.Vector2()},z:{value:new T.Vector2(100,100)},v:{value:new T.Vector2(1,1)},g:{value:0},t:{value:0},...extra},
+vertexShader:'uniform vec2 c,z,v;uniform float g;varying vec2 q;void main(){q=position.xy;vec2 p=q*z;p=mat2(cos(g),sin(g),-sin(g),cos(g))*p;gl_Position=vec4(c+p/v*2.,.99,1.);}',fragmentShader:'precision highp float;varying vec2 q;uniform float t;'+frag}));m.frustumCulled=false;m.renderOrder=-9;cosmos.add(m);return m};
+const RUIDO='float h2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}';
+/* agujero negro: sombra, anillo de luz y disco de gas visto casi de canto */
+const hoyo=pieza(RUIDO+`void main(){float r=length(q),R=.27;vec2 d=vec2(q.x,q.y*4.6);float dr=length(d),an=atan(d.y,d.x);
+float gas=smoothstep(.34,.46,dr)*(1.-smoothstep(.55,.98,dr))*(.55+.6*ns(vec2(an*3.+t*.5-dr*7.,dr*9.)));gas*=1.+.55*cos(an);
+float arco=exp(-pow((r-R*1.28)*13.,2.))*(.55+.45*smoothstep(-.2,.35,abs(q.y)))*(1.+.4*q.x);float anillo=exp(-pow((r-R*1.06)*46.,2.));
+float delante=step(q.y,0.);float hueco=1.-smoothstep(R*.96,R*1.02,r);gas*=1.-hueco*(1.-delante);
+vec3 cal=mix(vec3(1.,.42,.16),vec3(1.,.88,.66),clamp(gas*1.1,0.,1.));vec3 col=cal*gas+vec3(1.,.62,.32)*arco*.6+vec3(1.,.86,.7)*anillo*.42;col*=mix(1.,step(q.y,0.)*step(.02,gas),hueco*.98);
+float halo=exp(-r*4.2)*.16;col+=vec3(.75,.4,1.)*halo*(1.-hueco);float orilla=1.-smoothstep(.8,1.,r);gl_FragColor=vec4(col*.62*orilla,max(hueco*.95,clamp(gas*.55,0.,1.))*orilla);}`);
+/* galaxia espiral lejana */
+const gala=pieza(RUIDO+`void main(){vec2 p=vec2(q.x,q.y*2.1);float r=length(p),a=atan(p.y,p.x);float br=pow(.5+.5*cos(2.*a-7.5*log(r+.06)+t*.05),2.2);float f=exp(-r*3.1)*(1.-smoothstep(.7,1.,r));float gr=.6+.7*ns(p*17.);
+vec3 c=mix(vec3(.55,.7,1.),vec3(1.,.6,.88),smoothstep(.1,.75,r))*br*f*gr*1.25+vec3(1.,.9,.75)*exp(-r*r*70.)*.95;gl_FragColor=vec4(c*.62,0.);}`);
+/* estrellas que titilan, cada una a su ritmo */
+const chispas=[...Array(9)].map((_,i)=>{const m=pieza('uniform float f;void main(){vec2 a=abs(q);float b=exp(-length(q)*9.)+.5*(exp(-a.y*42.)*exp(-a.x*5.)+exp(-a.x*42.)*exp(-a.y*5.));float k=.35+.65*pow(.5+.5*sin(t*(.7+f*.13)+f*2.4),3.);gl_FragColor=vec4(mix(vec3(.75,.9,1.),vec3(1.,.8,.95),fract(f*.37))*b*k*(1.-smoothstep(.8,1.,length(q))),0.);}',{f:{value:i}});m.userData={x:[-.86,-.5,-.18,.12,.46,.82,.93,-.7,.28][i],y:[.2,.62,.86,-.88,.9,.55,-.5,-.86,.55][i],z:9+i*5%13};return m});
+/* estrellas fugaces: pasan de vez en cuando */
+const fugaz=[0,1].map(i=>{const m=pieza('uniform float p;void main(){float x=q.x*.5+.5;float a=smoothstep(0.,.18,p)*(1.-smoothstep(.62,1.,p));float cola=pow(x,2.6)*exp(-abs(q.y)*mix(9.,3.2,x));float punta=exp(-length(vec2((q.x-.9)*9.,q.y*1.3))*2.2)*1.4;gl_FragColor=vec4(mix(vec3(.45,.75,1.),vec3(1.),x)*(cola*.85+punta)*a,0.);}',{p:{value:0}});m.visible=false;m.userData={en:1.2+i*4.5,p:-1};return m});
+const espacio=dt=>{cosmos.visible=lob;if(!lob||!W)return;const wide=W>900,px=(yaw-.3)*-.05,py=(pitch-.5)*.12,pon=(m,x,y,z,h=z)=>{const u=m.material.uniforms;u.c.value.set(x+px*(1+z/200),y+py);u.z.value.set(z/2,h/2);u.v.value.set(W,H);u.t.value=flow};
+pon(hoyo,wide?-.62:-.55,wide?-.50:-.74,wide?Math.min(270,W*.17):130);hoyo.material.uniforms.g.value=-.32;
+pon(gala,wide?-.02:.62,wide?.70:-.52,wide?Math.min(300,W*.17):130);gala.material.uniforms.g.value=.5;
+chispas.forEach(m=>pon(m,m.userData.x,m.userData.y,m.userData.z*2.6));
+fugaz.forEach((m,i)=>{const d=m.userData;d.en-=dt;if(d.p<0&&d.en<=0&&on){d.p=0;d.x=-.9+Math.random()*1.5;d.y=.45+Math.random()*.5;d.a=-.28-Math.random()*.45;if(Math.random()<.4){d.a=Math.PI-d.a;d.x=-.1+Math.random()}d.l=150+Math.random()*130;d.v=.95+Math.random()*.5}
+if(d.p>=0){d.p+=dt*d.v;if(d.p>=1){d.p=-1;d.en=5+Math.random()*8+i*3;m.visible=false;return}m.visible=true;const rec=Math.min(W,1100)*.42*d.p;pon(m,d.x+Math.cos(d.a)*rec/W*2,d.y+Math.sin(d.a)*rec/H*2,d.l,5);m.material.uniforms.g.value=d.a;m.material.uniforms.p.value=d.p}})};
 // planetas
 const bands=(a,b,n)=>tex(256,128,(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle=b;for(let i=0;i<n;i++)g.fillRect(0,(i+.3)*h/n,w,h/n*(.25+.3*(i%2)))});
 const spots=(a,b)=>tex(256,128,(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle=b;for(let i=0;i<34;i++){g.beginPath();g.arc(14+(i*67)%(w-28),12+(i*41)%(h-24),3+(i*7)%9,0,7);g.fill()}});
 const tags=document.getElementById('tags'),sys=new T.Group();world.add(sys);let pl=[],lob=(hero.dataset.m||'inicio')==='inicio';
 const mix=(c,k)=>'#'+new T.Color(c).lerp(new T.Color(k>0?'#ffffff':'#000000'),Math.abs(k)).getHexString();
+const haloT=()=>tex(128,128,g=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,.9)');q.addColorStop(.4,'rgba(255,255,255,.42)');q.addColorStop(.7,'rgba(255,255,255,.1)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,128,128)});
 const build=P=>{sys.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});sys.clear();tags.textContent='';
-pl=P.map(([n,id,c],i)=>{const a=document.createElement('a');a.href='#'+id;a.textContent=n;tags.append(a);const s=i?[.38,.45,.34,.42,.36,.4][(i-1)%6]:.55,R=3.95+i*1.25/Math.max(1,P.length-1);
-const m=new T.Mesh(new T.SphereGeometry(s,32,20),new T.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.12,map:i%2?spots(c,mix(c,-.4)):bands(c,mix(c,i%4?-.4:.5),4+i),roughness:.42,metalness:.1}));m.userData={id,s,r:R,tag:a};sys.add(m);
-if(i%3===1){const o=new T.Mesh(new T.RingGeometry(s*1.45,s*1.9,64),new T.MeshBasicMaterial({color:c,side:T.DoubleSide,transparent:true,opacity:.55}));o.rotation.x=1.2;m.add(o)}
-const op=[];for(let j=0;j<=120;j++){const q=j/60*Math.PI;op.push(Math.cos(q)*R,0,Math.sin(q)*R)}const og=new T.BufferGeometry();og.setAttribute('position',new T.Float32BufferAttribute(op,3));sys.add(new T.Line(og,new T.LineBasicMaterial({color:c,transparent:true,opacity:.4})));return m})};
+const N=P.length,esc=N>13?.74:N>8?.86:1,vistas=new Set;
+pl=P.map(([n,id,c],i)=>{const a=document.createElement('a');a.href='#'+id;a.textContent=n;tags.append(a);const s=i?[.38,.45,.34,.42,.36,.4][(i-1)%6]*esc:.58,R=N<=6?3.95+i*1.25/Math.max(1,N-1):i?4.15+[0,.75,.35,1.1][i%4]:3.95;
+const m=new T.Mesh(new T.SphereGeometry(s,40,26),new T.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.05,map:i%2?spots(c,mix(c,-.42)):bands(c,mix(c,i%4?-.42:.5),4+i%7),roughness:.28,metalness:.15,emissive:new T.Color(c),emissiveIntensity:.2}));m.userData={id,s,r:R,tag:a};sys.add(m);
+/* atmósfera: borde encendido, reflejo de vidrio y halo */
+const at=new T.Mesh(new T.SphereGeometry(s*1.04,32,20),new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{c:{value:new T.Color(mix(c,.35))}},vertexShader:'varying vec3 n,e;void main(){vec4 q=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);e=normalize(-q.xyz);gl_Position=projectionMatrix*q;}',fragmentShader:'uniform vec3 c;varying vec3 n,e;void main(){vec3 N=normalize(n);float f=pow(1.-max(0.,dot(N,normalize(e))),2.6);float g=smoothstep(.93,.99,dot(N,normalize(vec3(-.45,.62,.65))))*.9+smoothstep(.35,.95,N.y)*.22;gl_FragColor=vec4(c*f*1.25+vec3(g),1.);}'}));m.add(at);
+const ha=new T.Sprite(new T.SpriteMaterial({map:haloT(),color:c,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.62}));ha.scale.setScalar(s*4.6);m.add(ha);
+if(i%3===1){const o=new T.Mesh(new T.RingGeometry(s*1.4,s*1.95,64),new T.MeshBasicMaterial({color:mix(c,.35),side:T.DoubleSide,transparent:true,opacity:.65}));o.rotation.x=1.2;m.add(o)}
+const kR=R.toFixed(2);if(!vistas.has(kR)){vistas.add(kR);const op=[];for(let j=0;j<=120;j++){const q=j/60*Math.PI;op.push(Math.cos(q)*R,0,Math.sin(q)*R)}const og=new T.BufferGeometry();og.setAttribute('position',new T.Float32BufferAttribute(op,3));sys.add(new T.Line(og,new T.LineBasicMaterial({color:N>6?'#9fdcff':c,transparent:true,opacity:N>6?.2:.32})))}return m})};
 build(window.planets||[]);
 // tamaño
-let on=true,W,H,yaw=.3,pitch=.5,time=2,flow=2,mv={...BASE0},to=mv;
+let on=true,W,H,yaw=.3,pitch=.5,time=2,flow=2,time2=0,mv={...BASE0},to=mv;
 /* encuadre: calcula la distancia para que nada se corte, en cualquier pantalla y ángulo */
 const caben=()=>{if(!W)return;const wide=W>900,tan=Math.tan(cam.fov*Math.PI/360),hp=H/2/tan,c=Math.cos(pitch),s=Math.sin(pitch),tt=[...hero.querySelectorAll('.title')].find(e=>e.offsetHeight);
 const L=wide?(lob?W*.30:W*.42):10,R=W-(wide?28:10),A=wide?22:(tt?tt.offsetTop+tt.offsetHeight:200)+12,B=Math.max(A+150,H-(wide?26:lob?72:14));
@@ -713,10 +747,11 @@ const goal=new T.Color(),U=wave.uniforms,O=oil.uniforms;
 const blend=f=>{for(const k in BASE0){mv[k]+=((to[k]||0)-mv[k])*f;if(U[k])U[k].value=mv[k]}if(to.w)for(let i=0;i<3;i++){U['c'+i].value.lerp(goal.set(to.w[i]),f);O['o'+i].value.lerp(goal.set(to.o[i]),f)}};
 window.setPlanets=P=>{build(P);caben();draw()};window.stageMode=m=>{lob=m==='inicio';sys.visible=lob;size()};
 window.setMood=m=>{to=m;if(!on){blend(1);draw()}};
-function draw(){if(!W||!hero.clientWidth)return;world.rotation.set(pitch,yaw,0);disc.rotation.y=-time*.35;wave.uniforms.t.value=oil.uniforms.t.value=flow;oil.uniforms.k.value=W/H;stars.rotation.y=yaw*.3+time*.004;
+let antes=0;
+function draw(){if(!W||!hero.clientWidth)return;espacio(Math.min(.1,Math.max(0,time2-antes)));antes=time2;world.rotation.set(pitch,yaw,0);disc.rotation.y=-time*.35;wave.uniforms.t.value=oil.uniforms.t.value=flow;oil.uniforms.k.value=W/H;stars.rotation.y=yaw*.3+time*.004;
  pl.forEach((m,i)=>{const a=1.1+i/pl.length*Math.PI*2+time*.11,u=m.userData;m.position.set(Math.cos(a)*u.r,.15,Math.sin(a)*u.r);m.rotation.y=time*.5});
  world.updateMatrixWorld();cam.updateMatrixWorld();
- pl.forEach(m=>{const u=m.userData;v.setFromMatrixPosition(m.matrixWorld);const z=v.z;v.y-=u.s+.15;v.project(cam);const w=u.w||(u.w=u.tag.offsetWidth),x=Math.min(W-w-8,Math.max(8,(v.x*.5+.5)*W-w/2)),y=Math.min(H-50,(-v.y*.5+.5)*H);u.tag.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;u.tag.style.zIndex=Math.round(z*10)+100});
+ pl.forEach(m=>{const u=m.userData;v.setFromMatrixPosition(m.matrixWorld);const z=v.z;v.project(cam);u.px=(v.x*.5+.5)*W;u.py=(-v.y*.5+.5)*H;v.setFromMatrixPosition(m.matrixWorld);v.y-=u.s+.15;v.project(cam);u.pr=Math.abs((-v.y*.5+.5)*H-u.py);const w=u.w||(u.w=u.tag.offsetWidth),x=Math.min(W-w-8,Math.max(8,(v.x*.5+.5)*W-w/2)),y=Math.min(H-50,(-v.y*.5+.5)*H);u.tag.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;u.tag.style.zIndex=Math.round(z*10)+100});
 
  ren.render(scene,cam)}
 document.fonts?.ready.then(()=>{pl.forEach(m=>m.userData.w=0);draw()});if(window.curMood)to=window.curMood;
@@ -726,14 +761,15 @@ const lab=()=>btn.textContent=on?'Pausar':'Girar';lab();btn.onclick=()=>{on=!on;
 const loop=n=>{requestAnimationFrame(loop);if(!on||!seen||document.hidden)return void(last=n);const dt=n-last;if(dt<30)return;last=n;
 /* si el equipo va lento, baja la resolución del 3D */
 lento+=(Math.min(dt,250)-lento)*.05;if(lento>62&&n>6000&&calidad>.6){calidad=calidad>1?1:.6;lento=33;ren.setPixelRatio(calidad)}
-const ds=Math.min(dt,100)/1000;if(!hold)time+=ds;flow+=ds*mv.sp;blend(.06);draw()};
+const ds=Math.min(dt,100)/1000;if(!hold)time+=ds;flow+=ds*mv.sp;time2+=ds;blend(.06);draw()};
 const io=new IntersectionObserver(e=>seen=e[0].isIntersecting);io.observe(hero);const rs=new ResizeObserver(size);rs.observe(hero);hero.querySelectorAll('.title').forEach(e=>rs.observe(e));sys.visible=lob;size();requestAnimationFrame(loop);
 tags.onpointerover=tags.onfocusin=()=>hold=true;tags.onpointerout=tags.onfocusout=()=>hold=false;
 // girar y tocar
-let dn=null;const ray=new T.Raycaster(),hit=e=>{const b=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)/W*2-1,-(e.clientY-b.top)/H*2+1),cam);return lob&&ray.intersectObjects(pl)[0]?.object.userData.id};
+let dn=null;const hit=e=>{if(!lob)return;const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let m=null,min=1e9;for(const p of pl){const u=p.userData,d=Math.hypot(x-u.px,y-u.py);if(d<Math.max(24,u.pr*1.1)&&d<min){min=d;m=p}}return m};
+const nombra=m=>{pl.forEach(p=>p.userData.tag.classList.toggle('on',p===m));hold=!!m;cv.style.cursor=m?'pointer':''};
 cv.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)};
-cv.onpointermove=e=>{if(!dn)return void(cv.style.cursor=hit(e)?'pointer':'');const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn.m+=Math.abs(dx)+Math.abs(dy);dn.x=e.clientX;dn.y=e.clientY;yaw+=dx*.006;pitch=Math.min(1.35,Math.max(.12,pitch+dy*.005));caben();draw()};
-cv.onpointerup=e=>{if(dn&&dn.m<8){const id=hit(e);if(id)location.hash=id}dn=null};cv.onpointercancel=()=>dn=null;
+cv.onpointermove=e=>{if(!dn)return void(e.pointerType==='mouse'&&nombra(hit(e)));const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn.m+=Math.abs(dx)+Math.abs(dy);dn.x=e.clientX;dn.y=e.clientY;yaw+=dx*.006;pitch=Math.min(1.35,Math.max(.12,pitch+dy*.005));caben();draw()};
+cv.onpointerup=e=>{if(dn&&dn.m<8){const m=hit(e);if(m){nombra();location.hash=m.userData.id}}dn=null};cv.onpointerleave=()=>nombra();cv.onpointercancel=()=>dn=null;
 }catch(e){document.getElementById('stage').classList.add('nogl')}
 </script>
 </body>
