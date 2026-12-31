@@ -73,7 +73,12 @@ main>div{min-height:calc(100vh - 58px)}
 .item h3{color:var(--a)}.band-c{text-decoration:none}.band-c .disc{width:96px;box-shadow:0 10px 16px -4px #000}.cnt{font-size:15px}.tag{align-self:start;margin-top:auto;padding:4px 12px;border-radius:99px;background:var(--a);color:#0c0b12;font-size:14px;font-weight:500}
 .dos{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:24px;align-items:start}.dos img{width:100%;border-radius:18px;box-shadow:var(--up)}.dos h3{margin:18px 0 6px}.dos p{white-space:pre-wrap;overflow-wrap:anywhere}.dos .lead{margin:12px 0}
 @media(max-width:640px){.dos{grid-template-columns:minmax(0,1fr)}.dos>.disc{width:150px}}
-#found h3{margin:44px 0 18px}#floyd,#pfw{--a:#ff6b7f}#bandas{--a:#62b6ff}#inicio .band{--a:#ffb454}
+#found h3{margin:44px 0 18px}
+.title .op{font-size:15px;color:#cfc9e2}
+#gens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#gens button{background:#1c1928;color:var(--ink)}#gens button[aria-pressed=true]{background:var(--ink);color:#0c0b12}
+.gen{margin-top:40px}.gen>h3{display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.8vw,30px);color:var(--a);margin-bottom:18px}.gen>h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--a),transparent)}
+.facts2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:20px 0 0;padding:18px;border-radius:18px;background:var(--card);box-shadow:var(--up);font-size:15px}.facts2 dt{color:var(--a);font-weight:500}.facts2 dd{margin:0;overflow-wrap:anywhere}
+.quote{padding:18px 22px;border-left:4px solid var(--a);border-radius:0 18px 18px 0;background:var(--card);font-size:18px}.pts{color:var(--a);letter-spacing:3px}#floyd,#pfw{--a:#ff6b7f}#bandas{--a:#62b6ff}#inicio .band{--a:#ffb454}
 dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:clamp(18px,4vw,30px);border:0;border-radius:22px;background:#1a1725;color:var(--ink);box-shadow:var(--up),0 0 0 100vmax #000a}dialog::backdrop{background:transparent}
 #ff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:18px 0}
 #say{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:40;padding:10px 20px;border-radius:99px;background:var(--ink);color:#0c0b12;font-weight:500}#say:empty{display:none}
@@ -84,8 +89,8 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
 <div class="slot"><header id="stage">
   <canvas id="gl" aria-label="Vinilo en 3D que gira rodeado de planetas"></canvas>
   <div id="flat" class="disc" style="--c:conic-gradient(#ff6b7f,#ffb454,#6fe3a4,#62b6ff,#b99bff,#ff6b7f)"></div>
-  <div class="title lob"><h1>Órbita 33</h1><p>El universo de la música que escucho. Cada planeta es una banda con su historia: toca uno para entrar.</p></div>
-  <div class="title flo"><h1>Pink Floyd</h1><p>La banda que está en el centro de todo. Elige un año y las luces cambian con cada disco.</p><p id="mood" role="status"></p></div>
+  <div class="title lob"><h1>Órbita 33</h1><p>La música que me ha acompañado, contada a mi manera.</p><p class="op">Este es un sitio de opinión personal.</p></div>
+  <div class="title flo"><h1>Pink Floyd</h1><p>La banda que está en el centro de todo.</p><p id="mood" role="status"></p></div>
   <div id="tags"></div>
   <div class="ctl"><div id="years" role="group" aria-label="Ambiente por disco"></div><button id="pause" class="ghost">Pausar</button></div>
 </header></div>
@@ -131,7 +136,7 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
 </style>
 <section id="discos" class="band"><div class="in">
   <h2>Los 15 discos de estudio</h2>
-  <p class="lead">Elige un año para ver la ficha de cada disco.</p>
+  <p class="lead">De 1967 a 2014, disco por disco.</p>
   <div class="shelf"><div id="rack"></div>
   <div id="one"><h3 id="aT"></h3><p id="aD"></p><div class="peak"><span><b id="aU"></b>Reino Unido</span><span><b id="aE"></b>Estados Unidos</span></div><p id="aN"></p>
     <div class="row" style="margin:0 0 20px"><button id="see">Ver su ambiente</button><a class="btn ghost" id="spo">Buscar en Spotify</a><a class="btn ghost" id="you">Buscar en YouTube</a></div>
@@ -140,15 +145,15 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
 </div></section>
 
 
-<section id="pfw" class="band"><div class="in"><h2>Mi historia con Pink Floyd</h2><p class="lead">Lo que he investigado, lo que escucho y lo que guardo de la banda.</p><div id="pfwork"></div></div></section>
+<section id="pfw" class="band"><div class="in"><h2>Pink Floyd, según yo</h2><div id="pfwork"></div></div></section>
 </div>
-<div id="bandas" hidden><section class="band"><div class="in"><h2>Otras bandas</h2><p class="lead">Un expediente por cada banda que escucho: su historia, mis notas con fuentes, canciones y piezas.</p>
-<div class="bar"><label>Buscar en todo<input id="q" type="search"></label><label>Investigación<select id="est"><option value="">Todas</option><option>Por investigar</option><option>Investigando</option><option>Completa</option></select></label><button data-a="new" data-k="bandas">Agregar banda</button></div><div class="list" id="blist"></div><div id="found"></div></div></section></div>
+<div id="bandas" hidden><section class="band"><div class="in"><h2>Otras bandas</h2><p class="lead">Mi enciclopedia personal, ordenada por género.</p>
+<div class="bar"><label>Buscar en todo<input id="q" type="search"></label><button data-a="new" data-k="bandas">Agregar banda</button><button data-a="new" data-k="coleccion">Agregar álbum</button><button data-a="new" data-k="musica">Agregar canción</button></div><div id="gens" role="group" aria-label="Géneros"></div><div id="blist"></div><div id="found"></div></div></section></div>
 <div id="ficha" hidden><section class="band"><div class="in" id="fbox"></div></section></div>
 </main>
 <dialog id="dlg" aria-labelledby="ft"><form id="form"><h3 id="ft"></h3><div id="ff"></div><p id="fm" role="alert"></p><div class="row"><button id="ok">Guardar</button><button type="button" class="ghost" id="no">Cancelar</button></div></form></dialog>
-<datalist id="names"></datalist><div id="say" role="status"></div>
-<footer class="band"><div class="in"><h3>Órbita 33</h3><p>Sitio personal hecho por un fan. No es un sitio oficial de Pink Floyd.</p><div id="mode"><span id="mtxt">Modo consulta: puedes ver y buscar, solo el dueño edita.</span><button id="login" class="ghost">Entrar como dueño</button><button id="peek" class="ghost" hidden>Ver como visitante</button></div></div></footer>
+<datalist id="names"></datalist><datalist id="genres"></datalist><div id="say" role="status"></div>
+<footer class="band"><div class="in"><h3>Órbita 33</h3><p>Sitio de opinión personal, hecho por un fan de la música. No es un sitio oficial de ninguna banda.</p><div id="mode"><span id="mtxt"></span><button id="login" class="ghost">Entrar como dueño</button><button id="peek" class="ghost" hidden>Ver como visitante</button></div></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.5.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.5.1/firebase-auth-compat.js"></script>
@@ -216,19 +221,23 @@ pick(cur);$('see').onclick=()=>{amb=cur;mood(amb);scrollTo({top:0,behavior:'smoo
 const PF='pink floyd',norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 const slug=n=>{const a=norm(n),b=a.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(/^[a-z0-9 ]+$/.test(a))return b;let h=7;for(const c of a)h=(h*31+c.codePointAt(0))>>>0;return(b?b+'-':'')+h.toString(36)};
 const tint=n=>{let h=0;for(const c of norm(n))h=(h*31+c.codePointAt(0))>>>0;return HUE[h%HUE.length]};
-const FO=['foto','Foto (opcional)','file'];
+const FO=['foto','Foto propia (opcional)','file'],PTS=['puntaje','Mi puntaje',['Sin puntaje','5 de 5','4 de 5','3 de 5','2 de 5','1 de 5']],URLF=['enlace','Enlace (https://…)','url'];
+const GEN=['Rock progresivo','Rock psicodélico','Rock clásico','Hard rock','Metal','Punk','New wave','Grunge','Rock alternativo','Rock en español','Blues','Jazz','Soul y funk','Reggae','Folk','Pop','Electrónica','Clásica'];
+/* cada campo: [clave, etiqueta, tipo, obligatorio, idea para escribir] */
 const K={
-bandas:{one:'banda',who:'nombre',f:[['nombre','Nombre de la banda o artista','text',1],['pais','País o ciudad','text'],['inicio','Año en que empezó','number'],['genero','Género','text'],['estado','Investigación',['Por investigar','Investigando','Completa']],['resumen','Su historia, en resumen','area'],['descubri','Cómo la descubrí','area'],FO]},
-bitacora:{one:'nota',h:'Investigación y recuerdos',who:'banda',none:'Sin notas todavía. Anota un dato, una historia o un recuerdo.',f:[['titulo','Título','text',1],['banda','Banda','band'],['fecha','Fecha','date'],['texto','Lo que encontré o recuerdo','area',1],['enlace','Fuente (https://…)','url'],FO],sub:x=>[x.fecha&&x.fecha.split('-').reverse().join('/')],txt:'texto',go:'Ver fuente'},
-musica:{one:'canción',h:'Canciones',who:'artista',none:'Sin canciones todavía.',f:[['titulo','Canción','text',1],['artista','Banda','band'],['tipo','Tipo',['La escucho','La toco','Es mía']],['enlace','Enlace de Spotify o YouTube (https://…)','url'],['nota','Por qué me gusta','area']],sub:x=>[x.tipo],txt:'nota',go:'Escuchar'},
-coleccion:{one:'pieza',h:'Mi colección',who:'artista',none:'Sin piezas todavía.',f:[['titulo','Título','text',1],['artista','Banda','band'],['formato','Formato',['Vinilo','CD','Casete','DVD o Blu-ray','Libro','Otro recuerdo']],['anio','Año de edición','number'],['estado','Estado',['Nuevo','Muy bueno','Bueno','Con desgaste']],['historia','Cómo llegó a mí','area'],FO],sub:x=>[x.formato,x.anio,x.estado],txt:'historia'}};
-const LINK=['bitacora','musica','coleccion'],data={bandas:[],bitacora:[],musica:[],coleccion:[]};
+bandas:{one:'banda',who:'nombre',f:[['nombre','Banda o artista','text',1],['genero','Género principal','genre',1],['pais','País o ciudad','text'],['anios','Años activos','text',0,'1968 a 1980'],['integrantes','Integrantes','text'],['resumen','Su historia','area',0,'Cómo empezó, qué la hizo distinta y en qué terminó. Dos o tres párrafos bastan.'],['opinion','Lo que pienso de ella','area',0,'Qué te hace sentir, qué te gusta y qué no.'],['descubri','Cómo la descubrí','area',0,'Dónde estabas, quién te la mostró, qué sonaba.'],['empezar','Por dónde empezar a escucharla','area',0,'El disco o las tres canciones que le pondrías a un amigo.'],['enlace','Fuente o sitio oficial (https://…)','url'],FO]},
+coleccion:{one:'álbum',h:'Álbumes',who:'artista',none:'Sin álbumes todavía.',f:[['titulo','Álbum','text',1],['artista','Banda','band',1],['anio','Año','number'],PTS,['historia','Mi opinión del álbum','area',0,'Cómo suena de principio a fin y por qué vale la pena, o por qué no.'],['destacadas','Canciones que destaco','text'],URLF,FO],sub:x=>[x.anio],txt:'historia',go:'Escuchar'},
+musica:{one:'canción',h:'Canciones',who:'artista',none:'Sin canciones todavía.',f:[['titulo','Canción','text',1],['artista','Banda','band',1],['album','Álbum','text'],['anio','Año','number'],PTS,['nota','Mi opinión de la canción','area',0,'El momento exacto que te atrapa, la letra, un recuerdo.'],URLF],sub:x=>[x.album,x.anio],txt:'nota',go:'Escuchar'},
+bitacora:{one:'nota',old:1,h:'Notas anteriores',who:'banda',none:'',f:[['titulo','Título','text',1],['banda','Banda','band',1],['fecha','Fecha','date'],['texto','Texto','area',1],['enlace','Fuente (https://…)','url'],FO],sub:x=>[x.fecha&&x.fecha.split('-').reverse().join('/')],txt:'texto',go:'Ver fuente'}};
+const LINK=['coleccion','musica','bitacora'],data={bandas:[],bitacora:[],musica:[],coleccion:[]};
 let own=false,owner=false;
-let ask='',form=null,openSlug='',ready=false,said='';
+let ask='',gen='',form=null,openSlug='',ready=false,said='';
 const when=x=>(x.fecha?Date.parse(x.fecha+'T12:00'):0)||x.creado||0;
 const isOf=(k,x,n)=>{const a=norm(x[K[k].who]);return a===n||(!a&&n===PF)};
-const of=(k,n)=>data[k].filter(x=>isOf(k,x,norm(n))).sort((a,b)=>when(b)-when(a));
-/* todas las bandas: las que tienen ficha y las que solo aparecen en notas, canciones o piezas */
+const of=(k,n)=>data[k].filter(x=>isOf(k,x,norm(n))).sort((a,b)=>k==='coleccion'?(+a.anio||9999)-(+b.anio||9999):when(b)-when(a));
+/* las bandas del mismo género comparten color */
+const tintB=b=>tint(b.genero||b.nombre),ficha=n=>data.bandas.find(b=>norm(b.nombre)===norm(n)),tintN=n=>norm(n)===PF||!norm(n)?HUE[0]:tintB(ficha(n)||{nombre:n});
+/* todas las bandas: las que tienen ficha y las que solo aparecen en álbumes o canciones */
 const bands=()=>{const m=new Map();data.bandas.forEach(b=>{if(norm(b.nombre)!==PF)m.set(norm(b.nombre),b)});
 LINK.forEach(k=>data[k].forEach(x=>{const n=x[K[k].who];if(norm(n)&&norm(n)!==PF&&!m.has(norm(n)))m.set(norm(n),{nombre:n.trim(),creado:x.creado})}));
 return[...m.values()].sort((a,b)=>(b.creado||0)-(a.creado||0))};
@@ -240,36 +249,44 @@ const img=(x,t)=>/^[\w-]+$/.test(x.foto||'')?`<img data-f="${x.foto}" src="${FOT
 const btn=(a,k,id,t,c='ghost')=>`<button class="${c}" data-a="${a}" data-k="${k}" data-id="${esc(id)}">${t}</button>`;
 const del=(k,id)=>btn('del',k,id,ask===id?'¿Seguro? Eliminar':'Eliminar');
 const route=n=>norm(n)===PF||!norm(n)?'floyd':'banda-'+slug(n);
-const card=(k,x,withBand)=>{const n=x[K[k].who]||'Pink Floyd';return`<article class="item" style="--a:${norm(n)===PF?HUE[0]:tint(n)}">${img(x,x.titulo)}<h3>${esc(x.titulo)}</h3><div>${[withBand&&`<a href="#${route(n)}">${esc(n)}</a>`,...K[k].sub(x).map(v=>v&&esc(v))].filter(Boolean).join(' · ')}</div><p>${esc(x[K[k].txt])}</p><div class="row">${/^https:\/\//.test(x.enlace||'')?`<a href="${esc(x.enlace)}">${K[k].go}</a>`:''}${btn('edit',k,x.id,'Editar')}${del(k,x.id)}</div></article>`};
-const work=n=>LINK.map(k=>{const r=of(k,n);return`<div class="blk"><div class="hd"><h3>${K[k].h}${r.length?` (${r.length})`:''}</h3><button data-a="new" data-k="${k}" data-b="${esc(n)}">Agregar ${K[k].one}</button></div><div class="${k==='bitacora'?'time':'list'}">${r.map(x=>card(k,x)).join('')||`<p class="empty">${own?K[k].none:'Todavía no hay nada aquí.'}</p>`}</div></div>`}).join('');
+const pts=x=>{const n=parseInt(x.puntaje);return n>=1&&n<=5?`<div class="pts" role="img" aria-label="${n} de 5">${'●'.repeat(n)}${'○'.repeat(5-n)}</div>`:''};
+const card=(k,x,withBand)=>{const n=x[K[k].who]||'Pink Floyd';return`<article class="item" style="--a:${tintN(n)}">${img(x,x.titulo)}<h3>${esc(x.titulo)}</h3><div>${[withBand&&`<a href="#${route(n)}">${esc(n)}</a>`,...K[k].sub(x).map(v=>v&&esc(v))].filter(Boolean).join(' · ')}</div>${pts(x)}<p>${esc(x[K[k].txt])}</p>${x.destacadas?`<p><b>Destaco:</b> ${esc(x.destacadas)}</p>`:''}<div class="row">${/^https:\/\//.test(x.enlace||'')?`<a href="${esc(x.enlace)}">${K[k].go}</a>`:''}${btn('edit',k,x.id,'Editar')}${del(k,x.id)}</div></article>`};
+const work=n=>LINK.map(k=>{const r=of(k,n);if(!r.length&&(K[k].old||(k==='coleccion'&&norm(n)===PF)))return'';return`<div class="blk"><div class="hd"><h3>${K[k].h}${r.length?` (${r.length})`:''}</h3>${K[k].old?'':`<button data-a="new" data-k="${k}" data-b="${esc(n)}">Agregar ${K[k].one}</button>`}</div><div class="${k==='coleccion'?'time':'list'}">${r.map(x=>card(k,x)).join('')||`<p class="empty">${own?K[k].none:'Todavía no hay nada aquí.'}</p>`}</div></div>`}).join('');
 const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
-const bandCard=b=>{const n=b.nombre;return`<a class="item band-c" href="#${route(n)}" style="--a:${tint(n)}">${img(b,n)||'<span class="disc" style="--c:var(--a)"></span>'}<h3>${esc(n)}</h3><div>${[b.genero,b.pais,b.inicio&&'desde '+b.inicio].filter(Boolean).map(esc).join(' · ')||'Sin ficha todavía'}</div><div class="cnt">${plural(of('bitacora',n).length,'nota','notas')}, ${plural(of('musica',n).length,'canción','canciones')}, ${plural(of('coleccion',n).length,'pieza','piezas')}</div><span class="tag">${esc(b.estado||'Por investigar')}</span></a>`};
+const bandCard=b=>{const n=b.nombre;return`<a class="item band-c" href="#${route(n)}" style="--a:${tintB(b)}">${img(b,n)||'<span class="disc" style="--c:var(--a)"></span>'}<h3>${esc(n)}</h3><div>${[b.pais,b.anios].filter(Boolean).map(esc).join(' · ')}</div><div class="cnt">${plural(of('coleccion',n).length,'álbum','álbumes')}, ${plural(of('musica',n).length,'canción','canciones')}</div></a>`};
+/* cuerpo de la ficha: solo muestra lo que ya escribiste */
+const texts=b=>[['opinion','Lo que pienso de ella'],['resumen','Su historia'],['descubri','Cómo la descubrí'],['empezar','Por dónde empezar']].filter(([k])=>b[k]).map(([k,t])=>`<h3>${t}</h3><p${k==='opinion'?' class="quote"':''}>${esc(b[k])}</p>`).join('')+(/^https:\/\//.test(b.enlace||'')?`<p><a href="${esc(b.enlace)}">Fuente o sitio oficial</a></p>`:'');
+const table=b=>{const f=[['Género',b.genero],['Origen',b.pais],['Años activos',b.anios],['Integrantes',b.integrantes]].filter(x=>x[1]);return f.length?`<dl class="facts2">${f.map(([a,c])=>`<dt>${a}</dt><dd>${esc(c)}</dd>`).join('')}</dl>`:''};
 let sig='';
 function draw(){
 const B=bands();$('opl').classList.toggle('noop',!$('opinion').value);
 /* lobby */
-$('nums').innerHTML=[[B.length+1,B.length?'bandas en órbita':'banda en órbita',HUE[0]],[data.bitacora.length,data.bitacora.length===1?'nota de investigación':'notas de investigación',HUE[1]],[data.musica.length,data.musica.length===1?'canción':'canciones',HUE[2]],[data.coleccion.length,data.coleccion.length===1?'pieza en mi colección':'piezas en mi colección',HUE[3]]].map(([n,t,c])=>`<div style="--a:${c}"><strong>${n}</strong>${t}</div>`).join('');
+const G=new Map();B.forEach(b=>{const g=(b.genero||'').trim(),k=norm(g);if(!G.has(k))G.set(k,{n:g||'Sin género',b:[]});G.get(k).b.push(b)});
+const GS=[...G].sort(([a,x],[c,y])=>!a?1:!c?-1:x.n.localeCompare(y.n,'es'));if(gen&&!G.has(gen.slice(1)))gen='';
+const na=data.coleccion.length+Object.values(ops).filter(Boolean).length,nc=data.musica.length,ng=[...G.keys()].filter(Boolean).length;
+$('nums').innerHTML=[[B.length+1,B.length?'bandas':'banda',HUE[0]],[ng,ng===1?'género':'géneros',HUE[1]],[na,na===1?'álbum comentado':'álbumes comentados',HUE[2]],[nc,nc===1?'canción comentada':'canciones comentadas',HUE[3]]].map(([n,t,c])=>`<div style="--a:${c}"><strong>${n}</strong>${t}</div>`).join('');
 const last=LINK.flatMap(k=>data[k].map(x=>[k,x])).sort((a,b)=>(b[1].creado||0)-(a[1].creado||0)).slice(0,6);
-$('last').innerHTML=last.map(([k,x])=>card(k,x,1)).join('')||`<p class="empty">${ready?(own?'Tu archivo está vacío. Empieza por agregar una banda que escuches mucho.':'Todavía no hay nada publicado en este archivo.'):'Cargando el archivo…'}</p>`;
+$('last').innerHTML=last.map(([k,x])=>card(k,x,1)).join('')||`<p class="empty">${ready?(own?'Tu archivo está vacío. Empieza por agregar una banda que escuches mucho.':'Muy pronto, las primeras historias.'):'Cargando el archivo…'}</p>`;
 /* Pink Floyd, lista y expediente */
-$('pfwork').innerHTML=work('Pink Floyd');
-const q=norm($('q').value),e=$('est').value;
-const r=B.filter(b=>(!e||(b.estado||'Por investigar')===e)&&norm([b.nombre,b.genero,b.pais,b.resumen,b.descubri].join(' ')).includes(q));
-$('blist').innerHTML=r.map(bandCard).join('')||`<p class="empty">${B.length?'Ninguna banda coincide.':own?'Aquí irá cada banda que escuchas, con su propia historia. Toca “Agregar banda” para empezar.':'Todavía no hay otras bandas en este archivo.'}</p>`;
+const pf=ficha('Pink Floyd');$('pfwork').innerHTML=(pf?`<div class="dosp">${texts(pf)}<div class="row">${btn('edit','bandas',pf.id,'Editar mi texto','')}</div></div>`:`<div class="row"><button data-a="new" data-k="bandas" data-b="Pink Floyd">Escribir sobre la banda</button></div>`)+work('Pink Floyd');
+const q=norm($('q').value),fit=b=>norm(K.bandas.f.filter(z=>z[2]!=='file').map(z=>b[z[0]]).join(' ')).includes(q);
+$('gens').innerHTML=GS.length>1?[['','Todos'],...GS.map(([k,g])=>['g'+k,g.n])].map(([k,n])=>`<button data-g="${esc(k)}" aria-pressed="${gen===k}">${esc(n)}</button>`).join(''):'';
+$('blist').innerHTML=GS.filter(([k])=>!gen||gen==='g'+k).map(([k,g])=>[g,g.b.filter(fit).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'))]).filter(x=>x[1].length).map(([g,l])=>`<section class="gen" style="--a:${tintB(l[0])}"><h3>${esc(g.n)}</h3><div class="list">${l.map(bandCard).join('')}</div></section>`).join('')||`<p class="empty">${B.length?'Ninguna banda coincide.':own?'Aquí irá cada banda que escuchas, ordenada por género. Toca “Agregar banda” para empezar.':'Muy pronto, las primeras bandas.'}</p>`;
+$('genres').innerHTML=[...new Set([...GS.map(x=>x[1].n).filter(n=>n!=='Sin género'),...GEN])].map(n=>`<option value="${esc(n)}">`).join('');
 const f=q?LINK.flatMap(k=>data[k].filter(x=>norm(K[k].f.filter(z=>z[2]!=='file').map(z=>x[z[0]]).join(' ')).includes(q)).map(x=>card(k,x,1))):[];
-$('found').innerHTML=f.length?`<h3>En tus notas, canciones y piezas</h3><div class="list">${f.join('')}</div>`:'';
+$('found').innerHTML=f.length?`<h3>En álbumes y canciones</h3><div class="list">${f.join('')}</div>`:'';
 $('names').innerHTML=['Pink Floyd',...B.map(b=>b.nombre)].map(n=>`<option value="${esc(n)}">`).join('');
 if(openSlug){const b=B.find(b=>slug(b.nombre)===openSlug);
-$('fbox').innerHTML=b?`<a class="btn ghost" href="#bandas">Volver a las bandas</a><div class="dos">${img(b,b.nombre)||'<span class="disc" style="--c:var(--a)"></span>'}<div><h2>${esc(b.nombre)}</h2><p class="lead">${[b.genero,b.pais,b.inicio&&'desde '+b.inicio,'Investigación: '+(b.estado||'Por investigar').toLowerCase()].filter(Boolean).map(esc).join(' · ')}</p>${b.resumen?`<h3>Su historia</h3><p>${esc(b.resumen)}</p>`:''}${b.descubri?`<h3>Cómo la descubrí</h3><p>${esc(b.descubri)}</p>`:''}<div class="row">${b.id?btn('edit','bandas',b.id,'Editar ficha','')+del('bandas',b.id):`<button data-a="new" data-k="bandas" data-b="${esc(b.nombre)}">Crear su ficha</button>`}</div></div></div>${work(b.nombre)}`:`<a class="btn ghost" href="#bandas">Volver a las bandas</a><p class="empty">${ready?'Esa banda ya no está en tu archivo.':'Cargando…'}</p>`;
-$('ficha').style.setProperty('--a',b?tint(b.nombre):HUE[3])}
+$('fbox').innerHTML=b?`<a class="btn ghost" href="#bandas">Volver a las bandas</a><div class="dos"><div>${img(b,b.nombre)||'<span class="disc" style="--c:var(--a);display:block"></span>'}${table(b)}</div><div><h2>${esc(b.nombre)}</h2>${texts(b)}<div class="row">${b.id?btn('edit','bandas',b.id,'Editar ficha','')+del('bandas',b.id):`<button data-a="new" data-k="bandas" data-b="${esc(b.nombre)}">Crear su ficha</button>`}</div></div></div>${work(b.nombre)}`:`<a class="btn ghost" href="#bandas">Volver a las bandas</a><p class="empty">${ready?'Esa banda ya no está en tu archivo.':'Cargando…'}</p>`;
+$('ficha').style.setProperty('--a',b?tintB(b):HUE[3])}
 document.querySelectorAll('img[data-f]').forEach(e=>{if(!FOTO[e.dataset.f])ojo.observe(e)});
 /* cada banda es un planeta del lobby */
-const P=[['Pink Floyd','floyd',HUE[0]],...B.slice(0,B.length>6?5:6).map(b=>[b.nombre,route(b.nombre),tint(b.nombre)])];if(!B.length||B.length>6)P.push([B.length?'Ver todas':'Otras bandas','bandas','#62b6ff']);
+const P=[['Pink Floyd','floyd',HUE[0]],...B.slice(0,B.length>6?5:6).map(b=>[b.nombre,route(b.nombre),tintB(b)])];if(!B.length||B.length>6)P.push([B.length?'Ver todas':'Otras bandas','bandas','#62b6ff']);
 if(JSON.stringify(P)!==sig){sig=JSON.stringify(P);window.planets=P;window.setPlanets?.(P)}}
 const tell=t=>{said=t;$('say').textContent=t;clearTimeout(tell.t);tell.t=setTimeout(()=>$('say').textContent='',5000)};
 /* formulario único para todo */
 const openForm=(k,x,pre={},vals)=>{if(!own)return;form={k,old:x||null};const s=K[k];$('ft').textContent=(x?'Editar ':'Agregar ')+s.one;
-$('ff').innerHTML=s.f.map(([n,l,t,r])=>{const a=`id="f-${n}"${r?' required':''}`;return`<label class="${t==='area'?'wide':''}">${l}${Array.isArray(t)?`<select ${a}>${t.map(o=>`<option>${o}</option>`).join('')}</select>`:t==='area'?`<textarea ${a} rows="4" maxlength="20000"></textarea>`:`<input ${a} type="${t==='band'?'text':t}" maxlength="300"${t==='band'?' list="names" autocomplete="off"':''}${t==='file'?' accept="image/*"':''}${t==='number'?' min="1000" max="2100"':''}>`}</label>`}).join('');
+$('ff').innerHTML=s.f.map(([n,l,t,r,h])=>{const a=`id="f-${n}"${r?' required':''}${h?` placeholder="${h}"`:''}`;return`<label class="${t==='area'?'wide':''}">${l}${Array.isArray(t)?`<select ${a}>${t.map(o=>`<option>${o}</option>`).join('')}</select>`:t==='area'?`<textarea ${a} rows="4" maxlength="20000"></textarea>`:`<input ${a} type="${t==='band'||t==='genre'?'text':t}" maxlength="300"${t==='band'?' list="names" autocomplete="off"':t==='genre'?' list="genres" autocomplete="off"':''}${t==='file'?' accept="image/*"':''}${t==='number'?' min="1000" max="2100"':''}>`}</label>`}).join('');
 s.f.forEach(([n,,t])=>{if(t==='file')return;const v=vals?.[n]??x?.[n]??pre[n]??(Array.isArray(t)?t[0]:'');$('f-'+n).value=v});
 $('fm').textContent='';if(!$('dlg').open)$('dlg').showModal()};
 $('no').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>form=null);
@@ -283,11 +300,11 @@ $('form').onsubmit=async e=>{e.preventDefault();if(!form)return;const{k,old}=for
 s.f.forEach(([n,,t])=>{if(t!=='file')o[n]=$('f-'+n).value.trim()});
 if(k==='bitacora'&&!o.fecha){const d=new Date();o.fecha=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 if(o.enlace&&!o.enlace.startsWith('https://'))return void($('fm').textContent='El enlace debe empezar con https://');
-if(k==='bandas'){if(norm(o.nombre)===PF)return void($('fm').textContent='Pink Floyd ya tiene su propia pestaña.');if(data.bandas.some(b=>b.id!==id&&norm(b.nombre)===norm(o.nombre)))return void($('fm').textContent='Esa banda ya tiene ficha.')}
+if(k==='bandas'){const g=[...GEN,...data.bandas.map(b=>b.genero||'')].find(g=>norm(g)===norm(o.genero));o.genero=g||o.genero.charAt(0).toUpperCase()+o.genero.slice(1);if(old&&norm(old.nombre)===PF)o.nombre='Pink Floyd';if(data.bandas.some(b=>b.id!==id&&norm(b.nombre)===norm(o.nombre)))return void($('fm').textContent='Esa banda ya tiene ficha.')}
 const file=$('f-foto')?.files[0];go.disabled=true;
 try{if(!db)throw 0;if(file){$('fm').textContent='Subiendo la foto…';o.foto=await photo(file)}
 await db.doc(k+'/'+id).set(o);if(file&&old?.foto)files.delete(old.foto).catch(()=>{});
-/* si cambia el nombre de la banda, sus notas, canciones y piezas la siguen */
+/* si cambia el nombre de la banda, sus álbumes y canciones la siguen */
 if(k==='bandas'&&old&&old.nombre!==o.nombre){for(const l of LINK)for(const x of data[l].filter(x=>norm(x[K[l].who])===norm(old.nombre)))await db.doc(l+'/'+x.id).set({...clean(x),[K[l].who]:o.nombre});if(openSlug)location.hash=route(o.nombre)}
 $('dlg').close();tell('Guardado');if(k==='bandas'&&!old)location.hash=route(o.nombre)}catch(x){$('fm').textContent=x?.say||NO}go.disabled=false};
 document.querySelector('main').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||!own)return;const{a,k,id}=b.dataset;
@@ -296,10 +313,10 @@ const x=data[k].find(x=>x.id===id);if(!x)return;
 if(a==='edit')return openForm(k,x);
 if(ask!==id){ask=id;draw();return void document.querySelector(`[data-a=del][data-id="${CSS.escape(id)}"]`)?.focus()}
 ask='';try{await db.doc(k+'/'+id).delete();if(x.foto)files?.delete(x.foto).catch(()=>{});tell('Eliminado')}catch{tell(NO)}draw()});
-$('q').oninput=$('est').onchange=()=>draw();
+$('q').oninput=()=>draw();$('gens').onclick=e=>{const b=e.target.closest('button');if(!b)return;gen=b.dataset.g;draw();[...$('gens').children].find(x=>x.dataset.g===gen)?.focus()};
 /* ---------- SOLO EL DUEÑO EDITA ----------
  las reglas de Firestore deciden quién es el dueño: solo su cuenta puede leer privado/dueno y escribir */
-const setMode=v=>{own=v;document.body.classList.toggle('own',v);$('opinion').readOnly=!v;$('mtxt').textContent=owner?(v?'Modo dueño: solo tú ves los botones para agregar, editar y eliminar.':'Así ven tu sitio los visitantes.'):'Modo consulta: puedes ver y buscar, solo el dueño edita.';$('peek').hidden=!owner;$('peek').textContent=v?'Ver como visitante':'Volver a modo dueño';if(!v&&$('dlg').open)$('dlg').close();draw()};
+const setMode=v=>{own=v;document.body.classList.toggle('own',v);$('opinion').readOnly=!v;$('mtxt').textContent=owner?(v?'Modo dueño: solo tú ves los botones para agregar, editar y eliminar.':'Así ven tu sitio los visitantes.'):'';$('peek').hidden=!owner;$('peek').textContent=v?'Ver como visitante':'Volver a modo dueño';if(!v&&$('dlg').open)$('dlg').close();draw()};
 const listo=window.firebase&&window.firebaseConfig&&!/PEGA/.test(JSON.stringify(window.firebaseConfig));
 let auth=null,pidio=false;
 if(listo){firebase.initializeApp(window.firebaseConfig);auth=firebase.auth();db=firebase.firestore();
@@ -318,7 +335,7 @@ const where=()=>{const h=location.hash.slice(1);if(h.startsWith('banda-'))return
 const show=(id,sl)=>{openSlug=sl;VIEWS.forEach(v=>$(v).hidden=v!==id);draw();const s=$(id).querySelector('.slot'),st=$('stage');
 if(s){s.append(st);st.dataset.m=id;window.stageMode?.(id);if(id==='floyd')mood(amb);else{window.curMood=BASE;window.setMood?.(BASE)}}
 scrollTo({top:0,behavior:'instant'})};
-const go=async first=>{const[id,t,sl]=where(),key=id+sl;if(key===view)return;const old=view&&VIEWS.map($).find(v=>!v.hidden),n=++turn,a=TABS.find(a=>a.hash==='#'+t),nm=sl&&bands().find(b=>slug(b.nombre)===sl)?.nombre,col=nm?tint(nm):a.style.getPropertyValue('--a');view=key;
+const go=async first=>{const[id,t,sl]=where(),key=id+sl;if(key===view)return;const old=view&&VIEWS.map($).find(v=>!v.hidden),n=++turn,a=TABS.find(a=>a.hash==='#'+t),nm=sl&&bands().find(b=>slug(b.nombre)===sl)?.nombre,col=nm?tintN(nm):a.style.getPropertyValue('--a');view=key;
 TABS.forEach(x=>x===a?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));box.style.setProperty('--now',a.style.getPropertyValue('--a'));
 if(first===true||calm.matches||!old)return show(id,sl);
 const f=$('flash');f.getAnimations().forEach(x=>x.cancel());
