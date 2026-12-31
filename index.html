@@ -459,9 +459,9 @@ let own=false,owner=false;
 let gslug='',ask='',gen='',form=null,openSlug='',ready=false,said='';
 const when=x=>(x.fecha?Date.parse(x.fecha+'T12:00'):0)||x.creado||0;
 const isOf=(k,x,n)=>{const a=norm(x[K[k].who]);return a===n||(!a&&n===PF)};
-/* orden alfabético para todo lo que agregas: ignora mayúsculas, tildes y el «The» inicial; los números van primero */
+/* bandas, géneros y canciones van en orden alfabético; los álbumes, por año. El alfabético ignora mayúsculas, tildes y el «The» inicial; los números van primero */
 const sinThe=t=>String(t||'').trim().replace(/^the\s+/i,''),az=(a,b)=>sinThe(a).localeCompare(sinThe(b),'es',{numeric:true,sensitivity:'base'});
-const of=(k,n)=>data[k].filter(x=>isOf(k,x,norm(n))).sort((a,b)=>K[k].old?when(b)-when(a):az(a.titulo,b.titulo));
+const of=(k,n)=>data[k].filter(x=>isOf(k,x,norm(n))).sort((a,b)=>K[k].old?when(b)-when(a):(k==='coleccion'?(+a.anio||9999)-(+b.anio||9999):0)||az(a.titulo,b.titulo));
 /* las bandas del mismo género comparten color */
 const tintB=b=>tint(b.genero||b.nombre),ficha=n=>data.bandas.find(b=>norm(b.nombre)===norm(n)),tintN=n=>norm(n)===PF||!norm(n)?HUE[0]:tintB(ficha(n)||{nombre:n});
 /* todas las bandas: las que tienen ficha y las que solo aparecen en álbumes o canciones */
