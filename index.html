@@ -157,7 +157,7 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
 </main>
 <dialog id="dlg" aria-labelledby="ft"><form id="form"><h3 id="ft"></h3><div id="ff"></div><div id="fprev"></div><p id="fm" role="alert"></p><div class="row"><button id="ok">Guardar</button><button type="button" class="ghost" id="no">Cancelar</button></div></form></dialog>
 <datalist id="names"></datalist><datalist id="genres"></datalist><div id="say" role="status"></div>
-<footer class="band"><div class="in"><h3>Órbita 33</h3><p>Sitio de opinión personal, hecho por un fan de la música. No es un sitio oficial de ninguna banda.</p><div id="mode"><span id="mtxt"></span><button id="login" class="ghost">Entrar como dueño</button><button id="peek" class="ghost" hidden>Ver como visitante</button></div></div></footer>
+<footer class="band"><div class="in"><h3>Órbita 33</h3><p>Sitio de opinión personal, hecho por un fan de la música. No es un sitio oficial de ninguna banda.</p><div id="mode"><span id="mtxt"></span><button id="login" class="ghost">Entrar como dueño</button><button id="peek" class="ghost" hidden>Ver como visitante</button></div><p id="vis" hidden></p></div></footer>
 
 <style>
 /* ---------- ESTILO AERO PSICODÉLICO ---------- */
@@ -199,6 +199,8 @@ footer.band{background:var(--deep)}
 [data-m] .ctl{left:auto;padding:0;box-shadow:none;background:none}
 #floyd .band{padding-top:clamp(28px,3vw,44px)}#floyd .band>.in{max-width:1900px;margin:0}
 .dk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,60px);align-items:start;margin-top:26px}
+#vis{display:flex;align-items:center;gap:10px;margin-top:22px}#vis[hidden]{display:none}#vis span{display:flex;gap:3px}
+#vis b{min-width:25px;padding:3px 0;text-align:center;border-radius:6px;background:var(--gloss),#0b2233;border:1px solid #3d6c85;font-size:18px;font-variant-numeric:tabular-nums}
 .dk .facts2{margin-top:16px}.cur{margin:0;padding-left:20px;line-height:1.65}.cur li{margin-bottom:9px}.cur li::marker{color:var(--a)}
 .dk img{display:block;width:100%;border-radius:18px;box-shadow:var(--up)}.cre{font-size:14px;margin-top:8px}.sube{display:grid;gap:10px;margin-top:14px;font-size:15px}
 .otros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.otros .btn{text-decoration:none}.otros [aria-current]{background:var(--gloss),var(--a)!important;color:#0c0b12}
@@ -207,7 +209,8 @@ footer.band{background:var(--deep)}
 .dplay{min-height:352px;border-radius:14px;background:#04101b}.dplay iframe{display:block;width:100%;height:352px;border:0;border-radius:14px}
 .tr{list-style:none;margin:0;padding:0}.tr li{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1.4fr);gap:6px 14px;align-items:start;padding:13px 0;border-top:1px solid #ffffff24}
 .tr li>span{color:var(--a);font-weight:700}.tr b{font-weight:500;overflow-wrap:anywhere}.tr p{white-space:pre-wrap;overflow-wrap:anywhere;color:#d9ecf6}.tr textarea{min-height:44px;field-sizing:content}
-.dk details{margin-top:12px}.dk summary{cursor:pointer;padding:10px 0}#est2{min-height:24px;margin-top:10px;color:#bfe6f5}
+.dk details{margin-top:12px}.dk summary{cursor:pointer;padding:10px 0}#est2{margin:0;color:#e6f7ff}
+.gbar{position:sticky;bottom:12px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:28px;padding:10px 12px 10px 20px;border-radius:18px;background:#0d2c40;border:1px solid #4d8aa6;box-shadow:0 12px 30px #000a}.gbar button{flex:none}.gbar.falta{border-color:var(--a)}
 @media(max-width:900px){#menu #years{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#stage[data-m=floyd]{height:470px}[data-m=floyd] .title.flo>p:not(#mood){display:none}.dk{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.tr li{grid-template-columns:26px minmax(0,1fr)}.tr li>:nth-child(3){grid-column:2}}
 </style>
@@ -355,12 +358,15 @@ const MR=MU.map(m=>'floyd-'+m.n.toLowerCase().replace(/[^a-z]+/g,'-')),esM=i=>ty
 const copia=o=>JSON.parse(JSON.stringify(o)),op=i=>({texto:'',historia:'',temas:{},...ops[i]});
 let borr={},reloj={},guardando={},otra={},armado='',espera;
 const lee=(i,k)=>{const o=borr[i]||op(i);return(k[0]==='#'?o.temas?.[k.slice(1)]:o[k])||''};
-const aviso=t=>{const e=$('est2');if(e)e.textContent=t};
-const guarda=async i=>{clearTimeout(reloj[i]);if(!borr[i])return;if(guardando[i]){otra[i]=1;return}guardando[i]=1;const d=copia(borr[i]);aviso('Guardando…');
-try{if(!db||!own)throw 0;await db.doc('opiniones/'+(esM(i)?i:'d'+i)).set({...d,i});ops[i]=d;if(JSON.stringify(borr[i])===JSON.stringify(d))delete borr[i];aviso('Guardado')}catch{aviso(NO);otra[i]=0}
+const aviso=t=>{const e=$('est2');if(!e)return;e.textContent=t;e.parentNode.classList.toggle('falta',!!borr[amb])};
+const barra=()=>own?'<div class="gbar"><p id="est2" role="status">Escribe y toca Guardar.</p><button id="gya" type="button">Guardar</button></div>':'';
+const hora=()=>'Guardado a las '+new Date().toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'});
+const guarda=async i=>{clearTimeout(reloj[i]);if(!borr[i])return;if(guardando[i]){otra[i]=1;return}guardando[i]=1;const d=copia(borr[i]);if(i===amb)aviso('Guardando…');
+try{if(!db||!own)throw 0;await db.doc('opiniones/'+(esM(i)?i:'d'+i)).set({...d,i});ops[i]=d;if(JSON.stringify(borr[i])===JSON.stringify(d))delete borr[i];if(i===amb)aviso(hora())}catch{aviso(NO);otra[i]=0}
 guardando[i]=0;if(otra[i]){otra[i]=0;guarda(i)}};
-$('disco').addEventListener('input',e=>{const k=e.target.dataset.o,i=amb;if(!k)return;const o=borr[i]||=copia(op(i));if(k[0]==='#')(o.temas||={})[k.slice(1)]=e.target.value;else o[k]=e.target.value;aviso('Escribiendo…');clearTimeout(reloj[i]);reloj[i]=setTimeout(()=>guarda(i),1200)});
+$('disco').addEventListener('input',e=>{const k=e.target.dataset.o,i=amb;if(!k)return;const o=borr[i]||=copia(op(i));if(k[0]==='#')(o.temas||={})[k.slice(1)]=e.target.value;else o[k]=e.target.value;aviso('Cambios sin guardar');clearTimeout(reloj[i]);reloj[i]=setTimeout(()=>guarda(i),4000)});
 $('disco').addEventListener('change',e=>{if(e.target.dataset.o)guarda(amb)});
+$('disco').addEventListener('click',e=>{if(e.target.id!=='gya')return;if(borr[amb])guarda(amb);else if(!/^Guardado/.test($('est2').textContent))aviso('No hay cambios por guardar')});
 addEventListener('beforeunload',e=>{if(Object.keys(borr).length)e.preventDefault()});
 const area=(k,l,h,f=2)=>`<textarea data-o="${k}" id="o-${k.replace('#','t')}" aria-label="${esc(l)}" rows="${f}" maxlength="8000" placeholder="${h}"></textarea>`;
 const tabla2=f=>`<dl class="facts2">${f.filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`,lista=k=>`<ul class="cur">${k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,wiki=w=>`<p style="margin-top:8px;font-size:14px"><a href="https://en.wikipedia.org/wiki/${w}" target="_blank" rel="noopener">Fuente: Wikipedia</a></p>`;
@@ -376,7 +382,7 @@ ${tabla2([['Productor',FT[i][0]],['Ingeniero',FT[i][1]],['Grabado en',FT[i][2]],
 <h3>La historia</h3><p class="hs" id="hs"></p>${own?`<details><summary>Escribir mi propia versión de la historia</summary>${area('historia','Mi versión de la historia','Si escribes aquí, tu texto reemplaza al de arriba.',5)}</details>`:''}
 <h3>Datos curiosos</h3>${lista(CU[i])}${wiki(WIKI[i])}</div>
 <div><div id="gen"><h3>Mi opinión del disco</h3>${own?area('texto','Mi opinión del disco','Qué significa para ti, cuándo lo escuchas, qué te mueve.',5):'<p class="quote" data-v="texto" style="white-space:pre-wrap"></p>'}</div>
-<h3>Canción por canción</h3><ol class="tr">${TEMAS[i].map((t,n)=>`<li><span>${n+1}</span><b>${esc(t)}</b>${own?area('#'+n,'Mi opinión de '+t,'Mi opinión',1):`<p data-v="#${n}"></p>`}</li>`).join('')}</ol>${own?'<p id="est2" role="status">Lo que escribas se guarda solo.</p>':''}</div></div>`;
+<h3>Canción por canción</h3><ol class="tr">${TEMAS[i].map((t,n)=>`<li><span>${n+1}</span><b>${esc(t)}</b>${own?area('#'+n,'Mi opinión de '+t,'Mi opinión',1):`<p data-v="#${n}"></p>`}</li>`).join('')}</ol></div></div>${barra()}`;
 clearTimeout(espera);espera=setTimeout(()=>{const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/album/'+SP[i]+'?theme=0';f.title=d[1]+' en Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';$('dplay')?.replaceChildren(f)},300)}
 $('hs').textContent=lee(i,'historia')||HIST[i];
 pone(i,box)};
@@ -385,11 +391,11 @@ const drawMusico=(i,box)=>{const m=MU[+i[1]],foto=lee(i,'foto'),cred=lee(i,'cred
 if(armado!==key){armado=key;clearTimeout(espera);$('disco').style.setProperty('--a',m.c);const lk=lee(i,'fuente');
 box.innerHTML=`<div class="otros">${MU.map((x,n)=>`<a class="btn ghost" href="#${MR[n]}"${n===+i[1]?' aria-current="page"':''}>${x.n}</a>`).join('')}</div><h2>${m.n}</h2><p class="lead" style="margin-bottom:0">${m.r}</p>
 <div class="dk"><div>${ve?`${img({foto},m.n)}${own?'':`<p class="cre">Foto: ${/^https:\/\//.test(lk)?`<a href="${esc(lk)}" target="_blank" rel="noopener">${esc(cred)}</a>`:esc(cred)}</p>`}`:`<div class="disc" style="--c:${m.c}"></div>`}
-${own?`<div class="sube"><label>${foto?'Cambiar la foto':'Subir foto'}<input id="mfoto" type="file" accept="image/*"></label><label>Crédito: autor y licencia<input data-o="credito" id="o-credito" maxlength="200" placeholder="Nombre del autor, CC BY-SA 4.0"></label><label>Enlace de la foto<input data-o="fuente" id="o-fuente" maxlength="500" placeholder="https://commons.wikimedia.org/..."></label><p>Los visitantes ven la foto cuando escribas el crédito. Si la tomaste tú, pon «Foto mía».</p><p id="est2" role="status"></p></div>`:''}
+${own?`<div class="sube"><label>${foto?'Cambiar la foto':'Subir foto'}<input id="mfoto" type="file" accept="image/*"></label><label>Crédito: autor y licencia<input data-o="credito" id="o-credito" maxlength="200" placeholder="Nombre del autor, CC BY-SA 4.0"></label><label>Enlace de la foto<input data-o="fuente" id="o-fuente" maxlength="500" placeholder="https://commons.wikimedia.org/..."></label><p>Los visitantes ven la foto cuando escribas el crédito. Si la tomaste tú, pon «Foto mía».</p></div>`:''}
 ${tabla2(m.f)}</div>
 <div><div id="gen"><h3>Lo que pienso de él</h3>${own?area('texto','Lo que pienso de '+m.n,'Qué te gusta de su forma de tocar, qué canción lo define.',5):'<p class="quote" data-v="texto" style="white-space:pre-wrap"></p>'}</div>
 <h3>Su historia</h3><p class="hs" id="hs"></p>${own?`<details><summary>Escribir mi propia versión de su historia</summary>${area('historia','Mi versión de su historia','Si escribes aquí, tu texto reemplaza al de arriba.',6)}</details>`:''}
-<h3>Datos curiosos</h3>${lista(m.k)}${wiki(m.w)}</div></div>`}
+<h3>Datos curiosos</h3>${lista(m.k)}${wiki(m.w)}</div></div>${barra()}`}
 $('hs').textContent=lee(i,'historia')||m.h;pone(i,box)};
 $('disco').addEventListener('change',async e=>{if(e.target.id!=='mfoto'||!e.target.files[0]||!own||!opsListo)return;const i=amb,vieja=lee(i,'foto');aviso('Subiendo la foto…');
 try{const id=await photo(e.target.files[0]);(borr[i]||=copia(op(i))).foto=id;await guarda(i);if(vieja)files.delete(vieja).catch(()=>{});draw();aviso(lee(i,'credito')?'Foto guardada':'Foto guardada. Falta el crédito.')}catch(x){aviso(x?.say||NO)}});
@@ -524,13 +530,17 @@ ask='';try{await db.doc(k+'/'+id).delete();if(x.foto)files?.delete(x.foto).catch
 $('q').oninput=()=>draw();$('gens').onclick=e=>{const b=e.target.closest('button');if(!b)return;gen=b.dataset.g;draw();[...$('gens').children].find(x=>x.dataset.g===gen)?.focus()};
 /* ---------- SOLO EL DUEÑO EDITA ----------
  las reglas de Firestore deciden quién es el dueño: solo su cuenta puede leer privado/dueno y escribir */
+/* contador: suma 1 por navegador y por día; no cuenta al dueño con la sesión abierta */
+let contada=false;
+const visita=async()=>{if(contada)return;contada=true;const hoy=new Date().toLocaleDateString('en-CA');try{if(localStorage.getItem('visita')===hoy)return}catch(e){}
+try{await db.doc('visitas/total').set({n:firebase.firestore.FieldValue.increment(1)},{merge:true});localStorage.setItem('visita',hoy)}catch(e){}};
 const setMode=v=>{own=v;document.body.classList.toggle('own',v);$('mtxt').textContent=owner?(v?'Modo dueño: solo tú ves los botones para agregar, editar y eliminar.':'Así ven tu sitio los visitantes.'):'';$('peek').hidden=!owner;$('peek').textContent=v?'Ver como visitante':'Volver a modo dueño';if(!v&&$('dlg').open)$('dlg').close();draw()};
 const listo=window.firebase&&window.firebaseConfig&&!/PEGA/.test(JSON.stringify(window.firebaseConfig));
 let auth=null,pidio=false;
 if(listo){firebase.initializeApp(window.firebaseConfig);auth=firebase.auth();db=firebase.firestore();
 auth.onAuthStateChanged(async u=>{owner=false;if(u){try{await db.doc('privado/dueno').get({source:'server'});owner=true}catch(e){
 if(e.code==='permission-denied'){if(pidio)tell('Esa cuenta no es la del dueño.');auth.signOut()}else tell('No se pudo comprobar tu cuenta. Revisa tu conexión y que las reglas estén publicadas.')}}
-pidio=false;$('login').textContent=owner?'Salir':'Entrar como dueño';setMode(owner)})}
+pidio=false;$('login').textContent=owner?'Salir':'Entrar como dueño';setMode(owner);if(!owner)visita()})}
 $('login').onclick=async()=>{if(!auth)return tell('Falta conectar Firebase: revisa el archivo config.js.');if(owner)return auth.signOut();pidio=true;
 try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){pidio=false;const c=e.code;if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
 tell(c==='auth/unauthorized-domain'?'Falta agregar esta dirección en Dominios autorizados de Firebase.':c==='auth/popup-blocked'?'Tu navegador bloqueó la ventana de Google. Permítela e intenta otra vez.':c==='auth/operation-not-allowed'?'Falta activar el acceso con Google en Firebase.':'No se pudo entrar. Intenta otra vez.')}};
@@ -558,6 +568,7 @@ addEventListener('hashchange',go);go(true);
 const slow=setTimeout(()=>{if(!ready){$('last').innerHTML='<p class="empty">Tu archivo está tardando en cargar. Revisa tu conexión y vuelve a abrir la página.</p>'}},10000);
 (async()=>{if(!db){clearTimeout(slow);ready=true;draw();if(!listo)tell('Falta conectar Firebase: revisa el archivo config.js.');return}let seen=new Set;
 for(const k in K)db.collection(k).onSnapshot(q=>{data[k]=q.docs.map(d=>({...d.data(),id:d.id}));seen.add(k);if(seen.size===4){ready=true;clearTimeout(slow)}draw()},()=>tell('No se pudieron cargar los datos. Vuelve a abrir la página.'));
+db.doc('visitas/total').onSnapshot(d=>{const n=d.exists?d.data().n:0;$('vis').hidden=!n;if(n)$('vis').innerHTML=`<span aria-hidden="true">${String(n).padStart(5,'0').replace(/\d/g,'<b>$&</b>')}</span><span aria-label="${n} ${n===1?'visita':'visitas'}" role="text">${n===1?'visita':'visitas'}</span>`},()=>{});
 db.collection('opiniones').onSnapshot(q=>{ops={};q.docs.forEach(d=>{const o=d.data();ops[o.i]=o});opsListo=true;draw()},()=>{})})().catch(()=>{});
 }
 </script>
