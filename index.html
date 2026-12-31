@@ -123,7 +123,8 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
 </style>
 <section id="banda" class="band"><div class="in">
   <h2>Cinco músicos, una misma órbita</h2>
-  <p class="lead">Pink Floyd nació en Londres en 1965. Así se cruzaron sus integrantes hasta la última canción nueva, en 2022.</p>
+  <p class="lead">Pink Floyd nació en Londres en 1965. Estos son los cinco que pasaron por ella, y los años que compartieron hasta la última canción nueva, en 2022.</p>
+  <div class="list" id="gente" style="margin-bottom:44px"></div>
   <div class="who" id="who"></div>
   <div class="facts" id="facts"></div>
   <div id="pfwork" style="margin-top:40px"></div>
@@ -198,6 +199,10 @@ footer.band{background:var(--deep)}
 [data-m] .ctl{left:auto;padding:0;box-shadow:none;background:none}
 #floyd .band{padding-top:clamp(28px,3vw,44px)}#floyd .band>.in{max-width:1900px;margin:0}
 .dk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,60px);align-items:start;margin-top:26px}
+.dk .facts2{margin-top:16px}.cur{margin:0;padding-left:20px;line-height:1.65}.cur li{margin-bottom:9px}.cur li::marker{color:var(--a)}
+.dk img{display:block;width:100%;border-radius:18px;box-shadow:var(--up)}.cre{font-size:14px;margin-top:8px}.sube{display:grid;gap:10px;margin-top:14px;font-size:15px}
+.otros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.otros .btn{text-decoration:none}.otros [aria-current]{background:var(--gloss),var(--a)!important;color:#0c0b12}
+#gente{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}#gente img{aspect-ratio:1}
 .dk h3{font-size:22px;margin:28px 0 10px}.dk h3:first-child{margin-top:0}.dk .hs{white-space:pre-wrap;line-height:1.7}
 .dplay{min-height:352px;border-radius:14px;background:#04101b}.dplay iframe{display:block;width:100%;height:352px;border:0;border-radius:14px}
 .tr{list-style:none;margin:0;padding:0}.tr li{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1.4fr);gap:6px 14px;align-items:start;padding:13px 0;border-top:1px solid #ffffff24}
@@ -262,8 +267,8 @@ const SP=['2Se4ZylF9NkFGD92yv1aZC','2vnJKtGjZXRUg0mYPZ3HGH','6AccmjV8Q5cEUZ2tvS8
 const WIKI=["The_Piper_at_the_Gates_of_Dawn", "A_Saucerful_of_Secrets", "More_(soundtrack)", "Ummagumma", "Atom_Heart_Mother", "Meddle", "Obscured_by_Clouds", "The_Dark_Side_of_the_Moon", "Wish_You_Were_Here_(Pink_Floyd_album)", "Animals_(Pink_Floyd_album)", "The_Wall", "The_Final_Cut_(album)", "A_Momentary_Lapse_of_Reason", "The_Division_Bell", "The_Endless_River"];
 const INTRO={...BASE,amp:1.05,fr:3,sp:.55,ru:.5};
 let moodIntro=()=>'';
-const moodText=i=>{const h=i==='banda'?'<b>La banda</b>Londres, desde 1965.':i<0?moodIntro():`<b>${D[i][1]}, ${D[i][0]}</b>${A[i].n}`;if($('mood').innerHTML!==h)$('mood').innerHTML=h};
-const mood=i=>{const m=A[i]||INTRO;window.setMood?.(m);window.curMood=m;document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)));moodText(i)};
+const moodText=i=>{const h=esM(i)?`<b>${MU[+i[1]].n}</b>${MU[+i[1]].r}`:i==='banda'?'<b>La banda</b>Londres, desde 1965.':i<0?moodIntro():`<b>${D[i][1]}, ${D[i][0]}</b>${A[i].n}`;if($('mood').innerHTML!==h)$('mood').innerHTML=h};
+const mood=i=>{const m=A[i]||INTRO;window.setMood?.(m);window.curMood=m;document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===(esM(i)?'banda':String(i))));moodText(i)};
 const NO='No se pudo guardar. Entra como dueño, al final de la página, e intenta otra vez.';
 /* amb es lo que está abierto en Pink Floyd: -1 la intro, 'banda' o el número del disco */
 let amb=-1,db=null,ops={},opsListo=false;
@@ -304,38 +309,99 @@ const HIST=[
 "El primero sin Waters, que peleaba con sus antiguos compañeros por el nombre de la banda. Llegaron a un acuerdo a finales de 1987. Gilmour lo grabó en gran parte en el Astoria, su estudio flotante en el Támesis, con Bob Ezrin.\n\nRichard Wright volvió, pero como músico invitado y con una participación pequeña.",
 "El tema de fondo es la comunicación: lo que se arregla hablando y lo que se rompe por callar. Wright volvió a componer y cantó Wearing the Inside Out, su primera voz principal en un disco de la banda desde 1973.\n\nPolly Samson coescribió muchas de las letras. El título, que sugirió el escritor Douglas Adams, es la campana que llama a votar en el Parlamento británico.",
 "De las sesiones de The Division Bell quedó mucho material sin usar. En 2013 y 2014 lo retomaron, le agregaron partes nuevas y lo convirtieron en una despedida para Richard Wright, que había muerto en 2008.\n\nCasi todo es instrumental. Solo Louder than Words tiene voz principal. El título viene de un verso de High Hopes, la última canción del disco anterior."];
+/* ---------- FICHA TÉCNICA Y CURIOSIDADES (fuente: Wikipedia, en inglés) ----------
+ FT: productor, ingeniero, grabado en, sello, portada, duración */
+const FT=[
+['Norman Smith','Pete Bown','EMI (Abbey Road), Londres','EMI Columbia','Fotografía de Vic Singh','41:54'],
+['Norman Smith','','EMI y De Lane Lea, Londres','EMI Columbia','Storm Thorgerson (Hipgnosis)','39:25'],
+['Pink Floyd','Brian Humphries','Pye, Londres','EMI Columbia','Hipgnosis','44:57'],
+['Pink Floyd y Norman Smith','','Birmingham y Mánchester en vivo; EMI, Londres','Harvest','Hipgnosis','86:32'],
+['Pink Floyd','Peter Bown y Alan Parsons','EMI (Abbey Road), Londres','Harvest','Hipgnosis','52:06'],
+['Pink Floyd','John Leckie, Peter Bown, Rob Black y Roger Quested','AIR, EMI y Morgan, Londres','Harvest','Hipgnosis','46:47'],
+['Pink Floyd','','Château d\'Hérouville, Francia','Harvest','Storm Thorgerson y Aubrey Powell (Hipgnosis)','40:08'],
+['Pink Floyd','Alan Parsons','EMI (Abbey Road), Londres','Harvest','Hipgnosis y George Hardie','42:49'],
+['Pink Floyd','Brian Humphries','EMI (Abbey Road), Londres','Harvest','Hipgnosis, con gráficos de George Hardie','44:05'],
+['Pink Floyd','Brian Humphries','Britannia Row, Londres','Harvest','Idea de Roger Waters, con Thorgerson y Powell','41:40'],
+['Bob Ezrin, David Gilmour, James Guthrie y Roger Waters','James Guthrie, entre otros','Francia, Nueva York y Los Ángeles','Harvest','Gerald Scarfe y Roger Waters','81:03'],
+['Roger Waters, James Guthrie y Michael Kamen','James Guthrie','','Harvest','Roger Waters, con fotos de Willie Christie','43:14'],
+['Bob Ezrin y David Gilmour','Andy Jackson','Astoria, estudio flotante en el Támesis','EMI','Storm Thorgerson, con foto de Robert Dowling','50:51'],
+['Bob Ezrin y David Gilmour','','Britannia Row, Astoria y Abbey Road, entre otros','EMI','Storm Thorgerson','66:23'],
+['David Gilmour, Phil Manzanera, Youth y Andy Jackson','Andy Jackson y Damon Iddins, entre otros','Sesiones de 1993 y 1994, completadas en 2013 y 2014','Parlophone','Ahmed Emad Eldin, con Stylorouge y Aubrey Powell','53:02']];
+const CU=[
+['En la sala de al lado los Beatles grababan Sgt. Pepper. La banda se coló a ver una sesión de Lovely Rita.','Barrett cantaba tan bajito que lo metieron en una cabina aislada para poder grabarlo.','En Estados Unidos salió recortado: quitaron Astronomy Domine, Flaming y Bike, y pusieron See Emily Play.'],
+['Set the Controls for the Heart of the Sun es la única canción en la que suenan los cinco integrantes.','En la portada se esconde el Doctor Strange, sacado de un cómic de Marvel.','Mason y Waters dibujaron la canción que da título al disco como si fuera el plano de un edificio.','Para Jugband Blues llamaron a una banda de vientos del Ejército de Salvación.'],
+['Resolvieron casi toda la música en unas dos semanas y medían las escenas de la película con un cronómetro.','Up the Khyber es la única pieza firmada solo por Mason y Wright.','La portada es un fotograma de la película, junto a un molino de Ibiza, alterado en el cuarto oscuro.'],
+['La portada repite la misma escena dentro de un cuadro, una y otra vez, con los músicos cambiando de lugar.','En muchas copias de Estados Unidos y Canadá borraron el disco de Gigi que se ve en la foto.','Mason contó que eligieron el título porque sonaba interesante.','La contraportada muestra todo el equipo de la banda ordenado en la pista de un aeropuerto.'],
+['La canción principal se llamó antes The Amazing Pudding.','Bajo y batería tuvieron que tocar los 23 minutos de corrido, porque EMI no dejaba cortar la cinta nueva.','Stanley Kubrick quiso usar la suite en La naranja mecánica y la banda dijo que no. El disco igual se asoma en la escena de la tienda.','El nombre de Alan Parsons salió mal escrito en la funda original.'],
+['En Fearless se oye a la hinchada del Liverpool cantando en Anfield.','El que aúlla en Seamus es un perro de verdad: era de Steve Marriott y Gilmour lo estaba cuidando.','La voz de One of These Days es de Nick Mason. La cantó en falsete a doble velocidad y luego la bajaron.','Se fueron a otros estudios porque las ocho pistas de EMI les quedaban cortas.'],
+['Free Four se llama así por la forma de contar la entrada: «one, two, free, four».','La batería que abre Childhood\'s End reaparece en Time.','La portada nació de una diapositiva de la película que se trabó en el proyector.'],
+['Las voces habladas son de gente que pasaba por el estudio, como el portero Gerry O\'Driscoll.','Para Money, Waters grabó monedas cayendo en un tazón del taller de cerámica de su esposa.','Alan Parsons grabó los relojes de Time en una tienda de antigüedades.','Eran fans de Monty Python: paraban la sesión para verlos y pusieron dinero en una de sus películas.'],
+['El disco se vendía envuelto en plástico negro, para que la portada estuviera «ausente».','El hombre en llamas es de verdad: un doble de cine con traje ignífugo. En una toma, el viento le chamuscó el bigote.','El comienzo de Shine On sale de copas de vino con agua, restos de un proyecto hecho con objetos de la casa.','Stéphane Grappelli toca el violín en la canción que da nombre al disco, pero casi no se oye.'],
+['El cerdo inflable se soltó durante las fotos, voló sobre Heathrow y cayó en una granja de Kent, donde asustó a las vacas.','Al final montaron el cerdo sobre otra foto de la central eléctrica.','Sheep incluye una versión burlona del Salmo 23.','Snowy White grabó un solo para Pigs on the Wing que solo salió en el cartucho de 8 pistas.'],
+['El coro de Another Brick in the Wall es de niños de una escuela pública cercana al estudio, Islington Green.','Comfortably Numb empezó como una idea de Gilmour para su primer disco solista.','En la gira levantaban un muro de 12 metros, con 340 ladrillos de cartón, entre la banda y el público.','El disco termina enlazando con su propio comienzo, como un círculo.'],
+['Fue uno de los primeros discos con sonido holofónico, que rodea a quien escucha con audífonos.','Buena parte del trabajo de Nick Mason fue grabar efectos de sonido.','En Two Suns in the Sunset la batería no es de Mason, sino de Andy Newmark.','La portada muestra una amapola y cintas de medallas de la Segunda Guerra Mundial.'],
+['Las camas de la portada son reales: llevaron cientos a una playa del sur de Inglaterra.','En Learning to Fly se oye a Nick Mason hablando durante un despegue. Gilmour también estaba aprendiendo a pilotar.','Antes de llamarse así, el disco pudo ser Signs of Life o Delusions of Maturity.'],
+['Las dos cabezas de la portada existieron: medían casi lo que un autobús de dos pisos. Entre ambas se forma una tercera cara, que alude a Barrett.','La voz de Keep Talking es la de Stephen Hawking, tomada de un anuncio.','Marooned ganó un Grammy como interpretación instrumental de rock.','Alguien llamado Publius prometió un acertijo escondido en el disco. Nadie lo ha resuelto.'],
+['La imagen de la portada es de Ahmed Emad Eldin, un artista egipcio que tenía 18 años.','En Autumn \'68 suena Wright tocando el órgano del Royal Albert Hall en 1969.','Stephen Hawking vuelve a aparecer, esta vez en Talkin\' Hawkin\'.','Rompió el récord de preventa de Amazon en el Reino Unido, aunque le duró una semana.']];
+/* ---------- LOS INTEGRANTES ---------- */
+const MU=[
+{n:'Syd Barrett',r:'Voz, guitarra y primer compositor',c:'#ff8f9e',w:'Syd_Barrett',f:[['Nombre','Roger Keith Barrett'],['Nació','6 de enero de 1946, Cambridge'],['Murió','7 de julio de 2006, Cambridge'],['En la banda','Hasta abril de 1968']],h:'Creció en Cambridge, el cuarto de cinco hermanos, y pasó del ukelele al banjo y de ahí a la guitarra. Fue compañero de escuela de Roger Waters. Perdió a su padre a los 15 años.\n\nLe puso nombre a Pink Floyd, estuvo al frente y escribió casi todo el primer disco. Pero su salud mental se quebró en medio del éxito y del consumo de drogas. Un día de enero de 1968 el grupo iba a tocar y no pasó a recogerlo. En abril se anunció su salida.\n\nGrabó dos discos solistas en 1970 y dejó la música pocos años después. Volvió a Cambridge, recuperó su nombre de nacimiento y se dedicó a pintar y a cuidar el jardín.',k:['El nombre de la banda junta a dos músicos de blues: Pink Anderson y Floyd Council.','En 1975 llegó al estudio sin pelo ni cejas y sus antiguos compañeros no lo reconocieron.','Una vez que se quedó sin dinero, volvió a pie de Londres a Cambridge: unos 80 kilómetros.']},
+{n:'Roger Waters',r:'Bajo, voz y letras',c:'#ffb454',w:'Roger_Waters',f:[['Nombre','George Roger Waters'],['Nació','6 de septiembre de 1943, Great Bookham'],['En la banda','1965 a 1985'],['Solista','The Pros and Cons of Hitch Hiking, Radio K.A.O.S., Amused to Death, Is This the Life We Really Want?']],h:'Tenía cinco meses cuando su padre murió en Italia, en la Segunda Guerra Mundial. Esa ausencia vuelve una y otra vez en sus letras, sobre todo en The Wall y The Final Cut.\n\nCuando Barrett se fue, Waters tomó el timón: escribió la mayoría de las letras y pensó los grandes discos conceptuales de los setenta. Se marchó en 1985 y peleó por el nombre de la banda hasta llegar a un acuerdo en 1987.\n\nDesde entonces ha llevado por el mundo sus propios discos y versiones gigantescas de The Dark Side of the Moon y The Wall.',k:['Dijo que en realidad nunca fue bajista, aunque ese fue su instrumento en la banda.','A los 15 años dirigía un grupo juvenil contra las armas nucleares y le diseñó el afiche.','En 1990 montó The Wall en Berlín, ante unas 200.000 personas.']},
+{n:'Richard Wright',r:'Teclados y voz',c:'#6fe3a4',w:'Richard_Wright_(musician)',f:[['Nombre','Richard William Wright'],['Nació','28 de julio de 1943, Hatch End'],['Murió','15 de septiembre de 2008, Londres'],['En la banda','1965 a 1981 y desde 1987'],['Solista','Wet Dream, Broken China']],h:'Sus teclados son buena parte de lo que uno reconoce como sonido Pink Floyd. Compuso The Great Gig in the Sky y Us and Them, y cantó en varias canciones desde el principio.\n\nQuedó fuera durante la época de The Wall, tras chocar con Waters, y terminó esa gira como músico contratado. Volvió en 1987, primero como invitado, y para The Division Bell ya era otra vez integrante pleno.\n\nMurió de cáncer en 2008. The Endless River, el último disco de la banda, es su despedida.',k:['Fue el único que ganó dinero con la gira de The Wall: a él le pagaban, y los demás asumieron las pérdidas.','También tocaba guitarra, trombón y saxofón.','Ocho días después de su muerte, Gilmour tocó en televisión Remember a Day, una canción de Wright, para homenajearlo.']},
+{n:'Nick Mason',r:'Batería y percusión',c:'#62b6ff',w:'Nick_Mason',f:[['Nombre','Nicholas Berkeley Mason'],['Nació','27 de enero de 1944, Birmingham'],['En la banda','Desde 1965, sin faltar nunca'],['Libro','Inside Out: A Personal History of Pink Floyd']],h:'Es el único que estuvo siempre: toca en todos los discos de Pink Floyd, del primero al último. Su batería, más de ambiente que de velocidad, sostiene los largos viajes de la banda.\n\nTambién fue quien contó la historia desde adentro, en su libro Inside Out, de 2004.\n\nEn 2018 armó Nick Mason\'s Saucerful of Secrets, un grupo que lleva al escenario las canciones más antiguas, las que casi nadie tocaba.',k:['Colecciona y corre autos clásicos, y ha competido en las 24 Horas de Le Mans.','Compró un Ferrari 250 GTO en 1977 por 37.000 libras, en parte con lo que ganó por The Dark Side of the Moon. Hoy se calcula que vale millones.','Es piloto de helicóptero.']},
+{n:'David Gilmour',r:'Guitarra y voz',c:'#b99bff',w:'David_Gilmour',f:[['Nombre','David Jon Gilmour'],['Nació','6 de marzo de 1946, Cambridge'],['En la banda','Desde diciembre de 1967'],['Solista','David Gilmour, About Face, On an Island, Rattle That Lock, Luck and Strange']],h:'Entró a finales de 1967 para cubrir a Barrett, a quien conocía de Cambridge. Por unas semanas fueron cinco. Luego Barrett se fue y Gilmour se quedó con la guitarra y muchas de las voces.\n\nSus solos hablan más por lo que callan que por la cantidad de notas. Cuando Waters se marchó, él siguió adelante con la banda.\n\nSu carrera solista llega hasta Luck and Strange, de 2024.',k:['Pagó las primeras grabaciones profesionales de Kate Bush cuando ella tenía 16 años.','En 2019 subastó 120 guitarras para luchar contra el cambio climático y reunió más de 21 millones de dólares.','Después del Live 8, la banda rechazó una oferta enorme para volver de gira.']}];
+const MR=MU.map(m=>'floyd-'+m.n.toLowerCase().replace(/[^a-z]+/g,'-')),esM=i=>typeof i==='string'&&/^m\d$/.test(i);
 /* ---------- MIS OPINIONES: se guardan solas ---------- */
 const copia=o=>JSON.parse(JSON.stringify(o)),op=i=>({texto:'',historia:'',temas:{},...ops[i]});
 let borr={},reloj={},guardando={},otra={},armado='',espera;
 const lee=(i,k)=>{const o=borr[i]||op(i);return(k[0]==='#'?o.temas?.[k.slice(1)]:o[k])||''};
 const aviso=t=>{const e=$('est2');if(e)e.textContent=t};
 const guarda=async i=>{clearTimeout(reloj[i]);if(!borr[i])return;if(guardando[i]){otra[i]=1;return}guardando[i]=1;const d=copia(borr[i]);aviso('Guardando…');
-try{if(!db||!own)throw 0;await db.doc('opiniones/d'+i).set({...d,i});ops[i]=d;if(JSON.stringify(borr[i])===JSON.stringify(d))delete borr[i];aviso('Guardado')}catch{aviso(NO);otra[i]=0}
+try{if(!db||!own)throw 0;await db.doc('opiniones/'+(esM(i)?i:'d'+i)).set({...d,i});ops[i]=d;if(JSON.stringify(borr[i])===JSON.stringify(d))delete borr[i];aviso('Guardado')}catch{aviso(NO);otra[i]=0}
 guardando[i]=0;if(otra[i]){otra[i]=0;guarda(i)}};
 $('disco').addEventListener('input',e=>{const k=e.target.dataset.o,i=amb;if(!k)return;const o=borr[i]||=copia(op(i));if(k[0]==='#')(o.temas||={})[k.slice(1)]=e.target.value;else o[k]=e.target.value;aviso('Escribiendo…');clearTimeout(reloj[i]);reloj[i]=setTimeout(()=>guarda(i),1200)});
 $('disco').addEventListener('change',e=>{if(e.target.dataset.o)guarda(amb)});
 addEventListener('beforeunload',e=>{if(Object.keys(borr).length)e.preventDefault()});
-/* arma la ficha del disco; si ya está armada solo pone al día los textos, para no cortar la música */
-const drawDisco=()=>{const i=amb,on=typeof i==='number'&&i>=0&&!$('floyd').hidden,box=$('disco').firstChild;
-if(!on){armado='';clearTimeout(espera);box.replaceChildren();return}
-const key=i+'|'+own;if(armado!==key){armado=key;const d=D[i];$('disco').style.setProperty('--a',A[i].w[1]);
 const area=(k,l,h,f=2)=>`<textarea data-o="${k}" id="o-${k.replace('#','t')}" aria-label="${esc(l)}" rows="${f}" maxlength="8000" placeholder="${h}"></textarea>`;
+const tabla2=f=>`<dl class="facts2">${f.filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`,lista=k=>`<ul class="cur">${k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,wiki=w=>`<p style="margin-top:8px;font-size:14px"><a href="https://en.wikipedia.org/wiki/${w}" target="_blank" rel="noopener">Fuente: Wikipedia</a></p>`;
+const pone=(i,box)=>{box.querySelectorAll('[data-o]').forEach(e=>{e.disabled=!opsListo;if(e!==document.activeElement){const v=lee(i,e.dataset.o);if(e.value!==v)e.value=v}});box.querySelectorAll('[data-v]').forEach(e=>{const v=lee(i,e.dataset.v);e.textContent=v;if(e.dataset.v==='texto')$('gen').hidden=!v})};
+/* arma la ficha del disco; si ya está armada solo pone al día los textos, para no cortar la música */
+const drawDisco=()=>{const i=amb,on=(esM(i)||typeof i==='number'&&i>=0)&&!$('floyd').hidden,box=$('disco').firstChild;
+if(!on){armado='';clearTimeout(espera);box.replaceChildren();return}
+if(esM(i))return drawMusico(i,box);
+const key=i+'|'+own;if(armado!==key){armado=key;const d=D[i];$('disco').style.setProperty('--a',A[i].w[1]);
 box.innerHTML=`<h2>${esc(d[1])}</h2><p class="lead" style="margin-bottom:0">Publicado el ${d[2]} en el Reino Unido. Llegó al número ${d[3]} allá y al ${d[4]} en Estados Unidos.</p>
 <div class="dk"><div><div class="dplay" id="dplay"></div><p style="margin-top:8px"><a href="https://open.spotify.com/album/${SP[i]}" target="_blank" rel="noopener">Abrir en Spotify</a></p>
-<h3>La historia</h3><p class="hs" id="hs"></p><p style="margin-top:8px;font-size:14px"><a href="https://en.wikipedia.org/wiki/${WIKI[i]}" target="_blank" rel="noopener">Fuente: Wikipedia</a></p>${own?`<details><summary>Escribir mi propia versión de la historia</summary>${area('historia','Mi versión de la historia','Si escribes aquí, tu texto reemplaza al de arriba.',5)}</details>`:''}</div>
+${tabla2([['Productor',FT[i][0]],['Ingeniero',FT[i][1]],['Grabado en',FT[i][2]],['Sello',FT[i][3]],['Portada',FT[i][4]],['Duración',FT[i][5]]])}
+<h3>La historia</h3><p class="hs" id="hs"></p>${own?`<details><summary>Escribir mi propia versión de la historia</summary>${area('historia','Mi versión de la historia','Si escribes aquí, tu texto reemplaza al de arriba.',5)}</details>`:''}
+<h3>Datos curiosos</h3>${lista(CU[i])}${wiki(WIKI[i])}</div>
 <div><div id="gen"><h3>Mi opinión del disco</h3>${own?area('texto','Mi opinión del disco','Qué significa para ti, cuándo lo escuchas, qué te mueve.',5):'<p class="quote" data-v="texto" style="white-space:pre-wrap"></p>'}</div>
 <h3>Canción por canción</h3><ol class="tr">${TEMAS[i].map((t,n)=>`<li><span>${n+1}</span><b>${esc(t)}</b>${own?area('#'+n,'Mi opinión de '+t,'Mi opinión',1):`<p data-v="#${n}"></p>`}</li>`).join('')}</ol>${own?'<p id="est2" role="status">Lo que escribas se guarda solo.</p>':''}</div></div>`;
 clearTimeout(espera);espera=setTimeout(()=>{const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/album/'+SP[i]+'?theme=0';f.title=d[1]+' en Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';$('dplay')?.replaceChildren(f)},300)}
 $('hs').textContent=lee(i,'historia')||HIST[i];
-box.querySelectorAll('[data-o]').forEach(e=>{e.disabled=!opsListo;if(e!==document.activeElement){const v=lee(i,e.dataset.o);if(e.value!==v)e.value=v}});
-box.querySelectorAll('[data-v]').forEach(e=>{const v=lee(i,e.dataset.v);e.textContent=v;if(e.dataset.v==='texto')$('gen').hidden=!v})};
+pone(i,box)};
+/* ficha de cada integrante */
+const drawMusico=(i,box)=>{const m=MU[+i[1]],foto=lee(i,'foto'),cred=lee(i,'credito'),ve=foto&&(own||cred),key=i+'|'+own+'|'+foto+'|'+(own||cred);
+if(armado!==key){armado=key;clearTimeout(espera);$('disco').style.setProperty('--a',m.c);const lk=lee(i,'fuente');
+box.innerHTML=`<div class="otros">${MU.map((x,n)=>`<a class="btn ghost" href="#${MR[n]}"${n===+i[1]?' aria-current="page"':''}>${x.n}</a>`).join('')}</div><h2>${m.n}</h2><p class="lead" style="margin-bottom:0">${m.r}</p>
+<div class="dk"><div>${ve?`${img({foto},m.n)}${own?'':`<p class="cre">Foto: ${/^https:\/\//.test(lk)?`<a href="${esc(lk)}" target="_blank" rel="noopener">${esc(cred)}</a>`:esc(cred)}</p>`}`:`<div class="disc" style="--c:${m.c}"></div>`}
+${own?`<div class="sube"><label>${foto?'Cambiar la foto':'Subir foto'}<input id="mfoto" type="file" accept="image/*"></label><label>Crédito: autor y licencia<input data-o="credito" id="o-credito" maxlength="200" placeholder="Nombre del autor, CC BY-SA 4.0"></label><label>Enlace de la foto<input data-o="fuente" id="o-fuente" maxlength="500" placeholder="https://commons.wikimedia.org/..."></label><p>Los visitantes ven la foto cuando escribas el crédito. Si la tomaste tú, pon «Foto mía».</p><p id="est2" role="status"></p></div>`:''}
+${tabla2(m.f)}</div>
+<div><div id="gen"><h3>Lo que pienso de él</h3>${own?area('texto','Lo que pienso de '+m.n,'Qué te gusta de su forma de tocar, qué canción lo define.',5):'<p class="quote" data-v="texto" style="white-space:pre-wrap"></p>'}</div>
+<h3>Su historia</h3><p class="hs" id="hs"></p>${own?`<details><summary>Escribir mi propia versión de su historia</summary>${area('historia','Mi versión de su historia','Si escribes aquí, tu texto reemplaza al de arriba.',6)}</details>`:''}
+<h3>Datos curiosos</h3>${lista(m.k)}${wiki(m.w)}</div></div>`}
+$('hs').textContent=lee(i,'historia')||m.h;pone(i,box)};
+$('disco').addEventListener('change',async e=>{if(e.target.id!=='mfoto'||!e.target.files[0]||!own||!opsListo)return;const i=amb,vieja=lee(i,'foto');aviso('Subiendo la foto…');
+try{const id=await photo(e.target.files[0]);(borr[i]||=copia(op(i))).foto=id;await guarda(i);if(vieja)files.delete(vieja).catch(()=>{});draw();aviso(lee(i,'credito')?'Foto guardada':'Foto guardada. Falta el crédito.')}catch(x){aviso(x?.say||NO)}});
+/* tarjetas de los integrantes en La banda */
+const drawGente=()=>put($('gente'),MU.map((m,n)=>{const i='m'+n,f=lee(i,'foto');return`<a class="item band-c" href="#${MR[n]}" style="--a:${m.c}">${f&&(own||lee(i,'credito'))?img({foto:f},m.n):`<span class="disc" style="--c:${m.c}"></span>`}<h3>${m.n}</h3><div>${m.r}</div></a>`}).join(''));
 /* muestra solo lo elegido */
 const elegir=(i,suave)=>{if(i<0&&ready&&!own&&!ficha('Pink Floyd')?.descubri)i=0;amb=i;mood(i);draw();const el=i==='banda'?$('banda'):i<0?$('intro'):$('disco');
 ['intro','banda','disco'].forEach(x=>$(x).hidden=$(x)!==el);
 const y=$('years'),b=y.querySelector('[aria-pressed=true]');if(b)y.scrollTo({left:b.offsetLeft-y.offsetLeft-y.clientWidth/2+b.offsetWidth/2,behavior:suave?'smooth':'auto'});
 const top=$('floyd').querySelector('.slot').offsetHeight;if(scrollY>top)scrollTo({top,behavior:'instant'});
 if(suave&&!matchMedia('(prefers-reduced-motion:reduce)').matches){el.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.7,.2,1)'});
-const f=$('flash'),c=i==='banda'||i<0?'#ff8fb0':A[i].w[1];f.getAnimations().forEach(x=>x.cancel());f.style.background=`radial-gradient(circle at ${px}px ${py}px,#fff 0,${c} 12%,transparent 60%)`;f.style.transformOrigin=`${px}px ${py}px`;f.animate([{opacity:0,transform:'scale(.3)'},{opacity:.4,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.5)'}],{duration:800,easing:'ease-out'})}};
+const f=$('flash'),c=esM(i)?MU[+i[1]].c:i==='banda'||i<0?'#ff8fb0':A[i].w[1];f.getAnimations().forEach(x=>x.cancel());f.style.background=`radial-gradient(circle at ${px}px ${py}px,#fff 0,${c} 12%,transparent 60%)`;f.style.transformOrigin=`${px}px ${py}px`;f.animate([{opacity:0,transform:'scale(.3)'},{opacity:.4,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.5)'}],{duration:800,easing:'ease-out'})}};
 /* ---------- TU ARCHIVO MUSICAL ---------- */
 const PF='pink floyd',norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 const slug=n=>{const a=norm(n),b=a.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(/^[a-z0-9 ]+$/.test(a))return b;let h=7;for(const c of a)h=(h*31+c.codePointAt(0))>>>0;return(b?b+'-':'')+h.toString(36)};
@@ -393,11 +459,11 @@ if(ready&&!hay&&!own&&amb<0&&!$('floyd').hidden)setTimeout(()=>elegir(-1));
 if(amb<0)moodText(-1)};
 let sig='';
 function draw(){
-const B=bands();drawDisco();
+const B=bands();drawDisco();drawGente();
 /* lobby */
 const G=new Map();B.forEach(b=>{const g=(b.genero||'').trim(),k=norm(g);if(!G.has(k))G.set(k,{n:g||'Sin género',b:[]});G.get(k).b.push(b)});
 const GS=[...G].sort(([a,x],[c,y])=>!a?1:!c?-1:x.n.localeCompare(y.n,'es'));if(gen&&!G.has(gen.slice(1)))gen='';
-const V=Object.values(ops),temas=V.reduce((n,o)=>n+Object.values(o.temas||{}).filter(Boolean).length,0);
+const V=Object.values(ops).filter(o=>!esM(o.i)),temas=V.reduce((n,o)=>n+Object.values(o.temas||{}).filter(Boolean).length,0);
 const na=data.coleccion.length+V.filter(o=>o.texto).length,nc=data.musica.length+temas,ng=[...G.keys()].filter(Boolean).length;
 $('nums').innerHTML=[[B.length+1,B.length?'bandas':'banda',HUE[0]],[ng,ng===1?'género':'géneros',HUE[1]],[na,na===1?'álbum comentado':'álbumes comentados',HUE[2]],[nc,nc===1?'canción comentada':'canciones comentadas',HUE[3]]].map(([n,t,c])=>`<div style="--a:${c}"><strong>${n}</strong>${t}</div>`).join('');
 const last=LINK.flatMap(k=>data[k].map(x=>[k,x])).sort((a,b)=>(b[1].creado||0)-(a[1].creado||0)).slice(0,6);
@@ -473,7 +539,7 @@ $('peek').onclick=()=>setMode(!own);
 const TABS=[...document.querySelectorAll('nav a')],VIEWS=['inicio','floyd','bandas','ficha'],box=document.querySelector('nav div'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 let view='',turn=0,px=innerWidth/2,py=innerHeight/2;
 addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY},true);
-const where=()=>{const h=location.hash.slice(1);if(h==='floyd-banda')return['floyd','floyd','banda'];const n=RUTA.indexOf(h);if(n>=0)return['floyd','floyd',n];if(h.startsWith('banda-'))return['ficha','bandas',h.slice(6)];if(['floyd','banda','discos'].includes(h))return['floyd','floyd',''];if(['bandas','coleccion','musica','bitacora'].includes(h))return['bandas','bandas',''];return['inicio','inicio','']};
+const where=()=>{const h=location.hash.slice(1);if(h==='floyd-banda')return['floyd','floyd','banda'];const n=RUTA.indexOf(h);if(n>=0)return['floyd','floyd',n];const mm=MR.indexOf(h);if(mm>=0)return['floyd','floyd','m'+mm];if(h.startsWith('banda-'))return['ficha','bandas',h.slice(6)];if(['floyd','banda','discos'].includes(h))return['floyd','floyd',''];if(['bandas','coleccion','musica','bitacora'].includes(h))return['bandas','bandas',''];return['inicio','inicio','']};
 const show=(id,sl)=>{openSlug=id==='ficha'?sl:'';VIEWS.forEach(v=>$(v).hidden=v!==id);draw();if(id!=='floyd')drawDisco();const s=$(id).querySelector('.slot'),st=$('stage');
 if(s){s.append(st);st.dataset.m=id;window.stageMode?.(id);if(id!=='floyd'){window.curMood=BASE;window.setMood?.(BASE)}}
 if(id==='floyd')elegir(sl===''?-1:sl)
