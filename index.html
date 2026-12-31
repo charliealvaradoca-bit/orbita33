@@ -99,14 +99,14 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
   <canvas id="gl" aria-label="Vinilo en 3D que gira rodeado de planetas"></canvas>
   <div id="flat" class="disc" style="--c:conic-gradient(#ff6b7f,#ffb454,#6fe3a4,#62b6ff,#b99bff,#ff6b7f)"></div>
   <div class="title lob"><h1>Órbita 33</h1><p>La música que me ha acompañado, contada a mi manera.</p><p class="op">Este es un sitio de opinión personal.</p></div>
-  <div class="title flo"><h1>Pink Floyd</h1><p>La banda que está en el centro de todo.</p><p id="mood" role="status"></p><div class="play" id="play"></div></div>
+  <div class="title flo"><h1>Pink Floyd</h1><p>La banda que está en el centro de todo.</p><p id="mood" role="status"></p></div>
   <div id="tags"></div>
-  <div class="ctl"><div id="years" role="group" aria-label="Ambiente por disco"></div><button id="pause" class="ghost">Pausar</button></div>
+  <div class="ctl"><button id="pause" class="ghost">Pausar</button></div>
 </header></div>
 <section class="band"><div class="in"><div class="hd"><h2>Mi archivo musical</h2><button data-a="new" data-k="bandas">Agregar banda</button></div><div id="nums"></div><div class="hd"><h3>Lo último que guardé</h3></div><div class="list" id="last"></div></div></section>
 </div>
-<div id="floyd" hidden><div class="slot"></div><div id="below"></div>
-<section id="intro" class="band"><div class="in"></div></section>
+<div id="floyd" hidden><div class="slot"></div><div id="menu"><div id="years" role="group" aria-label="Pink Floyd"></div></div>
+<section id="intro" class="band"><div class="in"></div></section><section id="disco" class="band"><div class="in"></div></section>
 <style>
 #banda{--a:#ff6b7f}#discos{--a:#ffb454}#coleccion{--a:#6fe3a4}#musica{--a:#62b6ff}#bitacora{--a:#b99bff}
 .who{display:grid;gap:10px;margin-bottom:44px}
@@ -126,6 +126,7 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
   <p class="lead">Pink Floyd nació en Londres en 1965. Así se cruzaron sus integrantes hasta la última canción nueva, en 2022.</p>
   <div class="who" id="who"></div>
   <div class="facts" id="facts"></div>
+  <div id="pfwork" style="margin-top:40px"></div>
   <p class="src">Fuentes: <a href="https://en.wikipedia.org/wiki/Pink_Floyd">Pink Floyd</a> y <a href="https://en.wikipedia.org/wiki/Pink_Floyd_discography">discografía</a> en Wikipedia.</p>
 </div></section>
 
@@ -144,18 +145,10 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
 @media(max-width:820px){.shelf{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#rack{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<section id="discos" class="band"><div class="in">
-  <h2>Los 15 discos de estudio</h2>
-  <p class="lead">De 1967 a 2014, disco por disco.</p>
-  <div class="shelf"><div id="rack"></div>
-  <div id="one"><h3 id="aT"></h3><p id="aD"></p><div class="peak"><span><b id="aU"></b>Reino Unido</span><span><b id="aE"></b>Estados Unidos</span></div><p id="aN"></p>
-    <div class="row" style="margin:0 0 20px"><button id="see">Ver su ambiente</button><a class="btn ghost" id="spo">Abrir en Spotify</a><a class="btn ghost" id="you">Buscar en YouTube</a></div>
-    <label id="opl">Mi opinión<textarea id="opinion" rows="4" maxlength="3000"></textarea></label>
-    <div class="row"><button id="saveOp">Guardar opinión</button><span id="msgOp" role="status"></span></div></div></div>
-</div></section>
 
 
-<section id="pfw" class="band"><div class="in"><h2>Pink Floyd, según yo</h2><div id="pfwork"></div></div></section>
+
+
 </div>
 <div id="bandas" hidden><section class="band"><div class="in"><h2>Otras bandas</h2><p class="lead">Mi enciclopedia personal, ordenada por género.</p>
 <div class="bar"><label>Buscar en todo<input id="q" type="search"></label><button data-a="new" data-k="bandas">Agregar banda</button><button data-a="new" data-k="coleccion">Agregar álbum</button><button data-a="new" data-k="musica">Agregar canción</button></div><div id="gens" role="group" aria-label="Géneros"></div><div id="blist"></div><div id="found"></div></div></section></div>
@@ -167,14 +160,14 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
 
 <style>
 /* ---------- ESTILO AERO PSICODÉLICO ---------- */
-:root{--bub:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 190'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8fb0'/%3E%3Cstop offset='.3' stop-color='%23ffd98a'/%3E%3Cstop offset='.55' stop-color='%238ff5c4'/%3E%3Cstop offset='.8' stop-color='%237fcbff'/%3E%3Cstop offset='1' stop-color='%23c9a8ff'/%3E%3C/linearGradient%3E%3CradialGradient id='f' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='.55' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23bff3ff' stop-opacity='.38'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='140' cy='70' r='48' fill='url(%23f)' stroke='url(%23g)' stroke-width='1.6'/%3E%3Cellipse cx='122.7' cy='48.4' rx='14.4' ry='7.7' fill='%23fff' opacity='.75' transform='rotate(-32 122.7 48.4)'/%3E%3Ccircle cx='62' cy='112' r='28' fill='url(%23f)' stroke='url(%23g)' stroke-width='1.6'/%3E%3Cellipse cx='51.9' cy='99.4' rx='8.4' ry='4.5' fill='%23fff' opacity='.75' transform='rotate(-32 51.9 99.4)'/%3E%3Ccircle cx='100' cy='158' r='15' fill='url(%23f)' stroke='url(%23g)' stroke-width='1.6'/%3E%3Cellipse cx='94.6' cy='151.2' rx='4.5' ry='2.4' fill='%23fff' opacity='.75' transform='rotate(-32 94.6 151.2)'/%3E%3Ccircle cx='186' cy='146' r='20' fill='url(%23f)' stroke='url(%23g)' stroke-width='1.6'/%3E%3Cellipse cx='178.8' cy='137.0' rx='6.0' ry='3.2' fill='%23fff' opacity='.75' transform='rotate(-32 178.8 137.0)'/%3E%3Ccircle cx='36' cy='48' r='11' fill='url(%23f)' stroke='url(%23g)' stroke-width='1.6'/%3E%3Cellipse cx='32.0' cy='43.0' rx='3.3' ry='1.8' fill='%23fff' opacity='.75' transform='rotate(-32 32.0 43.0)'/%3E%3C/svg%3E");--bg:#06131f;--deep:#040c15;--line:#3f6f8f;--ink:#f3fbff;
+:root{--bg:#06131f;--deep:#040c15;--line:#3f6f8f;--ink:#f3fbff;
 --card:radial-gradient(120% 110px at 50% -30px,#ffffff4d,transparent 72%),linear-gradient(170deg,#1c4a66b8,#0c2338d9 55%,#123a4fc4);
 --up:inset 0 1px 0 #ffffff80,inset 0 0 0 1px #ffffff1f,inset 0 -14px 26px -14px #6fe9ff5c,0 14px 30px -12px #000c;
 --gloss:linear-gradient(#fffffff0,#ffffff70 46%,#ffffff1f 50%,#ffffff05 72%,#ffffff66)}
 body{background:radial-gradient(ellipse 70% 520px at 8% 900px,#0e6a7a66,transparent),radial-gradient(ellipse 60% 600px at 96% 1500px,#5a2f9a59,transparent),radial-gradient(ellipse 70% 600px at 10% 2300px,#1b7a4f4d,transparent),var(--bg)}
 .band{position:relative;background:linear-gradient(var(--bg),transparent 140px),radial-gradient(ellipse 60% 460px at 88% 130px,color-mix(in srgb,var(--a) 26%,transparent),transparent)}
 .band>.in{position:relative}
-.band::before{content:"";position:absolute;right:2%;top:40px;width:210px;height:190px;pointer-events:none;opacity:.75;background:var(--bub) center/contain no-repeat}
+
 nav{background:linear-gradient(#1d4a68,#0a1e31 60%,#06131f)}
 nav a{background:linear-gradient(#ffffff42,#ffffff12 48%,#ffffff05 50%,#ffffff1c);box-shadow:inset 0 1px 0 #ffffff73,inset 0 0 0 1px #ffffff17}
 nav a[aria-current]{background:var(--gloss),var(--a);box-shadow:inset 0 1px 0 #fff,0 0 24px -2px var(--a)}
@@ -195,9 +188,23 @@ input,select,textarea{background:#04101bd9;border-color:#5b93b5;box-shadow:inset
 #gens button{background:linear-gradient(#ffffff3d,#ffffff12 48%,#ffffff05 50%,#ffffff24)}#gens button[aria-pressed=true]{background:var(--gloss),#8fe9ff;color:#06131f}
 dialog{background:radial-gradient(120% 130px at 50% -40px,#ffffff47,transparent 72%),#0c2438}
 .track{background:#030b13}.quote{background:linear-gradient(100deg,#ffffff1f,#ffffff08)}
-footer.band{background:var(--deep)}footer.band::before,#bandas .band::before{display:none}
+footer.band{background:var(--deep)}
 .item:hover{box-shadow:var(--up),0 0 26px -6px var(--a)}
-@media(max-width:700px){.band::before{width:120px;height:110px;top:20px;opacity:.5}}
+
+/* Pink Floyd: menú y ficha de cada disco */
+#menu{position:sticky;top:58px;z-index:15;padding:8px max(5vw,16px);background:linear-gradient(#12344c,#071827);box-shadow:inset 0 1px 0 #ffffff40,0 12px 24px -12px #000}
+#menu #years{flex-wrap:wrap;gap:4px;padding:0;overflow:visible}
+#stage[data-m=floyd]{height:clamp(360px,46vh,520px)}[data-m=floyd] .title{top:28px}
+[data-m] .ctl{left:auto;padding:0;box-shadow:none;background:none}
+#floyd .band{padding-top:clamp(28px,3vw,44px)}#floyd .band>.in{max-width:1900px;margin:0}
+.dk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,60px);align-items:start;margin-top:26px}
+.dk h3{font-size:22px;margin:28px 0 10px}.dk h3:first-child{margin-top:0}.dk .hs{white-space:pre-wrap;line-height:1.7}
+.dplay{min-height:352px;border-radius:14px;background:#04101b}.dplay iframe{display:block;width:100%;height:352px;border:0;border-radius:14px}
+.tr{list-style:none;margin:0;padding:0}.tr li{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1.4fr);gap:6px 14px;align-items:start;padding:13px 0;border-top:1px solid #ffffff24}
+.tr li>span{color:var(--a);font-weight:700}.tr b{font-weight:500;overflow-wrap:anywhere}.tr p{white-space:pre-wrap;overflow-wrap:anywhere;color:#d9ecf6}.tr textarea{min-height:44px;field-sizing:content}
+.dk details{margin-top:12px}.dk summary{cursor:pointer;padding:10px 0}#est2{min-height:24px;margin-top:10px;color:#bfe6f5}
+@media(max-width:900px){#menu #years{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#stage[data-m=floyd]{height:470px}[data-m=floyd] .title.flo>p:not(#mood){display:none}.dk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.tr li{grid-template-columns:26px minmax(0,1fr)}.tr li>:nth-child(3){grid-column:2}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.5.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@13.5.1/firebase-auth-compat.js"></script>
@@ -252,28 +259,83 @@ const BASE={o:['#33142c','#122a4a','#0f3630'],w:['#c9c8e0','#ffffff','#ffffff'],
 /* ---------- REPRODUCTOR OFICIAL DE SPOTIFY ----------
  la portada y las canciones las muestra Spotify; aquí solo va el código de cada disco, en el mismo orden que D */
 const SP=['2Se4ZylF9NkFGD92yv1aZC','2vnJKtGjZXRUg0mYPZ3HGH','6AccmjV8Q5cEUZ2tvS8s6c','3IPhWIXHOAhS2npnq6FiCG','2cUpAOlQjV5uSjkWj5bEQY','468ZwCchVtzEbt9BHmXopb','00BBpx0gG4KfQtxSJBPKUZ','4LH4d3cOWNNsVw41Gqt2kv','0bCAjiUamIFqKJsekOYuRw','3b4E89rxzZQ9zkhgKpj8N4','5Dbax7G8SWrP9xyzkOvy2F','1yMenUMOx7BpfTDuVQs99y','4xODvcpjOOgu4oKWL0sCte','5F0IQXuHfTV7SBvZVnXERl','0yU7VItpGPmPcvKmwLg0JT'];
-const ancho=matchMedia('(min-width:901px)');let suena=-1,espera;
-/* en PC va junto al vinilo; en celular, debajo */
-const lugar=()=>(ancho.matches?document.querySelector('.title.flo'):$('below')).append($('play'));
-const tocar=i=>{if(i===suena)return;suena=i;clearTimeout(espera);$('play').replaceChildren();if(i<0)return;
-espera=setTimeout(()=>{const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/album/'+SP[i]+'?theme=0';f.title=D[i][1]+' en Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-const a=document.createElement('a');a.href='https://open.spotify.com/album/'+SP[i];a.target='_blank';a.rel='noopener';a.textContent='Abrir en Spotify';$('play').replaceChildren(f,a)},300)};
-lugar();ancho.addEventListener('change',lugar);
+const WIKI=["The_Piper_at_the_Gates_of_Dawn", "A_Saucerful_of_Secrets", "More_(soundtrack)", "Ummagumma", "Atom_Heart_Mother", "Meddle", "Obscured_by_Clouds", "The_Dark_Side_of_the_Moon", "Wish_You_Were_Here_(Pink_Floyd_album)", "Animals_(Pink_Floyd_album)", "The_Wall", "The_Final_Cut_(album)", "A_Momentary_Lapse_of_Reason", "The_Division_Bell", "The_Endless_River"];
 const INTRO={...BASE,amp:1.05,fr:3,sp:.55,ru:.5};
 let moodIntro=()=>'';
-const moodText=i=>{const h=i<0?moodIntro():`<b>${D[i][1]}, ${D[i][0]}</b>${A[i].n}`;if($('mood').innerHTML!==h)$('mood').innerHTML=h};
-const mood=i=>{const m=A[i]||INTRO;window.setMood?.(m);window.curMood=m;document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));moodText(i);tocar($('floyd').hidden?-1:i)};
-$('years').innerHTML='<button data-i="-1">Intro</button>'+D.map((d,i)=>`<button data-i="${i}" aria-label="${d[1]}, ${d[0]}">${d[0]}</button>`).join('');
-$('years').onclick=e=>{const b=e.target.closest('button');if(!b)return;amb=+b.dataset.i;mood(amb);if(amb>=0)pick(amb)};
-let cur=7,amb=-1,db=null,ops={},drafts={};
-$('rack').innerHTML=D.map((d,i)=>`<button data-i="${i}" title="${d[1]}" aria-label="${d[1]}, ${d[0]}"><div class="disc" style="--c:linear-gradient(135deg,${A[i].w[0]},${A[i].w[1]})"></div>${d[0]}</button>`).join('');
-const pick=i=>{cur=i;const d=D[i];document.querySelectorAll('#rack button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('aT').textContent=d[1];$('aD').textContent='Publicado el '+d[2]+' en el Reino Unido.';$('aU').textContent='N.º '+d[3];$('aE').textContent='N.º '+d[4];$('aN').textContent=d[5];const q=encodeURIComponent('Pink Floyd '+d[1]);$('spo').href='https://open.spotify.com/album/'+SP[i];$('you').href='https://www.youtube.com/results?search_query='+q;$('opinion').value=drafts[i]??ops[i]??'';$('msgOp').textContent='';$('opl').classList.toggle('noop',!$('opinion').value)};
-$('rack').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
-$('opinion').oninput=e=>drafts[cur]=e.target.value;
+const moodText=i=>{const h=i==='banda'?'<b>La banda</b>Londres, desde 1965.':i<0?moodIntro():`<b>${D[i][1]}, ${D[i][0]}</b>${A[i].n}`;if($('mood').innerHTML!==h)$('mood').innerHTML=h};
+const mood=i=>{const m=A[i]||INTRO;window.setMood?.(m);window.curMood=m;document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===String(i)));moodText(i)};
 const NO='No se pudo guardar. Entra como dueño, al final de la página, e intenta otra vez.';
-$('saveOp').onclick=async()=>{const i=cur,t=$('opinion').value;try{if(!db)throw 0;await db.doc('opiniones/d'+i).set({i,texto:t});ops[i]=t;delete drafts[i];$('msgOp').textContent='Guardada'}catch{$('msgOp').textContent=NO}};
-pick(cur);$('see').onclick=()=>{amb=cur;mood(amb);scrollTo({top:0,behavior:'smooth'});const y=$('years'),b=y.querySelector('[aria-pressed=true]');y.scrollTo({left:b.offsetLeft-y.offsetLeft-y.clientWidth/2})};
-
+/* amb es lo que está abierto en Pink Floyd: -1 la intro, 'banda' o el número del disco */
+let amb=-1,db=null,ops={},opsListo=false;
+const RUTA=D.map(d=>'floyd-'+d[1].toLowerCase().replace(/[^a-z0-9]+/g,'-'));
+const rutaDe=i=>i==='banda'?'floyd-banda':i<0?'floyd':RUTA[i];
+$('years').innerHTML='<button data-i="-1">Intro</button><button data-i="banda">La banda</button>'+D.map((d,i)=>`<button data-i="${i}" aria-label="${d[1]}, ${d[0]}">${d[0]===1969?d[0]+' '+d[1]:d[0]}</button>`).join('');
+$('years').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=rutaDe(b.dataset.i==='banda'?'banda':+b.dataset.i)};
+/* ---------- CANCIONES E HISTORIA DE CADA DISCO (fuente: Wikipedia, en inglés) ---------- */
+const TEMAS=[
+["Astronomy Domine","Lucifer Sam","Matilda Mother","Flaming","Pow R. Toc H.","Take Up Thy Stethoscope and Walk","Interstellar Overdrive","The Gnome","Chapter 24","The Scarecrow","Bike"],
+["Let There Be More Light","Remember a Day","Set the Controls for the Heart of the Sun","Corporal Clegg","A Saucerful of Secrets","See-Saw","Jugband Blues"],
+["Cirrus Minor","The Nile Song","Crying Song","Up the Khyber","Green Is the Colour","Cymbaline","Party Sequence","Main Theme","Ibiza Bar","More Blues","Quicksilver","A Spanish Piece","Dramatic Theme"],
+["Astronomy Domine (en vivo)","Careful with That Axe, Eugene (en vivo)","Set the Controls for the Heart of the Sun (en vivo)","A Saucerful of Secrets (en vivo)","Sysyphus","Grantchester Meadows","Several Species of Small Furry Animals Gathered Together in a Cave and Grooving with a Pict","The Narrow Way","The Grand Vizier's Garden Party"],
+["Atom Heart Mother","If","Summer '68","Fat Old Sun","Alan's Psychedelic Breakfast"],
+["One of These Days","A Pillow of Winds","Fearless","San Tropez","Seamus","Echoes"],
+["Obscured by Clouds","When You're In","Burning Bridges","The Gold It's in the...","Wot's... Uh the Deal?","Mudmen","Childhood's End","Free Four","Stay","Absolutely Curtains"],
+["Speak to Me","Breathe (In the Air)","On the Run","Time","The Great Gig in the Sky","Money","Us and Them","Any Colour You Like","Brain Damage","Eclipse"],
+["Shine On You Crazy Diamond (partes 1 a 5)","Welcome to the Machine","Have a Cigar","Wish You Were Here","Shine On You Crazy Diamond (partes 6 a 9)"],
+["Pigs on the Wing (parte 1)","Dogs","Pigs (Three Different Ones)","Sheep","Pigs on the Wing (parte 2)"],
+["In the Flesh?","The Thin Ice","Another Brick in the Wall (parte 1)","The Happiest Days of Our Lives","Another Brick in the Wall (parte 2)","Mother","Goodbye Blue Sky","Empty Spaces","Young Lust","One of My Turns","Don't Leave Me Now","Another Brick in the Wall (parte 3)","Goodbye Cruel World","Hey You","Is There Anybody Out There?","Nobody Home","Vera","Bring the Boys Back Home","Comfortably Numb","The Show Must Go On","In the Flesh","Run Like Hell","Waiting for the Worms","Stop","The Trial","Outside the Wall"],
+["The Post War Dream","Your Possible Pasts","One of the Few","When the Tigers Broke Free","The Hero's Return","The Gunner's Dream","Paranoid Eyes","Get Your Filthy Hands Off My Desert","The Fletcher Memorial Home","Southampton Dock","The Final Cut","Not Now John","Two Suns in the Sunset"],
+["Signs of Life","Learning to Fly","The Dogs of War","One Slip","On the Turning Away","Yet Another Movie","Round and Around","A New Machine (parte 1)","Terminal Frost","A New Machine (parte 2)","Sorrow"],
+["Cluster One","What Do You Want from Me","Poles Apart","Marooned","A Great Day for Freedom","Wearing the Inside Out","Take It Back","Coming Back to Life","Keep Talking","Lost for Words","High Hopes"],
+["Things Left Unsaid","It's What We Do","Ebb and Flow","Sum","Skins","Unsung","Anisina","The Lost Art of Conversation","On Noodle Street","Night Light","Allons-y (1)","Autumn '68","Allons-y (2)","Talkin' Hawkin'","Calling","Eyes to Pearls","Surfacing","Louder than Words"]];
+const HIST=[
+"Entre febrero y mayo de 1967, con Norman Smith como productor, la banda dio forma a su primer disco en los estudios EMI de Abbey Road. Syd Barrett firmó ocho canciones y le puso el título, sacado de un capítulo de El viento en los sauces, uno de sus libros favoritos.\n\nEs el único disco de Pink Floyd hecho con Barrett al frente. Al año siguiente ya no estaba en el grupo.",
+"Las sesiones fueron de mayo de 1967 a mayo de 1968, mientras la salud mental de Syd Barrett se deterioraba. David Gilmour llegó en diciembre y Barrett se fue antes de que el disco estuviera listo.\n\nDe Barrett solo queda Jugband Blues, que cierra el álbum. El resto se lo repartieron los demás: cada uno aportó canciones y voz principal.",
+"Barbet Schroeder debutaba como director con una película rodada sobre todo en Ibiza y le pidió la música a la banda. La grabaron en Londres en unas pocas semanas de 1969, por primera vez como sus propios productores.\n\nTambién fue su primer álbum completo sin Barrett. En todas las canciones cantadas la voz es la de Gilmour.",
+"Son dos discos en uno. El primero recoge conciertos de abril y mayo de 1969 en Birmingham y Mánchester. En el segundo, cada integrante tuvo media cara de vinilo para hacer lo que quisiera por su cuenta.\n\nCon los años ellos mismos fueron duros con el resultado: Waters lo llamó un desastre y Mason, un experimento fallido.",
+"Ron Geesin recibió las bases que había grabado la banda y escribió encima los arreglos de orquesta y coro de la larga pieza que ocupa el lado A. El nombre salió de un titular de periódico sobre un marcapasos.\n\nFue su primer número uno británico, aunque Gilmour y Waters terminaron hablando pésimo de él.",
+"Se grabó durante 1971 en varios estudios de Londres, en los huecos que dejaban las giras. Echoes nació de un accidente: una nota de piano de Richard Wright, pasada por un altavoz Leslie, sonó como un sonar. No lograron repetirla, así que usaron la toma de prueba.\n\nMuchos lo ven como el puente entre la banda de Barrett y la que vendría en los setenta.",
+"Otra película de Schroeder, La Vallée, sobre unos viajeros en Nueva Guinea. La banda grabó la música en dos visitas cortas a un castillo francés, el Château d'Hérouville, en 1972, mientras ya trabajaba en The Dark Side of the Moon.\n\nUn pleito con la productora de cine hizo que el disco saliera con un título distinto al de la película.",
+"Antes de grabarlo ya lo tocaban en vivo: lo estrenaron en Londres a comienzos de 1972. Las sesiones en Abbey Road duraron hasta febrero de 1973, con Alan Parsons como ingeniero. Habla de lo que nos presiona a todos: el dinero, el tiempo, la muerte, la locura.\n\nLa voz de The Great Gig in the Sky es de Clare Torry. Se calcula que ha vendido más de 45 millones de copias.",
+"Después del éxito enorme del disco anterior, este habla de la ausencia, la distancia y una industria musical que no entiende nada. Se grabó en Abbey Road en la primera mitad de 1975.\n\nEn pleno trabajo apareció en el estudio Syd Barrett, a quien está dedicada Shine On You Crazy Diamond. En Have a Cigar canta Roy Harper, porque a Waters no le salía la toma.",
+"Waters tomó la idea de Rebelión en la granja, de Orwell, y dividió a la sociedad en perros, cerdos y ovejas. Aquí, al final, las ovejas se rebelan. Lo grabaron en 1976 en su propio estudio, Britannia Row.\n\nDogs y Sheep ya existían con otros nombres desde los conciertos de años antes. Pigs on the Wing, partida en dos, abre y cierra el disco.",
+"La idea nació en un concierto de 1977 en Montreal, donde Waters se sintió tan lejos del público que imaginó un muro entre los dos. De ahí salió Pink, una estrella de rock marcada por la muerte de su padre en la guerra y por la escuela.\n\nSe grabó en varios países entre 1978 y 1979. En el camino, Richard Wright quedó fuera de la banda y volvió a la gira como músico contratado.",
+"Empezó como música para la película de The Wall, pero la guerra de las Malvinas lo cambió todo. Waters lo convirtió en un disco contra la guerra y se lo dedicó a su padre, que murió en Italia en 1944.\n\nÉl escribió todas las canciones y cantó casi todas. Gilmour no estaba de acuerdo con el rumbo y pidió que quitaran su nombre como productor.",
+"El primero sin Waters, que peleaba con sus antiguos compañeros por el nombre de la banda. Llegaron a un acuerdo a finales de 1987. Gilmour lo grabó en gran parte en el Astoria, su estudio flotante en el Támesis, con Bob Ezrin.\n\nRichard Wright volvió, pero como músico invitado y con una participación pequeña.",
+"El tema de fondo es la comunicación: lo que se arregla hablando y lo que se rompe por callar. Wright volvió a componer y cantó Wearing the Inside Out, su primera voz principal en un disco de la banda desde 1973.\n\nPolly Samson coescribió muchas de las letras. El título, que sugirió el escritor Douglas Adams, es la campana que llama a votar en el Parlamento británico.",
+"De las sesiones de The Division Bell quedó mucho material sin usar. En 2013 y 2014 lo retomaron, le agregaron partes nuevas y lo convirtieron en una despedida para Richard Wright, que había muerto en 2008.\n\nCasi todo es instrumental. Solo Louder than Words tiene voz principal. El título viene de un verso de High Hopes, la última canción del disco anterior."];
+/* ---------- MIS OPINIONES: se guardan solas ---------- */
+const copia=o=>JSON.parse(JSON.stringify(o)),op=i=>({texto:'',historia:'',temas:{},...ops[i]});
+let borr={},reloj={},guardando={},otra={},armado='',espera;
+const lee=(i,k)=>{const o=borr[i]||op(i);return(k[0]==='#'?o.temas?.[k.slice(1)]:o[k])||''};
+const aviso=t=>{const e=$('est2');if(e)e.textContent=t};
+const guarda=async i=>{clearTimeout(reloj[i]);if(!borr[i])return;if(guardando[i]){otra[i]=1;return}guardando[i]=1;const d=copia(borr[i]);aviso('Guardando…');
+try{if(!db||!own)throw 0;await db.doc('opiniones/d'+i).set({...d,i});ops[i]=d;if(JSON.stringify(borr[i])===JSON.stringify(d))delete borr[i];aviso('Guardado')}catch{aviso(NO);otra[i]=0}
+guardando[i]=0;if(otra[i]){otra[i]=0;guarda(i)}};
+$('disco').addEventListener('input',e=>{const k=e.target.dataset.o,i=amb;if(!k)return;const o=borr[i]||=copia(op(i));if(k[0]==='#')(o.temas||={})[k.slice(1)]=e.target.value;else o[k]=e.target.value;aviso('Escribiendo…');clearTimeout(reloj[i]);reloj[i]=setTimeout(()=>guarda(i),1200)});
+$('disco').addEventListener('change',e=>{if(e.target.dataset.o)guarda(amb)});
+addEventListener('beforeunload',e=>{if(Object.keys(borr).length)e.preventDefault()});
+/* arma la ficha del disco; si ya está armada solo pone al día los textos, para no cortar la música */
+const drawDisco=()=>{const i=amb,on=typeof i==='number'&&i>=0&&!$('floyd').hidden,box=$('disco').firstChild;
+if(!on){armado='';clearTimeout(espera);box.replaceChildren();return}
+const key=i+'|'+own;if(armado!==key){armado=key;const d=D[i];$('disco').style.setProperty('--a',A[i].w[1]);
+const area=(k,l,h,f=2)=>`<textarea data-o="${k}" id="o-${k.replace('#','t')}" aria-label="${esc(l)}" rows="${f}" maxlength="8000" placeholder="${h}"></textarea>`;
+box.innerHTML=`<h2>${esc(d[1])}</h2><p class="lead" style="margin-bottom:0">Publicado el ${d[2]} en el Reino Unido. Llegó al número ${d[3]} allá y al ${d[4]} en Estados Unidos.</p>
+<div class="dk"><div><div class="dplay" id="dplay"></div><p style="margin-top:8px"><a href="https://open.spotify.com/album/${SP[i]}" target="_blank" rel="noopener">Abrir en Spotify</a></p>
+<h3>La historia</h3><p class="hs" id="hs"></p><p style="margin-top:8px;font-size:14px"><a href="https://en.wikipedia.org/wiki/${WIKI[i]}" target="_blank" rel="noopener">Fuente: Wikipedia</a></p>${own?`<details><summary>Escribir mi propia versión de la historia</summary>${area('historia','Mi versión de la historia','Si escribes aquí, tu texto reemplaza al de arriba.',5)}</details>`:''}</div>
+<div><div id="gen"><h3>Mi opinión del disco</h3>${own?area('texto','Mi opinión del disco','Qué significa para ti, cuándo lo escuchas, qué te mueve.',5):'<p class="quote" data-v="texto" style="white-space:pre-wrap"></p>'}</div>
+<h3>Canción por canción</h3><ol class="tr">${TEMAS[i].map((t,n)=>`<li><span>${n+1}</span><b>${esc(t)}</b>${own?area('#'+n,'Mi opinión de '+t,'Mi opinión',1):`<p data-v="#${n}"></p>`}</li>`).join('')}</ol>${own?'<p id="est2" role="status">Lo que escribas se guarda solo.</p>':''}</div></div>`;
+clearTimeout(espera);espera=setTimeout(()=>{const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/album/'+SP[i]+'?theme=0';f.title=d[1]+' en Spotify';f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';$('dplay')?.replaceChildren(f)},300)}
+$('hs').textContent=lee(i,'historia')||HIST[i];
+box.querySelectorAll('[data-o]').forEach(e=>{e.disabled=!opsListo;if(e!==document.activeElement){const v=lee(i,e.dataset.o);if(e.value!==v)e.value=v}});
+box.querySelectorAll('[data-v]').forEach(e=>{const v=lee(i,e.dataset.v);e.textContent=v;if(e.dataset.v==='texto')$('gen').hidden=!v})};
+/* muestra solo lo elegido */
+const elegir=(i,suave)=>{if(i<0&&ready&&!own&&!ficha('Pink Floyd')?.descubri)i=0;amb=i;mood(i);draw();const el=i==='banda'?$('banda'):i<0?$('intro'):$('disco');
+['intro','banda','disco'].forEach(x=>$(x).hidden=$(x)!==el);
+const y=$('years'),b=y.querySelector('[aria-pressed=true]');if(b)y.scrollTo({left:b.offsetLeft-y.offsetLeft-y.clientWidth/2+b.offsetWidth/2,behavior:suave?'smooth':'auto'});
+const top=$('floyd').querySelector('.slot').offsetHeight;if(scrollY>top)scrollTo({top,behavior:'instant'});
+if(suave&&!matchMedia('(prefers-reduced-motion:reduce)').matches){el.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:600,easing:'cubic-bezier(.2,.7,.2,1)'});
+const f=$('flash'),c=i==='banda'||i<0?'#ff8fb0':A[i].w[1];f.getAnimations().forEach(x=>x.cancel());f.style.background=`radial-gradient(circle at ${px}px ${py}px,#fff 0,${c} 12%,transparent 60%)`;f.style.transformOrigin=`${px}px ${py}px`;f.animate([{opacity:0,transform:'scale(.3)'},{opacity:.4,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.5)'}],{duration:800,easing:'ease-out'})}};
 /* ---------- TU ARCHIVO MUSICAL ---------- */
 const PF='pink floyd',norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
 const slug=n=>{const a=norm(n),b=a.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');if(/^[a-z0-9 ]+$/.test(a))return b;let h=7;for(const c of a)h=(h*31+c.codePointAt(0))>>>0;return(b?b+'-':'')+h.toString(36)};
@@ -316,26 +378,27 @@ const del=(k,id)=>btn('del',k,id,ask===id?'¿Seguro? Eliminar':'Eliminar');
 const route=n=>norm(n)===PF||!norm(n)?'floyd':'banda-'+slug(n);
 const pts=x=>{const n=parseInt(x.puntaje);return n>=1&&n<=5?`<div class="pts" role="img" aria-label="${n} de 5">${'●'.repeat(n)}${'○'.repeat(5-n)}</div>`:''};
 const card=(k,x,withBand)=>{const n=x[K[k].who]||'Pink Floyd';return`<article class="item" style="--a:${tintN(n)}">${img(x,x.titulo)}<h3>${esc(x.titulo)}</h3><div>${[withBand&&`<a href="#${route(n)}">${esc(n)}</a>`,...K[k].sub(x).map(v=>v&&esc(v))].filter(Boolean).join(' · ')}</div>${pts(x)}<p>${esc(x[K[k].txt])}</p>${withBand?'':repro(x.enlace,x.titulo)}${x.destacadas?`<p><b>Destaco:</b> ${esc(x.destacadas)}</p>`:''}<div class="row">${/^https:\/\//.test(x.enlace||'')?`<a href="${esc(x.enlace)}">${K[k].go}</a>`:''}${btn('edit',k,x.id,'Editar')}${del(k,x.id)}</div></article>`};
-const work=n=>LINK.map(k=>{const r=of(k,n);if(!r.length&&(K[k].old||(k==='coleccion'&&norm(n)===PF)))return'';return`<div class="blk"><div class="hd"><h3>${K[k].h}${r.length?` (${r.length})`:''}</h3>${K[k].old?'':`<button data-a="new" data-k="${k}" data-b="${esc(n)}">Agregar ${K[k].one}</button>`}</div><div class="${k==='coleccion'?'time':'list'}">${r.map(x=>card(k,x)).join('')||`<p class="empty">${own?K[k].none:'Todavía no hay nada aquí.'}</p>`}</div></div>`}).join('');
+const work=n=>LINK.map(k=>{const r=of(k,n);if(!r.length&&(K[k].old||norm(n)===PF))return'';return`<div class="blk"><div class="hd"><h3>${K[k].h}${r.length?` (${r.length})`:''}</h3>${K[k].old?'':`<button data-a="new" data-k="${k}" data-b="${esc(n)}">Agregar ${K[k].one}</button>`}</div><div class="${k==='coleccion'?'time':'list'}">${r.map(x=>card(k,x)).join('')||`<p class="empty">${own?K[k].none:'Todavía no hay nada aquí.'}</p>`}</div></div>`}).join('');
 const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
 const bandCard=b=>{const n=b.nombre;return`<a class="item band-c" href="#${route(n)}" style="--a:${tintB(b)}">${img(b,n)||'<span class="disc" style="--c:var(--a)"></span>'}<h3>${esc(n)}</h3><div>${[b.pais,b.anios].filter(Boolean).map(esc).join(' · ')}</div><div class="cnt">${plural(of('coleccion',n).length,'álbum','álbumes')}, ${plural(of('musica',n).length,'canción','canciones')}</div></a>`};
 /* cuerpo de la ficha: solo muestra lo que ya escribiste */
 const texts=b=>[['opinion','Lo que pienso de ella'],['resumen','Su historia'],['descubri','Cómo la descubrí'],['empezar','Por dónde empezar']].filter(([k])=>b[k]).map(([k,t])=>`<h3>${t}</h3><p${k==='opinion'?' class="quote"':''}>${esc(b[k])}</p>`).join('')+(/^https:\/\//.test(b.enlace||'')?`<p><a href="${esc(b.enlace)}">Fuente o sitio oficial</a></p>`:'');
 const table=b=>{const f=[['Género',b.genero],['Origen',b.pais],['Años activos',b.anios],['Integrantes',b.integrantes]].filter(x=>x[1]);return f.length?`<dl class="facts2">${f.map(([a,c])=>`<dt>${a}</dt><dd>${esc(c)}</dd>`).join('')}</dl>`:''};
 const corta=t=>{t=String(t||'').trim();if(t.length<=170)return t;return t.slice(0,170).replace(/\s+\S*$/,'')+'…'};
-moodIntro=()=>{const b=ficha('Pink Floyd'),f=b?.frase||corta(b?.descubri);return f?`<b>Cómo empezó todo</b>${esc(f)}<br><button data-leer>Leer la historia</button>`:own?'<b>Tu intro</b>Aquí aparecerá tu historia con la banda.':''};
-const drawIntro=b=>{const hay=!!b?.descubri;$('intro').hidden=!hay&&!own;$('years').firstChild.hidden=!hay&&!own;
-$('intro').firstChild.innerHTML=`<div class="hd"><h2>Cómo empezó todo</h2><button data-a="intro">${hay?'Editar':'Escribir'} mi intro</button></div>`+(hay?`<div class="hist${b.foto?'':' solo'}"><div>${b.frase?`<p class="fr">${esc(b.frase)}</p>`:''}<p>${esc(b.descubri)}</p></div>${img(b,'mi historia con Pink Floyd')}</div>`:'<p class="empty">Aquí va tu historia con Pink Floyd. Los visitantes no ven esta sección hasta que la escribas.</p>');
+moodIntro=()=>{const b=ficha('Pink Floyd'),f=b?.frase||corta(b?.descubri);return f?`<b>Cómo empezó todo</b>${esc(f)}`:own?'<b>Tu intro</b>Aquí aparecerá tu historia con la banda.':''};
+const drawIntro=b=>{const hay=!!b?.descubri;$('years').firstChild.hidden=!hay&&!own;
+$('intro').firstChild.innerHTML=`<div class="hd"><h2>Cómo empezó todo</h2><button data-a="intro">${hay?'Editar':'Escribir'} mi intro</button></div>`+(hay?`<div class="hist${b.foto?'':' solo'}"><div><p>${esc(b.descubri)}</p></div>${img(b,'mi historia con Pink Floyd')}</div>`:'<p class="empty">Aquí va tu historia con Pink Floyd. Los visitantes no ven esta sección hasta que la escribas.</p>');
 /* sin intro escrita, el visitante empieza en el primer disco */
-if(ready&&!hay&&!own&&amb<0){amb=0;if(!$('floyd').hidden)mood(0)}
+if(ready&&!hay&&!own&&amb<0&&!$('floyd').hidden)setTimeout(()=>elegir(-1));
 if(amb<0)moodText(-1)};
 let sig='';
 function draw(){
-const B=bands();$('opl').classList.toggle('noop',!$('opinion').value);
+const B=bands();drawDisco();
 /* lobby */
 const G=new Map();B.forEach(b=>{const g=(b.genero||'').trim(),k=norm(g);if(!G.has(k))G.set(k,{n:g||'Sin género',b:[]});G.get(k).b.push(b)});
 const GS=[...G].sort(([a,x],[c,y])=>!a?1:!c?-1:x.n.localeCompare(y.n,'es'));if(gen&&!G.has(gen.slice(1)))gen='';
-const na=data.coleccion.length+Object.values(ops).filter(Boolean).length,nc=data.musica.length,ng=[...G.keys()].filter(Boolean).length;
+const V=Object.values(ops),temas=V.reduce((n,o)=>n+Object.values(o.temas||{}).filter(Boolean).length,0);
+const na=data.coleccion.length+V.filter(o=>o.texto).length,nc=data.musica.length+temas,ng=[...G.keys()].filter(Boolean).length;
 $('nums').innerHTML=[[B.length+1,B.length?'bandas':'banda',HUE[0]],[ng,ng===1?'género':'géneros',HUE[1]],[na,na===1?'álbum comentado':'álbumes comentados',HUE[2]],[nc,nc===1?'canción comentada':'canciones comentadas',HUE[3]]].map(([n,t,c])=>`<div style="--a:${c}"><strong>${n}</strong>${t}</div>`).join('');
 const last=LINK.flatMap(k=>data[k].map(x=>[k,x])).sort((a,b)=>(b[1].creado||0)-(a[1].creado||0)).slice(0,6);
 $('last').innerHTML=last.map(([k,x])=>card(k,x,1)).join('')||`<p class="empty">${ready?(own?'Tu archivo está vacío. Empieza por agregar una banda que escuches mucho.':'Muy pronto, las primeras historias.'):'Cargando el archivo…'}</p>`;
@@ -391,11 +454,11 @@ const x=data[k].find(x=>x.id===id);if(!x)return;
 if(a==='edit')return openForm(k,x);
 if(ask!==id){ask=id;draw();return void document.querySelector(`[data-a=del][data-id="${CSS.escape(id)}"]`)?.focus()}
 ask='';try{await db.doc(k+'/'+id).delete();if(x.foto)files?.delete(x.foto).catch(()=>{});tell('Eliminado')}catch{tell(NO)}draw()});
-document.querySelector('main').addEventListener('click',e=>{if(e.target.closest('[data-leer]'))$('intro').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+
 $('q').oninput=()=>draw();$('gens').onclick=e=>{const b=e.target.closest('button');if(!b)return;gen=b.dataset.g;draw();[...$('gens').children].find(x=>x.dataset.g===gen)?.focus()};
 /* ---------- SOLO EL DUEÑO EDITA ----------
  las reglas de Firestore deciden quién es el dueño: solo su cuenta puede leer privado/dueno y escribir */
-const setMode=v=>{own=v;document.body.classList.toggle('own',v);$('opinion').readOnly=!v;$('mtxt').textContent=owner?(v?'Modo dueño: solo tú ves los botones para agregar, editar y eliminar.':'Así ven tu sitio los visitantes.'):'';$('peek').hidden=!owner;$('peek').textContent=v?'Ver como visitante':'Volver a modo dueño';if(!v&&$('dlg').open)$('dlg').close();draw()};
+const setMode=v=>{own=v;document.body.classList.toggle('own',v);$('mtxt').textContent=owner?(v?'Modo dueño: solo tú ves los botones para agregar, editar y eliminar.':'Así ven tu sitio los visitantes.'):'';$('peek').hidden=!owner;$('peek').textContent=v?'Ver como visitante':'Volver a modo dueño';if(!v&&$('dlg').open)$('dlg').close();draw()};
 const listo=window.firebase&&window.firebaseConfig&&!/PEGA/.test(JSON.stringify(window.firebaseConfig));
 let auth=null,pidio=false;
 if(listo){firebase.initializeApp(window.firebaseConfig);auth=firebase.auth();db=firebase.firestore();
@@ -410,11 +473,12 @@ $('peek').onclick=()=>setMode(!own);
 const TABS=[...document.querySelectorAll('nav a')],VIEWS=['inicio','floyd','bandas','ficha'],box=document.querySelector('nav div'),calm=matchMedia('(prefers-reduced-motion:reduce)');
 let view='',turn=0,px=innerWidth/2,py=innerHeight/2;
 addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY},true);
-const where=()=>{const h=location.hash.slice(1);if(h.startsWith('banda-'))return['ficha','bandas',h.slice(6)];if(['floyd','banda','discos'].includes(h))return['floyd','floyd',''];if(['bandas','coleccion','musica','bitacora'].includes(h))return['bandas','bandas',''];return['inicio','inicio','']};
-const show=(id,sl)=>{if(id!=='floyd')tocar(-1);openSlug=sl;VIEWS.forEach(v=>$(v).hidden=v!==id);draw();const s=$(id).querySelector('.slot'),st=$('stage');
-if(s){s.append(st);st.dataset.m=id;window.stageMode?.(id);if(id==='floyd')mood(amb);else{tocar(-1);window.curMood=BASE;window.setMood?.(BASE)}}
+const where=()=>{const h=location.hash.slice(1);if(h==='floyd-banda')return['floyd','floyd','banda'];const n=RUTA.indexOf(h);if(n>=0)return['floyd','floyd',n];if(h.startsWith('banda-'))return['ficha','bandas',h.slice(6)];if(['floyd','banda','discos'].includes(h))return['floyd','floyd',''];if(['bandas','coleccion','musica','bitacora'].includes(h))return['bandas','bandas',''];return['inicio','inicio','']};
+const show=(id,sl)=>{openSlug=id==='ficha'?sl:'';VIEWS.forEach(v=>$(v).hidden=v!==id);draw();if(id!=='floyd')drawDisco();const s=$(id).querySelector('.slot'),st=$('stage');
+if(s){s.append(st);st.dataset.m=id;window.stageMode?.(id);if(id!=='floyd'){window.curMood=BASE;window.setMood?.(BASE)}}
+if(id==='floyd')elegir(sl===''?-1:sl)
 scrollTo({top:0,behavior:'instant'})};
-const go=async first=>{const[id,t,sl]=where(),key=id+sl;if(key===view)return;const old=view&&VIEWS.map($).find(v=>!v.hidden),n=++turn,a=TABS.find(a=>a.hash==='#'+t),nm=sl&&bands().find(b=>slug(b.nombre)===sl)?.nombre,col=nm?tintN(nm):a.style.getPropertyValue('--a');view=key;
+const go=async first=>{const[id,t,sl]=where(),key=id+sl;if(key===view)return;if(id==='floyd'&&!$('floyd').hidden&&view&&!first?.length){view=key;++turn;return elegir(sl===''?-1:sl,true)}const old=view&&VIEWS.map($).find(v=>!v.hidden),n=++turn,a=TABS.find(a=>a.hash==='#'+t),nm=id==='ficha'&&bands().find(b=>slug(b.nombre)===sl)?.nombre,col=nm?tintN(nm):a.style.getPropertyValue('--a');view=key;
 TABS.forEach(x=>x===a?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));box.style.setProperty('--now',a.style.getPropertyValue('--a'));
 if(first===true||calm.matches||!old)return show(id,sl);
 const f=$('flash');f.getAnimations().forEach(x=>x.cancel());
@@ -428,7 +492,7 @@ addEventListener('hashchange',go);go(true);
 const slow=setTimeout(()=>{if(!ready){$('last').innerHTML='<p class="empty">Tu archivo está tardando en cargar. Revisa tu conexión y vuelve a abrir la página.</p>'}},10000);
 (async()=>{if(!db){clearTimeout(slow);ready=true;draw();if(!listo)tell('Falta conectar Firebase: revisa el archivo config.js.');return}let seen=new Set;
 for(const k in K)db.collection(k).onSnapshot(q=>{data[k]=q.docs.map(d=>({...d.data(),id:d.id}));seen.add(k);if(seen.size===4){ready=true;clearTimeout(slow)}draw()},()=>tell('No se pudieron cargar los datos. Vuelve a abrir la página.'));
-db.collection('opiniones').onSnapshot(q=>{ops={};q.docs.forEach(d=>{const o=d.data();ops[o.i]=o.texto});if(drafts[cur]==null&&document.activeElement!==$('opinion'))$('opinion').value=ops[cur]??'';draw()},()=>{})})().catch(()=>{});
+db.collection('opiniones').onSnapshot(q=>{ops={};q.docs.forEach(d=>{const o=d.data();ops[o.i]=o});opsListo=true;draw()},()=>{})})().catch(()=>{});
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -474,23 +538,14 @@ const oilM=new T.Mesh(new T.PlaneGeometry(2,2),oil);oilM.frustumCulled=false;oil
 // estrellas
 const st=[];for(let i=0;i<700;i++){const v=new T.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();v.multiplyScalar(40+Math.random()*30);st.push(v.x,v.y,v.z)}
 const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(st,3));const stars=new T.Points(sg,new T.PointsMaterial({color:0xffdbe2,size:.16}));scene.add(stars);
-// burbujas de jabón: borde tornasol y un brillo arriba
-const SHV=`varying vec3 n,e;void main(){mat4 m=modelViewMatrix;
-#ifdef USE_INSTANCING
-m=m*instanceMatrix;
-#endif
-vec4 p=m*vec4(position,1.);n=normalize(mat3(m)*normal);e=normalize(-p.xyz);gl_Position=projectionMatrix*p;}`;
-const shell=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:wave.uniforms.t,o:{value:1}},vertexShader:SHV,fragmentShader:HUEF+'uniform float t,o;varying vec3 n,e;void main(){vec3 m=normalize(n);float f=pow(1.-max(0.,dot(m,normalize(e))),2.1);vec3 c=hue(f*.9+m.x*.22+m.y*.32+t*.04);float g=smoothstep(.90,.985,dot(m,normalize(vec3(-.42,.62,.66)))),b=smoothstep(.80,.97,dot(m,normalize(vec3(.45,-.62,.62))));gl_FragColor=vec4(mix(c*1.15,vec3(1.),clamp(g+b*.45,0.,1.)),clamp(f*.95+g*.85+b*.22+.03,0.,1.)*o);}'});
-const NB=24,bub=new T.InstancedMesh(new T.SphereGeometry(1,20,14),shell,NB),BB=[],bm=new T.Matrix4();bub.frustumCulled=false;scene.add(bub);
-for(let i=0;i<NB;i++){const q=n=>{const z=Math.sin(i*91.7+n*37.3)*4375.5;return z-Math.floor(z)};BB.push([q(1)*1.35-.35,q(2),q(3)*-7+1,.07+q(4)*q(4)*.34,.018+q(5)*.03,q(6)*6])}
 // planetas
 const bands=(a,b,n)=>tex(256,128,(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle=b;for(let i=0;i<n;i++)g.fillRect(0,(i+.3)*h/n,w,h/n*(.25+.3*(i%2)))});
 const spots=(a,b)=>tex(256,128,(g,w,h)=>{g.fillStyle=a;g.fillRect(0,0,w,h);g.fillStyle=b;for(let i=0;i<34;i++){g.beginPath();g.arc(14+(i*67)%(w-28),12+(i*41)%(h-24),3+(i*7)%9,0,7);g.fill()}});
 const tags=document.getElementById('tags'),sys=new T.Group();world.add(sys);let pl=[],lob=(hero.dataset.m||'inicio')==='inicio';
 const mix=(c,k)=>'#'+new T.Color(c).lerp(new T.Color(k>0?'#ffffff':'#000000'),Math.abs(k)).getHexString();
-const build=P=>{sys.traverse(o=>{o.geometry?.dispose();if(o.material!==shell){o.material?.map?.dispose();o.material?.dispose()}});sys.clear();tags.textContent='';
+const build=P=>{sys.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose()});sys.clear();tags.textContent='';
 pl=P.map(([n,id,c],i)=>{const a=document.createElement('a');a.href='#'+id;a.textContent=n;tags.append(a);const s=i?[.38,.45,.34,.42,.36,.4][(i-1)%6]:.55,R=3.95+i*1.25/Math.max(1,P.length-1);
-const m=new T.Mesh(new T.SphereGeometry(s,32,20),new T.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.12,map:i%2?spots(c,mix(c,-.4)):bands(c,mix(c,i%4?-.4:.5),4+i),roughness:.42,metalness:.1}));m.userData={id,s,r:R,tag:a};sys.add(m);const sb=new T.Mesh(new T.SphereGeometry(s*1.2,36,24),shell);sb.raycast=()=>{};m.add(sb);
+const m=new T.Mesh(new T.SphereGeometry(s,32,20),new T.MeshPhysicalMaterial({clearcoat:1,clearcoatRoughness:.12,map:i%2?spots(c,mix(c,-.4)):bands(c,mix(c,i%4?-.4:.5),4+i),roughness:.42,metalness:.1}));m.userData={id,s,r:R,tag:a};sys.add(m);
 if(i%3===1){const o=new T.Mesh(new T.RingGeometry(s*1.45,s*1.9,64),new T.MeshBasicMaterial({color:c,side:T.DoubleSide,transparent:true,opacity:.55}));o.rotation.x=1.2;m.add(o)}
 const op=[];for(let j=0;j<=120;j++){const q=j/60*Math.PI;op.push(Math.cos(q)*R,0,Math.sin(q)*R)}const og=new T.BufferGeometry();og.setAttribute('position',new T.Float32BufferAttribute(op,3));sys.add(new T.Line(og,new T.LineBasicMaterial({color:c,transparent:true,opacity:.4})));return m})};
 build(window.planets||[]);
@@ -498,7 +553,7 @@ build(window.planets||[]);
 let on=true,W,H,yaw=.3,pitch=.5,time=2,flow=2,mv={...BASE0},to=mv;
 /* encuadre: calcula la distancia para que nada se corte, en cualquier pantalla y ángulo */
 const caben=()=>{if(!W)return;const wide=W>900,tan=Math.tan(cam.fov*Math.PI/360),hp=H/2/tan,c=Math.cos(pitch),s=Math.sin(pitch),tt=[...hero.querySelectorAll('.title')].find(e=>e.offsetHeight);
-const L=wide?(lob?W*.30:Math.min(W*.42,W*.05+440)):10,R=W-(wide?28:10),A=wide?22:(tt?tt.offsetTop+tt.offsetHeight:200)+12,B=Math.max(A+150,H-(lob?(wide?26:72):96));
+const L=wide?(lob?W*.30:W*.42):10,R=W-(wide?28:10),A=wide?22:(tt?tt.offsetTop+tt.offsetHeight:200)+12,B=Math.max(A+150,H-(wide?26:lob?72:14));
 const pts=[],far=lob?Math.max(3.95,...pl.map(m=>m.userData.r)):0;for(let i=0;i<24;i++){const a=i/24*Math.PI*2,x=Math.cos(a),z=Math.sin(a);if(lob)pts.push([x*far,.15,z*far,.95,46]);pts.push([x*3.1,-.1,z*3.1,.05,0],[x*2.4,1.45,z*2.4,0,0])}
 const caja=d=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const[x,y,z,q,t]of pts){const k=hp/(d-(y*s+z*c)),X=x*k,Y=(y*c-z*s)*k,Q=q*k;x0=Math.min(x0,X-Q);x1=Math.max(x1,X+Q);y0=Math.min(y0,Y-Math.max(Q,Q*.72+t));y1=Math.max(y1,Y+Q)}return[x0,x1,y0,y1]};
 let lo=8,hi=70;for(let i=0;i<18;i++){const d=(lo+hi)/2,b=caja(d);if(b[1]-b[0]<=R-L&&b[3]-b[2]<=B-A)hi=d;else lo=d}
@@ -514,7 +569,7 @@ function draw(){if(!W||!hero.clientWidth)return;world.rotation.set(pitch,yaw,0);
  pl.forEach((m,i)=>{const a=1.1+i/pl.length*Math.PI*2+time*.11,u=m.userData;m.position.set(Math.cos(a)*u.r,.15,Math.sin(a)*u.r);m.rotation.y=time*.5});
  world.updateMatrixWorld();cam.updateMatrixWorld();
  pl.forEach(m=>{const u=m.userData;v.setFromMatrixPosition(m.matrixWorld);const z=v.z;v.y-=u.s+.15;v.project(cam);const w=u.w||(u.w=u.tag.offsetWidth),x=Math.min(W-w-8,Math.max(8,(v.x*.5+.5)*W-w/2)),y=Math.min(H-50,(-v.y*.5+.5)*H);u.tag.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;u.tag.style.zIndex=Math.round(z*10)+100});
- const bh=cam.position.z*.42,bw=bh*W/H*1.25;BB.forEach(([x,y,z,q,sp,f],i)=>{const h=((y+time*sp)%1)*2-1;bm.makeScale(q,q,q);bm.setPosition(x*bw+Math.sin(time*.5+f)*.25,h*bh*1.25,z);bub.setMatrixAt(i,bm)});bub.instanceMatrix.needsUpdate=true;
+
  ren.render(scene,cam)}
 document.fonts?.ready.then(()=>{pl.forEach(m=>m.userData.w=0);draw()});if(window.curMood)to=window.curMood;
 // movimiento: se detiene fuera de pantalla para no cargar la PC
