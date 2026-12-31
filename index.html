@@ -74,6 +74,9 @@ main>div{min-height:calc(100vh - 58px)}
 .dos{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:24px;align-items:start}.dos img{width:100%;border-radius:18px;box-shadow:var(--up)}.dos h3{margin:18px 0 6px}.dos p{white-space:pre-wrap;overflow-wrap:anywhere}.dos .lead{margin:12px 0}
 @media(max-width:640px){.dos{grid-template-columns:minmax(0,1fr)}.dos>.disc{width:150px}}
 #found h3{margin:44px 0 18px}
+.title button{pointer-events:auto;margin-top:14px}#years button[data-i="-1"]{box-shadow:inset 0 0 0 1.5px #ff6b7f;margin-right:6px}
+#intro{--a:#ff6b7f}#intro[hidden]{display:none}.hist{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start;margin-top:24px}.hist.solo{grid-template-columns:minmax(0,1fr)}.hist p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:1.7}.hist .fr{font-size:clamp(20px,2.4vw,26px);line-height:1.4;color:var(--a);margin-bottom:20px}.hist img{width:100%;border-radius:18px;box-shadow:var(--up)}
+@media(max-width:760px){.hist{grid-template-columns:minmax(0,1fr)}}
 .title .op{font-size:15px;color:#cfc9e2}
 #gens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#gens button{background:#1c1928;color:var(--ink)}#gens button[aria-pressed=true]{background:var(--ink);color:#0c0b12}
 .gen{margin-top:40px}.gen>h3{display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.8vw,30px);color:var(--a);margin-bottom:18px}.gen>h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--a),transparent)}
@@ -97,6 +100,7 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
 <section class="band"><div class="in"><div class="hd"><h2>Mi archivo musical</h2><button data-a="new" data-k="bandas">Agregar banda</button></div><div id="nums"></div><div class="hd"><h3>Lo último que guardé</h3></div><div class="list" id="last"></div></div></section>
 </div>
 <div id="floyd" hidden><div class="slot"></div>
+<section id="intro" class="band"><div class="in"></div></section>
 <style>
 #banda{--a:#ff6b7f}#discos{--a:#ffb454}#coleccion{--a:#6fe3a4}#musica{--a:#62b6ff}#bitacora{--a:#b99bff}
 .who{display:grid;gap:10px;margin-bottom:44px}
@@ -205,10 +209,13 @@ const A=[
 {o:['#2f6a5a','#b8923a','#2b4a7a'],w:['#6cc4a4','#ffe08a','#ffffff'],amp:.95,fr:2.5,sp:.6,ru:.3,st:0,pl:0,n:'Luminoso y sereno, como una tarde larga.'},
 {o:['#3a6f9a','#c08468','#4a5a8a'],w:['#8cc0ea','#ffc8a8','#ffffff'],amp:.6,fr:1.8,sp:.3,ru:.15,st:0,pl:0,n:'Casi quieto: una despedida instrumental.'}];
 const BASE={o:['#33142c','#122a4a','#0f3630'],w:['#c9c8e0','#ffffff','#ffffff'],amp:1.35,fr:4.5,sp:1,ru:1,st:0,pl:0,rb:1};
-const mood=i=>{const m=A[i]||BASE;window.setMood?.(m);window.curMood=m;document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));$('mood').innerHTML=i<0?'<b>Elige un año</b>y las luces cambian con cada disco.':`<b>${D[i][1]}, ${D[i][0]}</b>${A[i].n}`};
-$('years').innerHTML=D.map((d,i)=>`<button data-i="${i}" aria-label="${d[1]}, ${d[0]}">${d[0]}</button>`).join('');
-$('years').onclick=e=>{const b=e.target.closest('button');if(!b)return;amb=+b.dataset.i;mood(amb);pick(amb)};
-let cur=7,amb=7,db=null,ops={},drafts={};
+const INTRO={...BASE,amp:1.05,fr:3,sp:.55,ru:.5};
+let moodIntro=()=>'';
+const moodText=i=>{const h=i<0?moodIntro():`<b>${D[i][1]}, ${D[i][0]}</b>${A[i].n}`;if($('mood').innerHTML!==h)$('mood').innerHTML=h};
+const mood=i=>{const m=A[i]||INTRO;window.setMood?.(m);window.curMood=m;document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));moodText(i)};
+$('years').innerHTML='<button data-i="-1">Intro</button>'+D.map((d,i)=>`<button data-i="${i}" aria-label="${d[1]}, ${d[0]}">${d[0]}</button>`).join('');
+$('years').onclick=e=>{const b=e.target.closest('button');if(!b)return;amb=+b.dataset.i;mood(amb);if(amb>=0)pick(amb)};
+let cur=7,amb=-1,db=null,ops={},drafts={};
 $('rack').innerHTML=D.map((d,i)=>`<button data-i="${i}" title="${d[1]}" aria-label="${d[1]}, ${d[0]}"><div class="disc" style="--c:linear-gradient(135deg,${A[i].w[0]},${A[i].w[1]})"></div>${d[0]}</button>`).join('');
 const pick=i=>{cur=i;const d=D[i];document.querySelectorAll('#rack button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('aT').textContent=d[1];$('aD').textContent='Publicado el '+d[2]+' en el Reino Unido.';$('aU').textContent='N.º '+d[3];$('aE').textContent='N.º '+d[4];$('aN').textContent=d[5];const q=encodeURIComponent('Pink Floyd '+d[1]);$('spo').href='https://open.spotify.com/search/'+q;$('you').href='https://www.youtube.com/results?search_query='+q;$('opinion').value=drafts[i]??ops[i]??'';$('msgOp').textContent='';$('opl').classList.toggle('noop',!$('opinion').value)};
 $('rack').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
@@ -229,6 +236,8 @@ bandas:{one:'banda',who:'nombre',f:[['nombre','Banda o artista','text',1],['gene
 coleccion:{one:'álbum',h:'Álbumes',who:'artista',none:'Sin álbumes todavía.',f:[['titulo','Álbum','text',1],['artista','Banda','band',1],['anio','Año','number'],PTS,['historia','Mi opinión del álbum','area',0,'Cómo suena de principio a fin y por qué vale la pena, o por qué no.'],['destacadas','Canciones que destaco','text'],URLF,FO],sub:x=>[x.anio],txt:'historia',go:'Escuchar'},
 musica:{one:'canción',h:'Canciones',who:'artista',none:'Sin canciones todavía.',f:[['titulo','Canción','text',1],['artista','Banda','band',1],['album','Álbum','text'],['anio','Año','number'],PTS,['nota','Mi opinión de la canción','area',0,'El momento exacto que te atrapa, la letra, un recuerdo.'],URLF],sub:x=>[x.album,x.anio],txt:'nota',go:'Escuchar'},
 bitacora:{one:'nota',old:1,h:'Notas anteriores',who:'banda',none:'',f:[['titulo','Título','text',1],['banda','Banda','band',1],['fecha','Fecha','date'],['texto','Texto','area',1],['enlace','Fuente (https://…)','url'],FO],sub:x=>[x.fecha&&x.fecha.split('-').reverse().join('/')],txt:'texto',go:'Ver fuente'}};
+/* la intro se guarda en la ficha de Pink Floyd; no es una colección aparte, por eso no se enumera */
+Object.defineProperty(K,'intro',{value:{one:'mi intro',col:'bandas',f:[['frase','Frase de entrada','text',0,'Una línea que resuma cómo empezó todo'],['descubri','Mi historia','area',1,'Quién te la mostró, qué disco sonaba, dónde estaban, qué sentiste y qué significa hoy para ti.'],['foto','Foto propia (opcional)','file']]}});
 const LINK=['coleccion','musica','bitacora'],data={bandas:[],bitacora:[],musica:[],coleccion:[]};
 let own=false,owner=false;
 let ask='',gen='',form=null,openSlug='',ready=false,said='';
@@ -257,6 +266,13 @@ const bandCard=b=>{const n=b.nombre;return`<a class="item band-c" href="#${route
 /* cuerpo de la ficha: solo muestra lo que ya escribiste */
 const texts=b=>[['opinion','Lo que pienso de ella'],['resumen','Su historia'],['descubri','Cómo la descubrí'],['empezar','Por dónde empezar']].filter(([k])=>b[k]).map(([k,t])=>`<h3>${t}</h3><p${k==='opinion'?' class="quote"':''}>${esc(b[k])}</p>`).join('')+(/^https:\/\//.test(b.enlace||'')?`<p><a href="${esc(b.enlace)}">Fuente o sitio oficial</a></p>`:'');
 const table=b=>{const f=[['Género',b.genero],['Origen',b.pais],['Años activos',b.anios],['Integrantes',b.integrantes]].filter(x=>x[1]);return f.length?`<dl class="facts2">${f.map(([a,c])=>`<dt>${a}</dt><dd>${esc(c)}</dd>`).join('')}</dl>`:''};
+const corta=t=>{t=String(t||'').trim();if(t.length<=170)return t;return t.slice(0,170).replace(/\s+\S*$/,'')+'…'};
+moodIntro=()=>{const b=ficha('Pink Floyd'),f=b?.frase||corta(b?.descubri);return f?`<b>Cómo empezó todo</b>${esc(f)}<br><button data-leer>Leer la historia</button>`:own?'<b>Tu intro</b>Aquí aparecerá tu historia con la banda.':''};
+const drawIntro=b=>{const hay=!!b?.descubri;$('intro').hidden=!hay&&!own;$('years').firstChild.hidden=!hay&&!own;
+$('intro').firstChild.innerHTML=`<div class="hd"><h2>Cómo empezó todo</h2><button data-a="intro">${hay?'Editar':'Escribir'} mi intro</button></div>`+(hay?`<div class="hist${b.foto?'':' solo'}"><div>${b.frase?`<p class="fr">${esc(b.frase)}</p>`:''}<p>${esc(b.descubri)}</p></div>${img(b,'mi historia con Pink Floyd')}</div>`:'<p class="empty">Aquí va tu historia con Pink Floyd. Los visitantes no ven esta sección hasta que la escribas.</p>');
+/* sin intro escrita, el visitante empieza en el primer disco */
+if(ready&&!hay&&!own&&amb<0){amb=0;if(!$('floyd').hidden)mood(0)}
+if(amb<0)moodText(-1)};
 let sig='';
 function draw(){
 const B=bands();$('opl').classList.toggle('noop',!$('opinion').value);
@@ -268,7 +284,7 @@ $('nums').innerHTML=[[B.length+1,B.length?'bandas':'banda',HUE[0]],[ng,ng===1?'g
 const last=LINK.flatMap(k=>data[k].map(x=>[k,x])).sort((a,b)=>(b[1].creado||0)-(a[1].creado||0)).slice(0,6);
 $('last').innerHTML=last.map(([k,x])=>card(k,x,1)).join('')||`<p class="empty">${ready?(own?'Tu archivo está vacío. Empieza por agregar una banda que escuches mucho.':'Muy pronto, las primeras historias.'):'Cargando el archivo…'}</p>`;
 /* Pink Floyd, lista y expediente */
-const pf=ficha('Pink Floyd');$('pfwork').innerHTML=(pf?`<div class="dosp">${texts(pf)}<div class="row">${btn('edit','bandas',pf.id,'Editar mi texto','')}</div></div>`:`<div class="row"><button data-a="new" data-k="bandas" data-b="Pink Floyd">Escribir sobre la banda</button></div>`)+work('Pink Floyd');
+const pf=ficha('Pink Floyd');drawIntro(pf);$('pfwork').innerHTML=(pf?`<div class="dosp">${texts({...pf,descubri:''})}<div class="row">${btn('edit','bandas',pf.id,'Editar mi texto','')}</div></div>`:`<div class="row"><button data-a="new" data-k="bandas" data-b="Pink Floyd">Escribir sobre la banda</button></div>`)+work('Pink Floyd');
 const q=norm($('q').value),fit=b=>norm(K.bandas.f.filter(z=>z[2]!=='file').map(z=>b[z[0]]).join(' ')).includes(q);
 $('gens').innerHTML=GS.length>1?[['','Todos'],...GS.map(([k,g])=>['g'+k,g.n])].map(([k,n])=>`<button data-g="${esc(k)}" aria-pressed="${gen===k}">${esc(n)}</button>`).join(''):'';
 $('blist').innerHTML=GS.filter(([k])=>!gen||gen==='g'+k).map(([k,g])=>[g,g.b.filter(fit).sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'))]).filter(x=>x[1].length).map(([g,l])=>`<section class="gen" style="--a:${tintB(l[0])}"><h3>${esc(g.n)}</h3><div class="list">${l.map(bandCard).join('')}</div></section>`).join('')||`<p class="empty">${B.length?'Ninguna banda coincide.':own?'Aquí irá cada banda que escuchas, ordenada por género. Toca “Agregar banda” para empezar.':'Muy pronto, las primeras bandas.'}</p>`;
@@ -285,7 +301,7 @@ const P=[['Pink Floyd','floyd',HUE[0]],...B.slice(0,B.length>6?5:6).map(b=>[b.no
 if(JSON.stringify(P)!==sig){sig=JSON.stringify(P);window.planets=P;window.setPlanets?.(P)}}
 const tell=t=>{said=t;$('say').textContent=t;clearTimeout(tell.t);tell.t=setTimeout(()=>$('say').textContent='',5000)};
 /* formulario único para todo */
-const openForm=(k,x,pre={},vals)=>{if(!own)return;form={k,old:x||null};const s=K[k];$('ft').textContent=(x?'Editar ':'Agregar ')+s.one;
+const openForm=(k,x,pre={},vals)=>{if(!own)return;form={k,old:x||null};const s=K[k];$('ft').textContent=(x?'Editar ':k==='intro'?'Escribir ':'Agregar ')+s.one;
 $('ff').innerHTML=s.f.map(([n,l,t,r,h])=>{const a=`id="f-${n}"${r?' required':''}${h?` placeholder="${h}"`:''}`;return`<label class="${t==='area'?'wide':''}">${l}${Array.isArray(t)?`<select ${a}>${t.map(o=>`<option>${o}</option>`).join('')}</select>`:t==='area'?`<textarea ${a} rows="4" maxlength="20000"></textarea>`:`<input ${a} type="${t==='band'||t==='genre'?'text':t}" maxlength="300"${t==='band'?' list="names" autocomplete="off"':t==='genre'?' list="genres" autocomplete="off"':''}${t==='file'?' accept="image/*"':''}${t==='number'?' min="1000" max="2100"':''}>`}</label>`}).join('');
 s.f.forEach(([n,,t])=>{if(t==='file')return;const v=vals?.[n]??x?.[n]??pre[n]??(Array.isArray(t)?t[0]:'');$('f-'+n).value=v});
 $('fm').textContent='';if(!$('dlg').open)$('dlg').showModal()};
@@ -300,19 +316,22 @@ $('form').onsubmit=async e=>{e.preventDefault();if(!form)return;const{k,old}=for
 s.f.forEach(([n,,t])=>{if(t!=='file')o[n]=$('f-'+n).value.trim()});
 if(k==='bitacora'&&!o.fecha){const d=new Date();o.fecha=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 if(o.enlace&&!o.enlace.startsWith('https://'))return void($('fm').textContent='El enlace debe empezar con https://');
+if(k==='intro'){o.nombre='Pink Floyd';o.genero=o.genero||'Rock progresivo'}
 if(k==='bandas'){const g=[...GEN,...data.bandas.map(b=>b.genero||'')].find(g=>norm(g)===norm(o.genero));o.genero=g||o.genero.charAt(0).toUpperCase()+o.genero.slice(1);if(old&&norm(old.nombre)===PF)o.nombre='Pink Floyd';if(data.bandas.some(b=>b.id!==id&&norm(b.nombre)===norm(o.nombre)))return void($('fm').textContent='Esa banda ya tiene ficha.')}
 const file=$('f-foto')?.files[0];go.disabled=true;
 try{if(!db)throw 0;if(file){$('fm').textContent='Subiendo la foto…';o.foto=await photo(file)}
-await db.doc(k+'/'+id).set(o);if(file&&old?.foto)files.delete(old.foto).catch(()=>{});
+await db.doc((s.col||k)+'/'+id).set(o);if(file&&old?.foto)files.delete(old.foto).catch(()=>{});
 /* si cambia el nombre de la banda, sus álbumes y canciones la siguen */
 if(k==='bandas'&&old&&old.nombre!==o.nombre){for(const l of LINK)for(const x of data[l].filter(x=>norm(x[K[l].who])===norm(old.nombre)))await db.doc(l+'/'+x.id).set({...clean(x),[K[l].who]:o.nombre});if(openSlug)location.hash=route(o.nombre)}
 $('dlg').close();tell('Guardado');if(k==='bandas'&&!old)location.hash=route(o.nombre)}catch(x){$('fm').textContent=x?.say||NO}go.disabled=false};
 document.querySelector('main').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||!own)return;const{a,k,id}=b.dataset;
+if(a==='intro')return openForm('intro',ficha('Pink Floyd'));
 if(a==='new')return openForm(k,null,b.dataset.b?{[K[k].who]:b.dataset.b}:{});
 const x=data[k].find(x=>x.id===id);if(!x)return;
 if(a==='edit')return openForm(k,x);
 if(ask!==id){ask=id;draw();return void document.querySelector(`[data-a=del][data-id="${CSS.escape(id)}"]`)?.focus()}
 ask='';try{await db.doc(k+'/'+id).delete();if(x.foto)files?.delete(x.foto).catch(()=>{});tell('Eliminado')}catch{tell(NO)}draw()});
+document.querySelector('main').addEventListener('click',e=>{if(e.target.closest('[data-leer]'))$('intro').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('q').oninput=()=>draw();$('gens').onclick=e=>{const b=e.target.closest('button');if(!b)return;gen=b.dataset.g;draw();[...$('gens').children].find(x=>x.dataset.g===gen)?.focus()};
 /* ---------- SOLO EL DUEÑO EDITA ----------
  las reglas de Firestore deciden quién es el dueño: solo su cuenta puede leer privado/dueno y escribir */
