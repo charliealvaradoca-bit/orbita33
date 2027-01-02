@@ -526,6 +526,8 @@ const FAM=[
 ['Reggae y ska','#6fe3a4',/reggae|\bska\b|\bdub\b|rocksteady/],
 ['Metal','#ff6b7f',/metal|thrash|grindcore/],
 ['Punk y hardcore','#ff9a5c',/^punk|[a-su-z] punk\b|hardcore/],
+['Regional mexicano','#ff7a4d',/corrido|norten|regional mexicano|gruper|ranchera|mariachi|sinaloense|sierren/],
+['Clásica y bandas sonoras','#e3ecff',/musica clasica|^clasica|clasica contemporanea|bandas? sonoras?|videojuego|humor musical/],
 ['Hip hop y rap','#c6e86b',/\brap\b|hip.?hop|\btrap\b/],
 ['Ritmos latinos','#ffd84f',/merengue|salsa|tango|tropical|corrido|cumbia|bolero|morna|flamenc|bachata|ranchera|latin (groove|jazz)/],
 ['Baladas y canción de autor','#ffb0c8',/balada|cancion de autor|trova|cantautor|\bfolk\b|cancion/],
@@ -536,7 +538,7 @@ const FAM=[
 ['Alternativo e indie','#62b6ff',/alternativ|indie|grunge|britpop|gotic|post.?punk|shoegaze/],
 ['Pop','#ff8fd0',/\bpop\b/],
 ['Rock clásico y hard rock','#e8c39a',/\brock\b/]],OTROS='Otros géneros',FCOL=Object.fromEntries(FAM.map(f=>[f[0],f[1]]));
-const FG=new Map,fam=b=>{if(FCOL[b.familia])return b.familia;const g=norm(b.genero||'');let f=FG.get(g);if(!f)FG.set(g,f=FAM.find(f=>f[2].test(g))?.[0]||OTROS);return f};
+const FG=new Map,fam=b=>{if(FCOL[b.familia]&&!(b.familia==='Ritmos latinos'&&/corrido|norten|regional mexicano|gruper|ranchera|mariachi|sinaloense|sierren/.test(norm(b.genero||''))))return b.familia;const g=norm(b.genero||'');let f=FG.get(g);if(!f)FG.set(g,f=FAM.find(f=>f[2].test(g))?.[0]||OTROS);return f};
 /* memoria: lo que se calcula de todo el archivo se guarda y solo se repite cuando llegan datos nuevos */
 let mem={};const recuerda=(k,f)=>{if(mem.b!==data.bandas||mem.c!==data.coleccion||mem.m!==data.musica||mem.i!==data.bitacora)mem={b:data.bandas,c:data.coleccion,m:data.musica,i:data.bitacora,v:new Map};if(!mem.v.has(k))mem.v.set(k,f());return mem.v.get(k)};
 /* las bandas de la misma familia comparten color */
