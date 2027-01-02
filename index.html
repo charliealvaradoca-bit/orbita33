@@ -145,7 +145,7 @@ body:not(.own) main [data-a],body:not(.own) #saveOp,body:not(.own) .noop{display
   <div id="tags"></div>
   <div class="ctl"><button id="pause" class="ghost">Pausar</button></div>
 </header></div>
-<section class="band"><div class="in"><div class="hd"><h2>Mi archivo musical</h2><button data-a="new" data-k="bandas">Agregar banda</button></div><div id="nums"></div><p class="cazar"><button class="sorp" data-azar>Sorpréndeme con una banda</button></p><div class="hd"><h3>Lo último que guardé</h3></div><div class="list" id="last"></div></div></section>
+<section class="band"><div class="in"><div class="hd"><h2>Mi archivo musical</h2><button data-a="new" data-k="bandas">Agregar banda</button></div><div id="nums"></div><p class="cazar"><button class="sorp" data-azar>Sorpréndeme con una banda</button></p><div id="last" role="status"></div></div></section>
 </div>
 <div id="floyd" hidden><div class="slot"></div><div id="menu"><div id="sec" role="group" aria-label="Secciones de Pink Floyd"><button data-s="-1">Mi historia</button><button data-s="banda">La banda</button><button data-s="m">Integrantes</button><button data-s="d">Discos</button></div></div>
 <div id="pfv" hidden><div class="vit" id="vitM" hidden><div class="flow" tabindex="0" role="group" aria-label="Vitrina de integrantes. Usa las flechas para pasar."></div>
@@ -800,8 +800,7 @@ let fa=busca(FS,s1),su=null;const deG=busca(GS.map(x=>x[1]),fa?s2:s1);if(!fa&&de
 const V=Object.values(ops).filter(o=>!esM(o.i)),temas=V.reduce((n,o)=>n+Object.values(o.temas||{}).filter(Boolean).length,0);
 const na=data.coleccion.length+V.filter(o=>o.texto).length,nc=data.musica.length+temas,ng=[...G.keys()].filter(Boolean).length;
 $('nums').innerHTML=[[B.length+1,B.length?'bandas':'banda',HUE[0]],[ng,ng===1?'género':'géneros',HUE[1]],[na,na===1?'álbum comentado':'álbumes comentados',HUE[2]],[nc,nc===1?'canción comentada':'canciones comentadas',HUE[3]]].map(([n,t,c])=>`<div style="--a:${c}"><strong>${n}</strong>${t}</div>`).join('');
-const last=LINK.flatMap(k=>data[k].map(x=>[k,x])).sort((a,b)=>(b[1].creado||0)-(a[1].creado||0)).slice(0,6);
-$('last').innerHTML=last.map(([k,x])=>card(k,x,1)).join('')||`<p class="empty">${ready?(own?'Tu archivo está vacío. Empieza por agregar una banda que escuches mucho.':'Muy pronto, las primeras historias.'):'Cargando el archivo…'}</p>`;
+put($('last'),ready?'':'<p class="empty">Cargando el archivo…</p>');
 /* Pink Floyd, lista y expediente */
 const pf=ficha('Pink Floyd');drawIntro(pf);put($('pfwork'),(pf?`<div class="dosp">${texts({...pf,descubri:''})}${conHTML('Pink Floyd')}<div class="row">${btn('edit','bandas',pf.id,'Editar mi texto','')}</div></div>`:`<div class="row"><button data-a="new" data-k="bandas" data-b="Pink Floyd">Escribir sobre la banda</button></div>`)+work('Pink Floyd'));
 const q=norm($('q').value),fit=b=>norm(K.bandas.f.filter(z=>z[2]!=='file').map(z=>b[z[0]]).join(' ')+' '+fam(b)).includes(q);
