@@ -1053,7 +1053,7 @@ if(/^https:\/\/script\.google\.com\//.test(window.avisoUrl||''))fetch(window.avi
 $('rtit').value=$('rart').value=$('rmot').value='';di(`¡Gracias${x.nombre?', '+x.nombre:''}! Ya me llegó. Cuando la escuche, mi reseña saldrá aquí abajo.`)}catch(q){di('No se pudo enviar. Intenta otra vez en un rato.',1)}$('renv').disabled=false};
 /* el botón para entrar solo sale si abres el sitio con #dueno al final, o si ya estás adentro. No se recuerda: sin #dueno ves lo mismo que un visitante. La seguridad sigue en Firebase */
 let puerta=false;try{localStorage.removeItem('puerta')}catch(e){}
-const porPuerta=()=>{if(location.hash!=='#dueno')return;puerta=true;$('mode').hidden=false;history.replaceState(null,'','#inicio');
+const porPuerta=()=>{if(location.hash!=='#dueno')return;puerta=true;$('mode').hidden=false;
 let quieto=true;const para=()=>quieto=false,baja=()=>{if(quieto)$('mode').scrollIntoView({block:'center',behavior:'instant'})};['wheel','touchstart','pointerdown','keydown'].forEach(t=>addEventListener(t,para,{once:true,passive:true}));[700,1800,3200].forEach(t=>setTimeout(baja,t))};porPuerta();addEventListener('hashchange',porPuerta);
 const setMode=v=>{$('mode').hidden=!(puerta||owner);own=v;document.body.classList.toggle('own',v);$('mtxt').textContent=owner?(v?'Modo dueño: solo tú ves los botones para agregar, editar y eliminar.':'Así ven tu sitio los visitantes.'):'';$('peek').hidden=!owner;$('peek').textContent=v?'Ver como visitante':'Volver a modo dueño';if(!v&&$('dlg').open)$('dlg').close();if(!v&&$('rdlg').open)$('rdlg').close();draw();drawReco()};
 const listo=window.firebase&&window.firebaseConfig&&!/PEGA/.test(JSON.stringify(window.firebaseConfig));
@@ -1062,7 +1062,7 @@ if(listo){firebase.initializeApp(window.firebaseConfig);auth=firebase.auth();db=
 auth.onAuthStateChanged(async u=>{owner=false;if(u){try{await db.doc('privado/dueno').get({source:'server'});owner=true}catch(e){
 if(e.code==='permission-denied'){if(pidio)tell('Esa cuenta no es la del dueño.');auth.signOut()}else tell('No se pudo comprobar tu cuenta. Revisa tu conexión y que las reglas estén publicadas.')}}
 pidio=false;$('login').textContent=owner?'Salir':'Entrar como dueño';buzon(owner);setMode(owner);if(!owner)visita()})}
-$('login').onclick=async()=>{if(!auth)return tell('Falta conectar Firebase: revisa el archivo config.js.');if(owner){puerta=false;return auth.signOut()}pidio=true;
+$('login').onclick=async()=>{if(!auth)return tell('Falta conectar Firebase: revisa el archivo config.js.');if(owner){puerta=false;if(location.hash==='#dueno')history.replaceState(null,'','#inicio');return auth.signOut()}pidio=true;
 try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){pidio=false;const c=e.code;if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
 tell(c==='auth/unauthorized-domain'?'Falta agregar esta dirección en Dominios autorizados de Firebase.':c==='auth/popup-blocked'?'Tu navegador bloqueó la ventana de Google. Permítela e intenta otra vez.':c==='auth/operation-not-allowed'?'Falta activar el acceso con Google en Firebase.':'No se pudo entrar. Intenta otra vez.')}};
 $('peek').onclick=()=>setMode(!own);
