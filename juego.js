@@ -28,7 +28,7 @@ if(!document.getElementById('juegocss')){const e=document.createElement('style')
 .jes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 12px;margin:16px 0;padding:0;list-style:none}.jes a,.jes span{display:block;text-decoration:none;font-size:14px;line-height:1.3}.jes .jfo{width:100%;margin-bottom:6px;border-radius:10px;box-shadow:0 0 0 2px #ffffff30}.jes .no{opacity:.35}
 .jd.an{width:min(820px,calc(100vw - 24px))}`;document.head.append(e)}
 caja.innerHTML=`<div id="jmarco"><canvas tabindex="0" aria-label="El Coleccionista. Flechas para caminar, flecha arriba para saltar, barra espaciadora para olfatear cajas, hablar y entrar."></canvas>
-<div id="jtop"><button class="jb" id="jest" type="button">Mis discos</button><div><button class="jb" id="json" type="button"></button></div></div><div id="jdice" role="status" hidden></div></div>
+<div id="jtop"><button class="jb" id="jest" type="button">Mis bandas</button><div><button class="jb" id="json" type="button"></button></div></div><div id="jdice" role="status" hidden></div></div>
 <div id="jman"><div><button type="button" data-t="iz" aria-label="Caminar a la izquierda">◀</button><button type="button" data-t="de" aria-label="Caminar a la derecha">▶</button></div><div><button type="button" data-t="sa" aria-label="Saltar">▲</button><button type="button" class="ac" data-t="ac">Olfatear</button></div></div>
 <p class="jpc">Camina con las flechas y salta con la flecha de arriba. La <b>barra espaciadora</b> sirve para olfatear cajas, hablar y entrar. También puedes hacer clic en el lugar adonde quieres que vaya Echo.</p><p class="jce">Toca el lugar adonde quieres que vaya Echo, o usa los botones. Con <b>Olfatear</b> abres cajas, hablas y entras por las puertas.</p>
 <dialog class="jd" aria-live="polite"></dialog>`;
@@ -42,7 +42,7 @@ const disco=(g,x,y,r,f)=>{g.fillStyle=f;for(let j=-r;j<=r;j++){const w=Math.roun
 const LT={A:'757 55',B:'65656',C:'34443',D:'65556',E:'74647',F:'74644',G:'34553',H:'55755',I:'72227',J:'11152',K:'55655',L:'44447',M:'57755',N:'65555',O:'25552',P:'65644',Q:'25563',R:'65655',S:'34216',T:'72222',U:'55557',V:'55552',W:'55775',X:'55255',Y:'55222',Z:'71247','!':'22202','?':'61202',' ':'00000','·':'00200'};LT.A='25755';
 const letras=(g,t,x,y,f,e=1)=>{g.fillStyle=f;[...t].forEach(ch=>{const m=LT[ch]||LT[' '];for(let j=0;j<5;j++)for(let i=0;i<3;i++)if(+m[j]>>(2-i)&1)g.fillRect(x+i*e,y+j*e,e,e);x+=4*e});return x};
 /* ---------- ECHO ---------- */
-const PEL=['#3a2013','#5d3820','#7c4e2e','#9c6a42','#bd8b5f'],RASTA=['#2fa84f','#ffd23f','#e0393e'];
+const PEL=['#63402a','#94653f','#b98557','#d4a676','#ebcba2'],RASTA=['#2fa84f','#ffd23f','#e0393e'];
 const rulo=(g,cx,cy,rx,ry,base=2)=>{for(let y=Math.floor(-ry);y<=ry;y++)for(let x=Math.floor(-rx);x<=rx;x++){if((x*x)/(rx*rx)+(y*y)/(ry*ry)>1.05)continue;const X=Math.round(cx+x),Y=Math.round(cy+y),l=-(x/rx)*.35-(y/ry)*.9,q=Math.imul(X+40,374761393)^Math.imul(Y+40,668265263),k=((q^q>>>13)>>>0)%5,m=((q^q>>>9)>>>0)%6;let t=base+(l>.45?1:l<-.45?-1:0);if(k===0)t+=1;else if(m===0)t-=1;g.fillStyle=PEL[Math.max(0,Math.min(4,t))];g.fillRect(X,Y,1,1)}};
 const poses={};
 const echo=(f,o={})=>{const k=f+'|'+(o.p||0)+(o.g||0)+(o.b||0);if(poses[k])return poses[k];
@@ -65,7 +65,7 @@ let L=[],porC=[],listo=false;const NC=10;
 const mias=()=>L.filter(b=>G.d[b.k]).length;
 const reparte=()=>{const a=api.bandas(BARRIO);L=a.map(b=>({...b,k:api.slug(b.nombre)})).sort((x,y)=>num(x.k)-num(y.k));porC=Array.from({length:NC},()=>[]);L.forEach((b,i)=>porC[i%NC].push(b));listo=L.length>0;hud()};
 const quedan=n=>(porC[n]||[]).filter(b=>!G.d[b.k]);
-const hud=()=>{$('#jest').textContent=listo?`Mis discos: ${mias()} de ${L.length}`:'Mis discos';$('#json').textContent=G.s?'Sonido: sí':'Sonido: no'};
+const hud=()=>{$('#jest').textContent=listo?`Mis bandas: ${mias()} de ${L.length}`:'Mis bandas';$('#json').textContent=G.s?'Sonido: sí':'Sonido: no'};
 /* ---------- preguntas amables ---------- */
 const revuelve=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const LEJOS=['Japón','Islandia','Egipto','Noruega','Australia','India','Finlandia','Rusia'],RISA=['Aguacates','Pingüinos','Submarinos','Dinosaurios','Paraguas','Tenedores','Astronautas','Cangrejos'],RISA1=['Aguacate','Pingüino','Submarino','Dinosaurio','Paraguas','Tenedor','Astronauta','Cangrejo'];
@@ -78,13 +78,13 @@ nom:(b,r)=>{const t=b.nombre.trim().split(' ');if(t.length<2||t.length>4)return;
 cual:(b,r)=>{const o=revuelve(api.otras(BARRIO),r).slice(0,2).map(x=>x.nombre);if(o.length<2)return;return{q:'¿Cuál de estas toca reggae o ska?',pis:'Echo mueve la cola cuando escucha la correcta.',ok:b.nombre,no:o,sec:1}},
 une:(b,r)=>{const u=api.unidas(b.nombre).filter(x=>x[1].length&&x[0]!=='Pink Floyd');if(!u.length)return;const[q,m]=u[Math.floor(r()*u.length)],ya=new Set(api.unidas(b.nombre).map(x=>x[0]));const o=revuelve(api.otras(BARRIO).filter(x=>!ya.has(x.nombre)),r).slice(0,2).map(x=>x.nombre);if(o.length<2)return;let t=m[0];if(t.toLowerCase().includes(q.toLowerCase()))t=t.replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'___');return{q:`¿Con quién tiene que ver ${b.nombre}?`,pis:'Pista: '+t,ok:q,no:o}}};
 const ORDEN=['pais','nom','cual','dec','pais','nom','une','cual'];let vuelta=Math.floor(Math.random()*8),intento=0;
-const pregunta=b=>{const r=azar(num(b.k)+(++intento)*7919+Date.now()%9973);for(let i=0;i<ORDEN.length;i++){const q=TIPOS[ORDEN[(vuelta+i)%ORDEN.length]](b,r);if(q&&q.no.length===2){vuelta=(vuelta+i+1)%ORDEN.length;const a=[q.ok,...q.no];const peso=t=>{const m=t.match(/\d+/);return m?(+m[0]<100?1900+ +m[0]:+m[0]):0};return{...q,ops:q.ord?a.sort((x,y)=>peso(x)-peso(y)):revuelve(a,r)}}}return{q:`¿Te llevas el disco de ${b.nombre}?`,ok:'¡Claro que sí!',no:['Obvio','Por supuesto'],ops:['¡Claro que sí!','Obvio','Por supuesto'],todo:1}};
+const pregunta=b=>{const r=azar(num(b.k)+(++intento)*7919+Date.now()%9973);for(let i=0;i<ORDEN.length;i++){const q=TIPOS[ORDEN[(vuelta+i)%ORDEN.length]](b,r);if(q&&q.no.length===2){vuelta=(vuelta+i+1)%ORDEN.length;const a=[q.ok,...q.no];const peso=t=>{const m=t.match(/\d+/);return m?(+m[0]<100?1900+ +m[0]:+m[0]):0};return{...q,ops:q.ord?a.sort((x,y)=>peso(x)-peso(y)):revuelve(a,r)}}}return{q:`¿Sumas a ${b.nombre} a tu colección?`,ok:'¡Claro que sí!',no:['Obvio','Por supuesto'],ops:['¡Claro que sí!','Obvio','Por supuesto'],todo:1}};
 /* ---------- ventanas ---------- */
 const abre=(h,an)=>{dl.classList.toggle('an',!!an);dl.innerHTML=h;api.fotos(dl);suelta();if(!dl.open)dl.showModal();dl.scrollTop=0};
 const cierra=()=>{if(dl.open)dl.close()};dl.addEventListener('close',()=>{suelta();cv.focus({preventScroll:true})});
 const foto=(b,x='')=>`<span class="jfo ${x}">${api.img(b,b.nombre)}</span>`;
 let P=null;
-const abreCaja=o=>{const q=quedan(o.n);if(!q.length)return di(porC[o.n].length?'Esta caja ya está vacía. Te llevaste todo lo bueno.':'Esta caja espera discos nuevos.');
+const abreCaja=o=>{const q=quedan(o.n);if(!q.length)return di(porC[o.n].length?'Esta caja ya está vacía. Te llevaste todas sus bandas.':'Esta caja espera bandas nuevas.');
 const b=q[(o.van||0)%q.length];P={b,o,p:pregunta(b),fue:0};pinta()};
 const pinta=()=>{const{b,p}=P;abre(`${p.sec?'<span class="jfo ch"></span>':foto(b,'ch')}<h3 tabindex="-1" autofocus style="outline:none">${esc(p.q)}</h3>${p.pis?`<p class="pis">${esc(p.pis)}</p>`:''}<div class="ops">${p.ops.map(x=>`<button type="button" data-r="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="row">${p.todo?'':'<button type="button" class="ghost" data-j="pista">Pedirle ayuda a Echo</button>'}<button type="button" class="ghost" data-j="no">Ahora no</button></div>`)};
 dl.addEventListener('click',e=>{const a=e.target.closest('a');if(a){cierra();return}const r=e.target.closest('[data-r]'),j=e.target.closest('[data-j]')?.dataset.j;
@@ -92,16 +92,16 @@ if(r&&P)return responde(r.dataset.r);
 if(j==='pista'){const b=[...dl.querySelectorAll('[data-r]')].find(x=>!x.disabled&&x.dataset.r!==P.p.ok);if(b)b.disabled=true;e.target.closest('button').remove();son('guau');return}
 if(j==='no'||j==='sigue'){cierra();if(j==='sigue')premio()}
 if(j==='otra'){P.p=pregunta(P.b);pinta()}
-if(j==='borra'){if(e.target.dataset.s){G.d={};G.h={};salva();hud();cierra();di('Listo. El barrio vuelve a estar lleno de discos.')}else{e.target.dataset.s=1;e.target.textContent='¿Seguro? Toca otra vez para borrar'}}});
+if(j==='borra'){if(e.target.dataset.s){G.d={};G.h={};salva();hud();cierra();di('Listo. Las bandas volvieron a esconderse por el barrio.')}else{e.target.dataset.s=1;e.target.textContent='¿Seguro? Toca otra vez para borrar'}}});
 const meta=()=>{const n=mias(),t=L.length;return{n,t,p1:Math.ceil(t/3),p2:Math.ceil(t*2/3)}};
 const ropa=()=>{const m=meta();return listo?{p:m.n>=m.p1?1:0,g:m.n>=m.p2?1:0}:{}};
 let antes=0;
 const responde=r=>{const{b,p,o}=P;if(p.todo||r===p.ok){antes=mias();G.d[b.k]=1;salva();hud();son('gana');fiesta(24);const d=[b.genero,pais(b),b.anios].filter(Boolean).join(' · '),q=quedan(o.n).length;
-abre(`${foto(b)}<p class="pis">¡Disco encontrado! Llevas ${mias()} de ${L.length}</p><h3>${esc(b.nombre)}</h3><p>${esc(d)}</p><div class="row"><button type="button" data-j="sigue" autofocus>Seguir jugando</button><a class="btn ghost" href="#${api.route(b.nombre)}">Leer su ficha</a></div>${q?`<p style="margin:14px auto 0">En esta caja ${q===1?'queda 1 disco':`quedan ${q} discos`}.</p>`:''}`)}
-else{o.van=(o.van||0)+1;son('casi');abre(`${foto(b,'ch')}<h3>¡Casi!</h3><p>Era <b>${esc(p.ok)}</b>.${p.sec?'':` Ya sabes un poco más de ${esc(b.nombre)}.`}</p><p>No pasa nada: el disco sigue en la caja.</p><div class="row"><button type="button" data-j="otra" autofocus>Probar con otra pregunta</button><button type="button" class="ghost" data-j="no">Volver al barrio</button></div>`)}};
+abre(`${foto(b)}<p class="pis">¡Banda encontrada! Llevas ${mias()} de ${L.length}</p><h3>${esc(b.nombre)}</h3><p>${esc(d)}</p><div class="row"><button type="button" data-j="sigue" autofocus>Seguir jugando</button><a class="btn ghost" href="#${api.route(b.nombre)}">Leer su ficha</a></div>${q?`<p style="margin:14px auto 0">En esta caja ${q===1?'queda 1 banda':`quedan ${q} bandas`}.</p>`:''}`)}
+else{o.van=(o.van||0)+1;son('casi');abre(`${foto(b,'ch')}<h3>¡Casi!</h3><p>Era <b>${esc(p.ok)}</b>.${p.sec?'':` Ya sabes un poco más de ${esc(b.nombre)}.`}</p><p>No pasa nada: la banda sigue en la caja.</p><div class="row"><button type="button" data-j="otra" autofocus>Probar con otra pregunta</button><button type="button" class="ghost" data-j="no">Volver al barrio</button></div>`)}};
 const premio=()=>{const m=meta();if(antes<m.p1&&m.n>=m.p1){fiesta(50);son('fin');di('<b>¡Echo se ganó un pañuelo!</b> Mira qué bien le queda.',5000)}else if(antes<m.p2&&m.n>=m.p2&&m.n<m.t){fiesta(50);son('fin');di('<b>¡Echo se ganó unas gafas!</b> Ya es la estrella del barrio.',5000)}
-else if(antes<m.t&&m.n>=m.t){fiesta(120);son('fin');abre(`<h3>¡Completaste Reggae y ska!</h3><p>Echo encontró los ${m.t} discos del barrio. La calle entera está de fiesta.</p><p>El próximo barrio está en camino.</p><div class="row"><button type="button" data-j="no" autofocus>Ver la fiesta</button></div>`)}antes=m.n};
-$('#jest').onclick=()=>{if(!listo)return;const m=meta(),h=Object.keys(G.h).length;abre(`<h3>Mis discos: ${m.n} de ${m.t}</h3><p>${m.n===m.t?'¡La colección está completa!':m.n?'Toca uno para leer su ficha.':'Tu estante está vacío. Olfatea las cajas que brillan.'} Huesos: ${h} de ${HUE.length}.</p><ul class="jes">${[...L].sort((a,b)=>!!G.d[b.k]-!!G.d[a.k]||a.nombre.localeCompare(b.nombre,'es')).map(b=>G.d[b.k]?`<li><a href="#${api.route(b.nombre)}">${foto(b)}${esc(b.nombre)}</a></li>`:'<li><span class="no"><span class="jfo"></span>Por encontrar</span></li>').join('')}</ul><div class="row"><button type="button" data-j="no" autofocus>Volver al juego</button>${m.n||h?'<button type="button" class="ghost" data-j="borra">Empezar de nuevo</button>':''}</div>`,1)};
+else if(antes<m.t&&m.n>=m.t){fiesta(120);son('fin');abre(`<h3>¡Completaste Reggae y ska!</h3><p>Echo encontró las ${m.t} bandas del barrio. La calle entera está de fiesta.</p><p>El próximo barrio está en camino.</p><div class="row"><button type="button" data-j="no" autofocus>Ver la fiesta</button></div>`)}antes=m.n};
+$('#jest').onclick=()=>{if(!listo)return;const m=meta(),h=Object.keys(G.h).length;abre(`<h3>Mis bandas: ${m.n} de ${m.t}</h3><p>${m.n===m.t?'¡La colección está completa!':m.n?'Toca uno para leer su ficha.':'Todavía no tienes bandas. Olfatea las cajas que brillan.'} Huesos: ${h} de ${HUE.length}.</p><ul class="jes">${[...L].sort((a,b)=>!!G.d[b.k]-!!G.d[a.k]||a.nombre.localeCompare(b.nombre,'es')).map(b=>G.d[b.k]?`<li><a href="#${api.route(b.nombre)}">${foto(b)}${esc(b.nombre)}</a></li>`:'<li><span class="no"><span class="jfo"></span>Por descubrir</span></li>').join('')}</ul><div class="row"><button type="button" data-j="no" autofocus>Volver al juego</button>${m.n||h?'<button type="button" class="ghost" data-j="borra">Empezar de nuevo</button>':''}</div>`,1)};
 $('#json').onclick=()=>{G.s=G.s?0:1;salva();hud();if(G.s){audio();son('guau')}cv.focus({preventScroll:true})};
 /* ---------- mensajes ---------- */
 let tdi=0;const di=(t,ms=4200)=>{const e=$('#jdice');e.innerHTML=t;e.hidden=false;clearTimeout(tdi);tdi=setTimeout(()=>e.hidden=true,ms)};
@@ -114,7 +114,7 @@ const musica=()=>{if(!G.s||!AC||!viva)return;const d=.205;if(sig<AC.currentTime)
 /* ---------- los lugares ---------- */
 const HUE=[['c',118,100],['c',470,92],['c',800,96],['t',210,98],['b',60,98],['g',250,98]];
 const Z={
-c:{w:1400,n:'',o:[{t:'n',x:86,f:'coco',l:'<b>Don Coco:</b> ¡Hola, Echo! Los discos se regaron por todo el barrio. Olfatea las cajas que brillan.'},{t:'p',x:326,a:'t'},{t:'k',x:496,n:0},{t:'p',x:706,a:'b'},{t:'k',x:884,n:1},{t:'p',x:1146,a:'g'},{t:'f',x:1322}]},
+c:{w:1400,n:'',o:[{t:'n',x:86,f:'coco',l:'<b>Don Coco:</b> ¡Hola, Echo! Las bandas se perdieron por todo el barrio. Olfatea las cajas que brillan.'},{t:'p',x:326,a:'t'},{t:'k',x:496,n:0},{t:'p',x:706,a:'b'},{t:'k',x:884,n:1},{t:'p',x:1146,a:'g'},{t:'f',x:1322}]},
 t:{w:330,v:326,o:[{t:'s',x:34},{t:'k',x:112,n:2},{t:'k',x:172,n:3},{t:'k',x:232,n:4},{t:'n',x:286,f:'lina',l:'<b>Lina:</b> Aquí todo huele a vinilo. Revisa las cajas con confianza, que Echo es de la casa.'}]},
 b:{w:330,v:706,o:[{t:'s',x:34},{t:'k',x:98,n:5},{t:'n',x:156,f:'bruno',l:'<b>Bruno:</b> Estamos ensayando. Cuando Echo mueve la cola, todos entramos a tiempo.'},{t:'k',x:220,n:6},{t:'k',x:292,n:7}]},
 g:{w:330,v:1146,o:[{t:'s',x:34},{t:'k',x:120,n:8},{t:'n',x:182,f:'tavo',l:'<b>Tavo:</b> Muchas bandas empezaron en un garaje como este, con más ganas que equipo.'},{t:'k',x:266,n:9}]}};
@@ -162,7 +162,7 @@ let CH=[];const fiesta=n=>{for(let i=0;i<n&&!calmado;i++)CH.push({x:ex,y:SUELO-2
 const AN=()=>Z[z].W||Z[z].w;
 const cerca=()=>{let m=null,d0=20;for(const o of Z[z].o){const d=Math.abs(o.x-ex);if(d<d0){d0=d;m=o}}return m};
 const entra=(a,x)=>{if(tr)return;va=[a,x];tr=1;son('puerta');suelta()};
-const usa=o=>{if(!o){ladra=26;son('guau');return}dir=Math.abs(o.x-ex)>3?Math.sign(o.x-ex):dir;if(o.t==='k'){ladra=14;son('guau');if(!listo)return di('Los discos vienen en camino. Dame un segundo.');abreCaja(o)}if(o.t==='n'){di(o.l,6000)}if(o.t==='p')entra(o.a,52);if(o.t==='s')entra('c',Z[z].v);if(o.t==='f')di(mias()>=L.length&&listo?'¡Barrio completo! Del otro lado ya están pintando el siguiente.':'El próximo barrio todavía está en construcción. Primero, los discos de aquí.')};
+const usa=o=>{if(!o){ladra=26;son('guau');return}dir=Math.abs(o.x-ex)>3?Math.sign(o.x-ex):dir;if(o.t==='k'){ladra=14;son('guau');if(!listo)return di('Las bandas vienen en camino. Dame un segundo.');abreCaja(o)}if(o.t==='n'){di(o.l,6000)}if(o.t==='p')entra(o.a,52);if(o.t==='s')entra('c',Z[z].v);if(o.t==='f')di(mias()>=L.length&&listo?'¡Barrio completo! Del otro lado ya están pintando el siguiente.':'El próximo barrio todavía está en construcción. Primero, las bandas de aquí.')};
 const salta=()=>{if(ey===0){vy=-3.5;son('salta')}};
 const actua=()=>{if(dl.open||tr)return;usa(cerca())};
 const KT={ArrowLeft:'iz',ArrowRight:'de',a:'iz',d:'de',A:'iz',D:'de'};
@@ -204,7 +204,7 @@ if(tr){const a=tr<16?tr/16:(32-tr)/16,w=Math.ceil(V/2*a);R(c,0,0,w,H,'#0a0614');
 const mide=()=>{const w=$('#jmarco').clientWidth;if(!w)return;const d=devicePixelRatio||1,alto=Math.max(300,Math.min(innerHeight-(matchMedia('(pointer:coarse)').matches?250:190),w*.62>300?w*.62:380)),e=Math.max(1,Math.floor(alto*d/H))/d,v=Math.ceil(w/e);cv.style.height=H*e+'px';cv.style.width=v*e+'px';if(v!==V||!capa.c){V=v;cv.width=V;cv.height=H;fondo();cam=ex-V/2}};
 new ResizeObserver(mide).observe($('#jmarco'));addEventListener('resize',mide);
 let viva=false,rq=0,ult=0,ac=0;const ciclo=n=>{rq=viva?requestAnimationFrame(ciclo):0;if(document.hidden||!capa.c){ult=n;return}ac+=Math.min(100,n-ult);ult=n;let k=0;while(ac>=1000/60-.5&&k<6){avanza();ac-=1000/60;k++}if(k){if(ac<0)ac=0;dibuja();musica()}};
-const ver=v=>{if(v===viva)return;viva=v;suelta();if(v){mide();ult=performance.now();rq=requestAnimationFrame(ciclo);if(AC)AC.resume();setTimeout(()=>{if(viva&&!dl.open)cv.focus({preventScroll:true})},700);if(!mias())di('Este es <b>Echo</b>. Ayúdalo a encontrar los discos que se regaron por el barrio.',6500)}else{cancelAnimationFrame(rq);if(dl.open)dl.close();AC?.suspend()}};
+const ver=v=>{if(v===viva)return;viva=v;suelta();if(v){mide();ult=performance.now();rq=requestAnimationFrame(ciclo);if(AC)AC.resume();setTimeout(()=>{if(viva&&!dl.open)cv.focus({preventScroll:true})},700);if(!mias())di('Este es <b>Echo</b>. Ayúdalo a encontrar las bandas que se perdieron por el barrio.',6500)}else{cancelAnimationFrame(rq);if(dl.open)dl.close();AC?.suspend()}};
 document.addEventListener('pointerdown',()=>{if(G.s&&!AC&&viva)audio()});
 hud();reparte();
 return{ver,datos:()=>{const a=api.bandas(BARRIO);if(a.length!==L.length||a.some((b,i)=>!L.some(x=>x.nombre===b.nombre&&x.foto===b.foto)))reparte()},_:{okp:()=>P.p.ok,echo,poses:()=>poses,estado:()=>({z,ex,ey,cam,V,mias:mias(),L:L.length,porC:porC.map(x=>x.length)}),pon:(a,x)=>{z=a;ex=x;cam=x-V/2},pregunta,TIPOS,lista:()=>L,G:()=>G,usa,cerca,AN}}};
